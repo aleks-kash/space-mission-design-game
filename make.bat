@@ -1,0 +1,93 @@
+@echo off
+REM Windows Make wrapper for Space Mission Design Game
+
+SET PYTHON=venv\Scripts\python.exe
+SET PYINSTALLER=venv\Scripts\pyinstaller.exe
+
+IF "%1"=="" GOTO help
+IF "%1"=="help" GOTO help
+IF "%1"=="install" GOTO install
+IF "%1"=="build" GOTO build
+IF "%1"=="build-frontend" GOTO build_frontend
+IF "%1"=="build-itch" GOTO build_itch
+IF "%1"=="exe" GOTO build_exe
+IF "%1"=="dev" GOTO dev
+IF "%1"=="up" GOTO up
+IF "%1"=="down" GOTO down
+IF "%1"=="rag-index" GOTO rag_index
+IF "%1"=="rag-search" GOTO rag_search
+
+echo Unknown target: %1
+GOTO help
+
+:help
+echo ====================================================================
+echo Space Mission Design Game - Commands
+echo ====================================================================
+echo   make install             - Setup venv, backend and frontend deps
+echo   make dev                 - Run local servers and open browser
+echo   make build               - Build React frontend
+echo   make build-itch          - Build and compress HTML5 ZIP for itch.io
+echo   make exe                 - Build standalone EXE with PyInstaller
+echo   make up                  - Start Docker Compose stack
+echo   make down                - Stop Docker Compose stack
+echo   make rag-index           - Reindex knowledge base in ChromaDB
+echo   make rag-search "query"  - Search ChromaDB archive
+echo ====================================================================
+GOTO end
+
+:install
+echo [1/3] Setting up Python virtual environment...
+python -m venv venv
+echo [2/3] Installing Python dependencies...
+%PYTHON% -m pip install -r backend\requirements.txt
+echo [3/3] Installing Frontend dependencies...
+cd frontend && npm install && cd ..
+echo [OK] Installed!
+GOTO end
+
+:build
+:build_frontend
+echo Building React TypeScript frontend...
+cd frontend && npm run build && cd ..
+echo [OK] Built in frontend/dist/
+GOTO end
+
+:build_itch
+CALL :build_frontend
+echo Packaging for itch.io HTML5...
+powershell -Command "Compress-Archive -Path frontend/dist/* -DestinationPath space-mission-itch-html5.zip -Force"
+echo [OK] Created space-mission-itch-html5.zip!
+GOTO end
+
+:build_exe
+CALL :build_frontend
+echo Building executable with PyInstaller...
+%PYINSTALLER% --noconfirm space-mission.spec
+echo [OK] Executable generated in dist/
+GOTO end
+
+:dev
+CALL :build_frontend
+echo Starting Django server...
+powershell -Command "Start-Process 'http://127.0.0.1:8000/api/status/'"
+cd backend && ..\%PYTHON% manage.py runserver 0.0.0.0:8000
+GOTO end
+
+:up
+docker compose up --build -d
+GOTO end
+
+:down
+docker compose down
+GOTO end
+
+:rag_index
+%PYTHON% mission_command_center\tools\archive_rag.py index
+GOTO end
+
+:rag_search
+%PYTHON% mission_command_center\tools\archive_rag.py search "%2"
+GOTO end
+
+:end

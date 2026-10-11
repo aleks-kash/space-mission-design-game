@@ -1,0 +1,24 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: space_mission_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - ./mission_command_center:/mission_command_center
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python manage.py runserver 0.0.0.0:8000
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: space_mission_frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend

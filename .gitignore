@@ -1,0 +1,45 @@
+# Virtual Environment & Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.sqlite3
+staticfiles/
+*.log
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Frontend (Node / Vite)
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build artifacts & Executables
+dist/
+build/
+*.zip
+*.spec.bak
+*.manifest
+
+# ChromaDB (Local binary vector database only)
+mission_command_center/archive_db/
+
+# Wiki - TODO: Remove after final project step
+mission_command_center/
+AGENTS.md
+
+# IDE & OS
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+.DS_Store
+Thumbs.db

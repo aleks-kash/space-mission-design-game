@@ -1,5 +1,5 @@
 # Makefile — Space Mission Design Game & Mission Command Center
-.PHONY: help install up down dev build build-frontend build-itch exe rag-index rag-search clean
+.PHONY: help install up down dev build build-frontend build-itch dev-react-game build-react-game build-react-itch exe rag-index rag-search clean
 
 # Platform detection & binaries
 PYTHON ?= .\venv\Scripts\python.exe
@@ -13,6 +13,9 @@ help:
 	@echo   make dev            - Build frontend & run local Django server
 	@echo   make build          - Build production frontend (HTML5 for itch.io)
 	@echo   make build-itch     - Package dist/ into itch.io deployable ZIP bundle
+	@echo   make dev-react-game - Run Vite dev server for standalone game_on_react
+	@echo   make build-react-game - Build standalone game_on_react
+	@echo   make build-react-itch - Package game_on_react into itch.io deployable ZIP
 	@echo   make exe            - Build standalone desktop executable via PyInstaller
 	@echo   make up             - Start containers via Docker Compose
 	@echo   make down           - Stop Docker Compose containers
@@ -41,6 +44,21 @@ build-itch: build-frontend
 	@echo Packaging game/frontend/dist for itch.io HTML5 upload...
 	powershell -Command "Compress-Archive -Path game/frontend/dist/* -DestinationPath game/space-mission-itch-html5.zip -Force"
 	@echo [OK] Created game/space-mission-itch-html5.zip ready for itch.io!
+
+dev-react-game:
+	@echo Starting Vite dev server for game_on_react...
+	npm --prefix game_on_react run dev
+
+build-react-game:
+	@echo Building standalone React TypeScript game in game_on_react...
+	npm --prefix game_on_react run build
+	@echo [OK] Built in game_on_react/dist/
+
+build-react-itch: build-react-game
+	@echo Packaging game_on_react for itch.io HTML5...
+	powershell -Command "Compress-Archive -Path game_on_react/dist/* -DestinationPath game_on_react/space-mission-itch.zip -Force"
+	@echo [OK] Created game_on_react/space-mission-itch.zip ready for itch.io!
+
 
 exe: build-frontend
 	@echo Building standalone Windows desktop executable with PyInstaller...

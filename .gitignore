@@ -14,6 +14,9 @@ staticfiles/
 !.env.example
 
 # Frontend (Node / Vite)
+game/frontend/node_modules/
+game/frontend/dist/
+game/frontend/.vite/
 frontend/node_modules/
 frontend/dist/
 frontend/.vite/
@@ -35,7 +38,8 @@ mission_command_center/archive_db/
 mission_command_center/
 AGENTS.md
 
-# IDE & OS
+# IDE, Agents & OS
+.agents/
 .idea/
 .vscode/
 *.suo

@@ -19,6 +19,10 @@ hiddenimports = [
     'corsheaders',
     'simulator',
     'space_mission_backend',
+    'webview',
+    'webview.platforms.winforms',
+    'clr',
+    'pythonnet',
 ] + collect_submodules('simulator')
 
 a = Analysis(

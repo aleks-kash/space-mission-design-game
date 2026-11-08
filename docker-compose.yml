@@ -1,13 +1,13 @@
 services:
   backend:
     build:
-      context: ./backend
+      context: ./game/backend
       dockerfile: Dockerfile
     container_name: space_mission_backend
     ports:
       - "8000:8000"
     volumes:
-      - ./backend:/app
+      - ./game/backend:/app
       - ./mission_command_center:/mission_command_center
     environment:
       - PYTHONUNBUFFERED=1
@@ -15,7 +15,7 @@ services:
 
   frontend:
     build:
-      context: ./frontend
+      context: ./game/frontend
       dockerfile: Dockerfile
     container_name: space_mission_frontend
     ports:

@@ -25,32 +25,32 @@ install:
 	python -m venv venv
 	@echo [2/3] Installing Python backend & ChromaDB dependencies...
 	$(PYTHON) -m pip install --upgrade pip
-	$(PYTHON) -m pip install -r backend/requirements.txt
+	$(PYTHON) -m pip install -r game/backend/requirements.txt
 	@echo [3/3] Installing React Frontend dependencies...
-	cd frontend && npm install
+	cd game/frontend && npm install
 	@echo [OK] Installation complete!
 
 build: build-frontend
 
 build-frontend:
 	@echo Building React TypeScript frontend...
-	cd frontend && npm run build
-	@echo [OK] Frontend built to frontend/dist/
+	cd game/frontend && npm run build
+	@echo [OK] Frontend built to game/frontend/dist/
 
 build-itch: build-frontend
-	@echo Packaging frontend/dist for itch.io HTML5 upload...
-	powershell -Command "Compress-Archive -Path frontend/dist/* -DestinationPath space-mission-itch-html5.zip -Force"
-	@echo [OK] Created space-mission-itch-html5.zip ready for itch.io!
+	@echo Packaging game/frontend/dist for itch.io HTML5 upload...
+	powershell -Command "Compress-Archive -Path game/frontend/dist/* -DestinationPath game/space-mission-itch-html5.zip -Force"
+	@echo [OK] Created game/space-mission-itch-html5.zip ready for itch.io!
 
 exe: build-frontend
 	@echo Building standalone Windows desktop executable with PyInstaller...
-	$(PYINSTALLER) --noconfirm space-mission.spec
-	@echo [OK] Executable generated in dist/space-mission-design-game.exe
+	cd game && ..\$(PYINSTALLER) --noconfirm space-mission.spec
+	@echo [OK] Executable generated in game/dist/space-mission-design-game.exe
 
 dev: build-frontend
 	@echo Starting local development server on http://127.0.0.1:8000/
 	powershell -Command "Start-Process 'http://127.0.0.1:8000/api/status/'"
-	cd backend && ..\$(PYTHON) manage.py runserver 0.0.0.0:8000
+	cd game/backend && ..\..\$(PYTHON) manage.py runserver 0.0.0.0:8000
 
 up:
 	@echo Starting Docker Compose stack...

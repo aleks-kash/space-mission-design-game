@@ -40,38 +40,38 @@ GOTO end
 echo [1/3] Setting up Python virtual environment...
 python -m venv venv
 echo [2/3] Installing Python dependencies...
-%PYTHON% -m pip install -r backend\requirements.txt
+%PYTHON% -m pip install -r game\backend\requirements.txt
 echo [3/3] Installing Frontend dependencies...
-cd frontend && npm install && cd ..
+cd game\frontend && npm install && cd ..\..
 echo [OK] Installed!
 GOTO end
 
 :build
 :build_frontend
 echo Building React TypeScript frontend...
-cd frontend && npm run build && cd ..
-echo [OK] Built in frontend/dist/
+cd game\frontend && npm run build && cd ..\..
+echo [OK] Built in game/frontend/dist/
 GOTO end
 
 :build_itch
 CALL :build_frontend
 echo Packaging for itch.io HTML5...
-powershell -Command "Compress-Archive -Path frontend/dist/* -DestinationPath space-mission-itch-html5.zip -Force"
-echo [OK] Created space-mission-itch-html5.zip!
+powershell -Command "Compress-Archive -Path game/frontend/dist/* -DestinationPath game/space-mission-itch-html5.zip -Force"
+echo [OK] Created game/space-mission-itch-html5.zip!
 GOTO end
 
 :build_exe
 CALL :build_frontend
 echo Building executable with PyInstaller...
-%PYINSTALLER% --noconfirm space-mission.spec
-echo [OK] Executable generated in dist/
+cd game && ..\%PYINSTALLER% --noconfirm space-mission.spec && cd ..
+echo [OK] Executable generated in game/dist/
 GOTO end
 
 :dev
 CALL :build_frontend
 echo Starting Django server...
 powershell -Command "Start-Process 'http://127.0.0.1:8000/api/status/'"
-cd backend && ..\%PYTHON% manage.py runserver 0.0.0.0:8000
+cd game\backend && ..\..\%PYTHON% manage.py runserver 0.0.0.0:8000
 GOTO end
 
 :up

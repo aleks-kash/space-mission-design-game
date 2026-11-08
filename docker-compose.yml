@@ -22,3 +22,12 @@ services:
       - "5173:80"
     depends_on:
       - backend
+
+  game_on_react:
+    build:
+      context: ./game_on_react
+      dockerfile: Dockerfile
+    container_name: space_mission_react_game
+    ports:
+      - "5174:80"
+

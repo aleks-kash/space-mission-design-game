@@ -49,7 +49,6 @@ export default function MainMenu({
         flexDirection: 'column',
         alignItems: 'center',
         gap: '24px',
-        boxShadow: '0 16px 48px rgba(0, 0, 0, 0.7), 0 0 32px rgba(0, 240, 255, 0.15)',
         zIndex: 1
       }}>
         {/* Emblem */}

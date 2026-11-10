@@ -8,11 +8,47 @@ import { AlertsView } from './AlertsView';
 import { MissionView } from './MissionView';
 import { ConflictView } from './ConflictView';
 import { CrewDock } from './CrewDock';
+import { RadioFeedBlock, RadioMessage } from './RadioFeedBlock';
 
 interface CommandCenterScreenProps {
   onBackToMenu: () => void;
   isDarkTheme: boolean;
 }
+
+const INITIAL_RADIO_MESSAGES: RadioMessage[] = [
+  {
+    id: 'msg-1',
+    senderRole: 'CMD',
+    senderName: 'Руководитель',
+    text: 'Посадочный коридор С-2 утвержден. Ожидается телеметрия с метеозонда.',
+    time: '11:40',
+    accentColor: 'bg-blue-900/60 text-blue-300 border border-blue-500/40',
+  },
+  {
+    id: 'msg-2',
+    senderRole: 'SCI',
+    senderName: 'Ученый',
+    text: 'Обнаружена высокая концентрация подповерхностного льда в С-2. Чистота 94%.',
+    time: '11:42',
+    accentColor: 'bg-emerald-900/60 text-emerald-300 border border-emerald-500/40',
+  },
+  {
+    id: 'msg-3',
+    senderRole: 'NAV',
+    senderName: 'Баллистик',
+    text: 'Атмосферный сдвиг в секторе А-1 превышает лимит. Пересчитываем глиссаду.',
+    time: '11:45',
+    accentColor: 'bg-purple-900/60 text-purple-300 border border-purple-500/40',
+  },
+  {
+    id: 'msg-4',
+    senderRole: 'ENG',
+    senderName: 'Инженер',
+    text: 'Обогрев радарных датчиков запущен. Энергосеть готова к спуску.',
+    time: '11:47',
+    accentColor: 'bg-amber-900/60 text-amber-300 border border-amber-500/40',
+  },
+];
 
 export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
   onBackToMenu,
@@ -24,8 +60,40 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
   const [activePopoverSlot, setActivePopoverSlot] = useState<number | null>(null);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(false);
   const [isCrewMinimized, setIsCrewMinimized] = useState<boolean>(false);
+  const [radioMessages, setRadioMessages] = useState<RadioMessage[]>(INITIAL_RADIO_MESSAGES);
 
   const currentCrew = CREW_MEMBERS[activeCrewId];
+
+  // При выборе члена экипажа в доке добавляем его новую реплику в радиоэфир (если её ещё нет последней)
+  const handleSelectCrew = (id: CrewRole) => {
+    setActiveCrewId(id);
+    setActivePopoverSlot(null);
+
+    const member = CREW_MEMBERS[id];
+    const roleUpper = id.toUpperCase() as 'CMD' | 'SCI' | 'NAV' | 'ENG';
+    const accentColor =
+      id === 'cmd'
+        ? 'bg-blue-900/60 text-blue-300 border border-blue-500/40'
+        : id === 'sci'
+          ? 'bg-emerald-900/60 text-emerald-300 border border-emerald-500/40'
+          : id === 'nav'
+            ? 'bg-purple-900/60 text-purple-300 border border-purple-500/40'
+            : 'bg-amber-900/60 text-amber-300 border border-amber-500/40';
+
+    const cleanQuote = member.quote.replace(/[«»]/g, '').trim();
+
+    setRadioMessages(prev => [
+      ...prev,
+      {
+        id: `msg-${Date.now()}`,
+        senderRole: roleUpper,
+        senderName: member.name,
+        text: cleanQuote,
+        time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }),
+        accentColor,
+      },
+    ]);
+  };
 
   const handleTogglePopover = (slotIndex: number) => {
     setActivePopoverSlot(prev => (prev === slotIndex ? null : slotIndex));
@@ -65,13 +133,20 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
           paddingTop: '20px',
         }}
       >
-        {/* Боковые вкладки категорий */}
+        {/* Боковые вкладки категорий + блок Радиоэфира слева внизу */}
         <SidebarFolders
           activeFolder={activeFolder}
           onSelectFolder={setActiveFolder}
           isCollapsed={isSidebarCollapsed}
           onToggleCollapse={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
           isDark={isDarkTheme}
+          radioFeedNode={
+            <RadioFeedBlock
+              messages={radioMessages}
+              isDark={isDarkTheme}
+              isCollapsed={isSidebarCollapsed}
+            />
+          }
         />
 
         {/* Основной контент выбранной категории */}
@@ -100,11 +175,7 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
           <CrewDock
             crewList={Object.values(CREW_MEMBERS)}
             activeCrewId={activeCrewId}
-            onSelectCrew={(id) => {
-              setActiveCrewId(id);
-              setActivePopoverSlot(null);
-            }}
-            radioQuote={currentCrew.quote}
+            onSelectCrew={handleSelectCrew}
             isMinimized={isCrewMinimized}
             onToggleMinimize={() => setIsCrewMinimized(!isCrewMinimized)}
             isDark={isDarkTheme}

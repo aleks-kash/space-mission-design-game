@@ -5,7 +5,6 @@ interface CrewDockProps {
   crewList: CrewMember[];
   activeCrewId: CrewRole;
   onSelectCrew: (id: CrewRole) => void;
-  radioQuote: string;
   isMinimized: boolean;
   onToggleMinimize: () => void;
   isDark: boolean;
@@ -15,7 +14,6 @@ export const CrewDock: React.FC<CrewDockProps> = ({
   crewList,
   activeCrewId,
   onSelectCrew,
-  radioQuote,
   isMinimized,
   onToggleMinimize,
   isDark,
@@ -26,35 +24,6 @@ export const CrewDock: React.FC<CrewDockProps> = ({
         isDark ? 'bg-slate-950/90 border-slate-700/80 text-slate-100' : 'bg-white/95 border-slate-200 text-slate-800'
       }`}
     >
-      {/* Radio stream top ticker */}
-      <div
-        className={`mb-2.5 pb-2 border-b flex items-center justify-between text-xs font-mono transition-colors ${
-          isDark ? 'border-slate-800' : 'border-slate-200'
-        }`}
-      >
-        <div className="flex items-center gap-2 overflow-hidden min-w-0">
-          <span
-            className={`px-2 py-0.5 rounded text-[10px] font-bold border shrink-0 ${
-              isDark
-                ? 'bg-blue-500/20 text-blue-300 border-blue-500/40'
-                : 'bg-blue-100 text-blue-700 border-blue-300'
-            }`}
-          >
-            РАДИОЭФИР // {activeCrewId.toUpperCase()}
-          </span>
-          <p className="truncate text-[11px] italic text-slate-400">
-            {radioQuote}
-          </p>
-        </div>
-
-        <div className="flex items-center gap-1.5 shrink-0 pl-3">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-[10px] text-emerald-500 font-bold uppercase tracking-wider">
-            Связь стабильна
-          </span>
-        </div>
-      </div>
-
       {/* Crew Grid + Minimize Button */}
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 sm:gap-3 flex-1 overflow-x-auto">

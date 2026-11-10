@@ -112,7 +112,7 @@ export const SidebarFolders: React.FC<SidebarFoldersProps> = ({
         </div>
 
         {/* Folders navigation */}
-        <nav className="flex flex-col gap-3 font-mono">
+        <nav className="flex flex-col gap-5 pt-2 pb-2 font-mono">
           {folders.map((folder) => {
             const isActive = activeFolder === folder.id;
 

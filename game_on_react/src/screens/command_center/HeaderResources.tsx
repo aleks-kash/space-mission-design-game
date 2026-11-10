@@ -3,7 +3,7 @@ import { ResourceItem } from './types';
 
 interface HeaderResourcesProps {
   missionName: string;
-  badgeText: string;
+  badgeText?: string;
   resources: ResourceItem[];
   activePopoverSlot: number | null;
   onTogglePopover: (index: number) => void;
@@ -14,7 +14,6 @@ interface HeaderResourcesProps {
 
 export const HeaderResources: React.FC<HeaderResourcesProps> = ({
   missionName,
-  badgeText,
   resources,
   activePopoverSlot,
   onTogglePopover,
@@ -53,15 +52,6 @@ export const HeaderResources: React.FC<HeaderResourcesProps> = ({
           <span className="text-sm font-black font-mono tracking-wide">
             {missionName}
           </span>
-          <span
-            className={`text-[10px] font-mono px-2 py-0.5 rounded font-bold uppercase tracking-wider border ${
-              isDark
-                ? 'bg-blue-500/10 border-blue-400/40 text-blue-300'
-                : 'bg-blue-50 border-blue-300 text-blue-700'
-            }`}
-          >
-            {badgeText}
-          </span>
         </div>
       </div>
 
@@ -74,7 +64,7 @@ export const HeaderResources: React.FC<HeaderResourcesProps> = ({
               <button
                 key={res.id}
                 onClick={() => onTogglePopover(idx)}
-                className={`text-left rounded-lg px-3 py-1 font-mono flex flex-col justify-center min-w-[125px] border transition-all cursor-pointer select-none ${
+                className={`text-left rounded-lg px-4 py-2 font-mono flex flex-col justify-center min-w-[165px] border transition-all cursor-pointer select-none ${
                   isActive
                     ? isDark
                       ? 'bg-slate-800 border-cyan-400 ring-2 ring-cyan-500/30'
@@ -84,11 +74,11 @@ export const HeaderResources: React.FC<HeaderResourcesProps> = ({
                       : 'bg-slate-50 border-slate-200 hover:border-slate-300 shadow-xs'
                 }`}
               >
-                <div className="text-[9px] uppercase tracking-wider text-slate-400 flex items-center justify-between">
+                <div className="text-xs uppercase tracking-wider text-slate-400 flex items-center justify-between font-extrabold gap-2">
                   <span>{res.label}</span>
                   {res.subValue && (
                     <span
-                      className={`font-bold text-[8px] ${
+                      className={`font-black text-xs ${
                         res.isWarning
                           ? 'text-amber-500'
                           : res.isPositive
@@ -100,7 +90,7 @@ export const HeaderResources: React.FC<HeaderResourcesProps> = ({
                     </span>
                   )}
                 </div>
-                <div className="text-xs font-bold font-mono tracking-wide">
+                <div className="text-base sm:text-lg font-black font-mono tracking-wide mt-1">
                   {res.value}
                 </div>
               </button>

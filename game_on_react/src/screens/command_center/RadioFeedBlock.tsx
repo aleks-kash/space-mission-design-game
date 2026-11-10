@@ -50,7 +50,7 @@ export const RadioFeedBlock: React.FC<RadioFeedBlockProps> = ({
 
   return (
     <div
-      className={`rounded-2xl border p-3 flex flex-col font-mono shrink-0 transition-colors shadow-lg h-44 sm:h-52 ${
+      className={`rounded-2xl border p-3.5 flex flex-col font-mono shrink-0 transition-colors shadow-lg h-56 sm:h-64 ${
         isDark
           ? 'bg-slate-950/90 border-slate-800 text-slate-200'
           : 'bg-white border-slate-200 text-slate-800 shadow-sm'
@@ -58,20 +58,20 @@ export const RadioFeedBlock: React.FC<RadioFeedBlockProps> = ({
     >
       {/* Header блока радиоэфира */}
       <div
-        className={`pb-2 mb-2 border-b flex items-center justify-between text-xs shrink-0 ${
+        className={`pb-2.5 mb-2.5 border-b flex items-center justify-between shrink-0 ${
           isDark ? 'border-slate-800' : 'border-slate-200'
         }`}
       >
-        <div className="flex items-center gap-1.5">
-          <span className="text-sm">📻</span>
-          <span className="text-[10px] font-black uppercase tracking-wider text-blue-500">
-            РАДИОЭФИР // КАНАЛ СВЯЗИ
+        <div className="flex items-center gap-2">
+          <span className="text-base">📻</span>
+          <span className="text-xs sm:text-sm font-black uppercase tracking-wider text-blue-500">
+            РАДИОЭФИР
           </span>
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-[9px] text-emerald-500 font-bold uppercase tracking-wider">
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="text-xs text-emerald-500 font-bold uppercase tracking-wider">
             ОНЛАЙН
           </span>
         </div>
@@ -80,29 +80,26 @@ export const RadioFeedBlock: React.FC<RadioFeedBlockProps> = ({
       {/* Прокручиваемый список сообщений радиоэфира */}
       <div
         ref={scrollRef}
-        className="flex-1 overflow-y-auto pr-1 space-y-2 select-text text-xs leading-relaxed"
-        style={{
-          scrollbarWidth: 'thin',
-        }}
+        className="flex-1 overflow-y-auto pr-1.5 space-y-2.5 select-text leading-relaxed custom-scrollbar"
       >
         {messages.map((msg) => (
           <div
             key={msg.id}
-            className={`p-2 rounded-lg border transition-colors ${
+            className={`p-2.5 rounded-lg border transition-colors ${
               isDark
                 ? 'bg-slate-900/70 border-slate-800/80 hover:border-slate-700'
                 : 'bg-slate-50 border-slate-200 hover:border-slate-300'
             }`}
           >
-            <div className="flex items-center justify-between text-[9px] mb-1">
+            <div className="flex items-center justify-between mb-1.5">
               <span
-                className={`font-black uppercase px-1.5 py-0.2 rounded font-mono ${msg.accentColor}`}
+                className={`font-black uppercase px-2 py-0.5 rounded font-mono text-[11px] sm:text-xs ${msg.accentColor}`}
               >
                 {msg.senderRole} // {msg.senderName}
               </span>
-              <span className="text-slate-400 text-[9px]">{msg.time}</span>
+              <span className="text-slate-400 text-[11px] font-mono">{msg.time}</span>
             </div>
-            <p className="text-[11px] text-slate-300 font-sans leading-snug">
+            <p className="text-sm text-slate-200 font-sans leading-snug">
               {msg.text}
             </p>
           </div>

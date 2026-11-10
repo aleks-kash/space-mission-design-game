@@ -4,14 +4,37 @@ import CommandCenterScreen from './screens/command_center/CommandCenterScreen'
 
 type ScreenState = 'menu' | 'mission' | 'vab' | 'settings'
 
+const THEME_STORAGE_KEY = 'aurora7_theme'
+
 export default function App() {
   const [currentScreen, setCurrentScreen] = useState<ScreenState>('menu')
-  const [isDarkTheme, setIsDarkTheme] = useState<boolean>(true)
+  const [isDarkTheme, setIsDarkTheme] = useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem(THEME_STORAGE_KEY)
+      return saved !== null ? saved === 'dark' : true
+    } catch {
+      return true
+    }
+  })
 
   const toggleTheme = () => setIsDarkTheme(prev => !prev)
 
+  const resetSettings = () => {
+    try {
+      localStorage.removeItem(THEME_STORAGE_KEY)
+    } catch {
+      // ignore
+    }
+    setIsDarkTheme(true) // По умолчанию тёмная тема
+  }
+
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', isDarkTheme ? 'dark' : 'light')
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, isDarkTheme ? 'dark' : 'light')
+    } catch {
+      // ignore
+    }
   }, [isDarkTheme])
 
   return (
@@ -69,13 +92,47 @@ export default function App() {
                 {isDarkTheme ? '🌙 ТЁМНАЯ' : '☀️ СВЕТЛАЯ'}
               </button>
             </div>
-            <button 
-              className="btn-secondary" 
-              onClick={() => setCurrentScreen('menu')}
-              style={{ width: '100%' }}
-            >
-              ← В Главное Меню
-            </button>
+            <div style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '12px'
+            }}>
+              <button 
+                onClick={resetSettings}
+                style={{
+                  width: '100%',
+                  padding: '11px 18px',
+                  borderRadius: '8px',
+                  border: '1px dashed rgba(239, 68, 68, 0.5)',
+                  background: isDarkTheme ? 'rgba(239, 68, 68, 0.08)' : 'rgba(254, 226, 226, 0.6)',
+                  color: isDarkTheme ? '#fca5a5' : '#b91c1c',
+                  fontSize: '0.85rem',
+                  fontWeight: 600,
+                  letterSpacing: '1px',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease',
+                  textTransform: 'uppercase'
+                }}
+                onMouseEnter={e => {
+                  e.currentTarget.style.background = isDarkTheme ? 'rgba(239, 68, 68, 0.18)' : 'rgba(254, 202, 202, 0.8)'
+                  e.currentTarget.style.borderColor = '#ef4444'
+                }}
+                onMouseLeave={e => {
+                  e.currentTarget.style.background = isDarkTheme ? 'rgba(239, 68, 68, 0.08)' : 'rgba(252, 165, 165, 0.4)'
+                  e.currentTarget.style.borderColor = 'rgba(239, 68, 68, 0.5)'
+                }}
+              >
+                🔄 Сбросить настройки по умолчанию
+              </button>
+
+              <button 
+                className="btn-secondary" 
+                onClick={() => setCurrentScreen('menu')}
+                style={{ width: '100%' }}
+              >
+                ← В Главное Меню
+              </button>
+            </div>
           </div>
         </div>
       )}

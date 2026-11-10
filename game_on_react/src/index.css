@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 :root {
   --bg-space: #070b14;
   --bg-panel: rgba(13, 23, 42, 0.78);

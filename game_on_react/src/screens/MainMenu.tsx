@@ -113,7 +113,7 @@ export default function MainMenu({
             className="btn-primary"
             onClick={onStartMission}
           >
-            🚀 Начать миссию
+            🚀 Командный Центр «Аврора-7»
           </button>
 
           <button 

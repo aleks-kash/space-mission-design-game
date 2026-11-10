@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import MainMenu from './screens/MainMenu'
+import CommandCenterScreen from './screens/command_center/CommandCenterScreen'
 
 type ScreenState = 'menu' | 'mission' | 'vab' | 'settings'
 
@@ -16,7 +17,11 @@ export default function App() {
         />
       )}
 
-      {currentScreen !== 'menu' && (
+      {currentScreen === 'mission' && (
+        <CommandCenterScreen onBackToMenu={() => setCurrentScreen('menu')} />
+      )}
+
+      {currentScreen !== 'menu' && currentScreen !== 'mission' && (
         <div style={{
           display: 'flex',
           flexDirection: 'column',
@@ -27,7 +32,6 @@ export default function App() {
         }}>
           <div className="panel" style={{ padding: '30px 40px', textAlign: 'center' }}>
             <h2 style={{ color: 'var(--cyan)', marginBottom: '10px' }}>
-              {currentScreen === 'mission' && '🚀 Экран полета'}
               {currentScreen === 'vab' && '🛠️ Конструктор ракеты (VAB)'}
               {currentScreen === 'settings' && '⚙️ Настройки и сохранения'}
             </h2>

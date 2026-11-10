@@ -67,12 +67,12 @@ export const CrewDock: React.FC<CrewDockProps> = ({
 
                   {/* Role Name pill */}
                   <div
-                    className={`py-1 px-1.5 rounded-md text-center font-mono text-[11px] font-bold uppercase tracking-wider transition-colors ${
+                    className={`py-1.5 px-2 rounded-md text-center font-mono text-xs sm:text-sm font-black uppercase tracking-wider transition-colors ${
                       isActive
                         ? 'bg-blue-600 text-white shadow-xs'
                         : isDark
-                          ? 'bg-slate-800 text-slate-300'
-                          : 'bg-slate-200 text-slate-700'
+                          ? 'bg-slate-800 text-slate-200'
+                          : 'bg-slate-200 text-slate-800'
                     }`}
                   >
                     {member.name}

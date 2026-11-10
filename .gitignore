@@ -28,6 +28,7 @@ yarn-error.log*
 game_on_react/node_modules/
 game_on_react/dist/
 game_on_react/.vite/
+stitch_design/
 
 # Build artifacts & Executables
 dist/

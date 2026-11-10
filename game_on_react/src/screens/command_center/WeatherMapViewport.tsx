@@ -14,6 +14,22 @@ export const WeatherMapViewport: React.FC<WeatherMapViewportProps> = ({
   telemetry,
   isDark,
 }) => {
+  // Вычисляем базовую скорость из телеметрии (по умолчанию 12.4 м/с)
+  const baseSpeed = parseFloat(telemetry.windSpeed) || 12.4;
+  // Штормовой сдвиг (34 м/с)
+  const stormSpeed = parseFloat(telemetry.windShear.replace(/[^0-9.]/g, '')) || 34;
+
+  // Рассчитываем длительность анимации (замедлили ещё в 2 раза: 160 / speed)
+  // При 34 м/с (шторм) -> ~4.7s, при 12 м/с -> ~13s, при 4.8 м/с -> ~33s
+  const calculateDuration = (speed: number) => {
+    const clamped = Math.max(2, Math.min(60, speed));
+    return `${(160 / clamped).toFixed(2)}s`;
+  };
+
+  const normalWindDuration = calculateDuration(baseSpeed);
+  const fastWindDuration = calculateDuration(baseSpeed * 1.5);
+  const stormWindDuration = calculateDuration(stormSpeed);
+  const calmWindDuration = calculateDuration(4.8); // Сектор С-2 (4.8 м/с)
   return (
     <div
       className={`relative flex-1 w-full h-full rounded-2xl border overflow-hidden flex flex-col transition-colors shadow-2xl ${
@@ -159,10 +175,46 @@ export const WeatherMapViewport: React.FC<WeatherMapViewportProps> = ({
                 </linearGradient>
               </defs>
               <g fill="none">
-                <path d="M -20,130 Q 180,100 360,180 T 740,160 T 1050,130" stroke="url(#streamGrad)" strokeDasharray="10 14" strokeLinecap="round" strokeWidth="3" />
-                <path d="M -10,190 Q 220,160 420,250 T 800,220 T 1050,230" stroke="url(#streamGrad)" strokeDasharray="8 12" strokeLinecap="round" strokeWidth="2.5" />
-                <path d="M 640,190 C 840,170 940,310 820,340 C 720,360 700,270 800,250" stroke="url(#stormGrad)" strokeDasharray="8 10" strokeLinecap="round" strokeWidth="3" />
-                <path d="M 20,370 Q 300,320 500,400 T 900,350 T 1050,380" stroke="url(#streamGrad)" strokeDasharray="12 16" strokeLinecap="round" strokeWidth="2" />
+                {/* Спокойный поток возле посадочной зоны C-2 (4.8 м/с, период паттерна: 10+14 = 24px) */}
+                <path
+                  d="M -20,130 Q 180,100 360,180 T 740,160 T 1050,130"
+                  stroke="url(#streamGrad)"
+                  strokeDasharray="10 14"
+                  strokeLinecap="round"
+                  strokeWidth="3"
+                  className="wind-stream-flow-24"
+                  style={{ '--wind-duration': calmWindDuration } as React.CSSProperties}
+                />
+                {/* Среднескоростной поток (базовая скорость 12.4 м/с, период паттерна: 8+12 = 20px) */}
+                <path
+                  d="M -10,190 Q 220,160 420,250 T 800,220 T 1050,230"
+                  stroke="url(#streamGrad)"
+                  strokeDasharray="8 12"
+                  strokeLinecap="round"
+                  strokeWidth="2.5"
+                  className="wind-stream-flow-20"
+                  style={{ '--wind-duration': normalWindDuration } as React.CSSProperties}
+                />
+                {/* Ускоренный нижний фронт (18.6 м/с, период паттерна: 12+16 = 28px) */}
+                <path
+                  d="M 20,370 Q 300,320 500,400 T 900,350 T 1050,380"
+                  stroke="url(#streamGrad)"
+                  strokeDasharray="12 16"
+                  strokeLinecap="round"
+                  strokeWidth="2"
+                  className="wind-stream-flow-28"
+                  style={{ '--wind-duration': fastWindDuration } as React.CSSProperties}
+                />
+                {/* Опасный грозовой вихрь сектора А-1 (34 м/с, период паттерна: 8+10 = 18px) */}
+                <path
+                  d="M 640,190 C 840,170 940,310 820,340 C 720,360 700,270 800,250"
+                  stroke="url(#stormGrad)"
+                  strokeDasharray="8 10"
+                  strokeLinecap="round"
+                  strokeWidth="3.5"
+                  className="wind-stream-flow-18"
+                  style={{ '--wind-duration': stormWindDuration } as React.CSSProperties}
+                />
               </g>
             </svg>
           </div>

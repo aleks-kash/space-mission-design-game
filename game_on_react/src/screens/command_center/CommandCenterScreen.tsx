@@ -11,13 +11,16 @@ import { CrewDock } from './CrewDock';
 
 interface CommandCenterScreenProps {
   onBackToMenu: () => void;
+  isDarkTheme: boolean;
 }
 
-export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({ onBackToMenu }) => {
+export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
+  onBackToMenu,
+  isDarkTheme,
+}) => {
   const [activeCrewId, setActiveCrewId] = useState<CrewRole>('cmd');
   const [activeFolder, setActiveFolder] = useState<FolderId>('weather');
   const [activeMapLayer, setActiveMapLayer] = useState<MapLayer>('isotopes');
-  const [isDarkTheme, setIsDarkTheme] = useState<boolean>(true); // Тёмная тема по умолчанию (с возможностью переключения)
   const [activePopoverSlot, setActivePopoverSlot] = useState<number | null>(null);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(false);
   const [isCrewMinimized, setIsCrewMinimized] = useState<boolean>(false);
@@ -40,7 +43,7 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({ onBack
         backgroundSize: '24px 24px',
       }}
     >
-      {/* 1. Верхняя статусная панель ресурсов и переключатель темы */}
+      {/* 1. Верхняя статусная панель ресурсов */}
       <HeaderResources
         missionName="АВРОРА-7: АРКТИЧЕСКИЙ ГОРИЗОНТ"
         badgeText={currentCrew.badge}
@@ -49,7 +52,6 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({ onBack
         onTogglePopover={handleTogglePopover}
         onClosePopover={() => setActivePopoverSlot(null)}
         isDark={isDarkTheme}
-        onToggleTheme={() => setIsDarkTheme(!isDarkTheme)}
         onBackToMenu={onBackToMenu}
       />
 

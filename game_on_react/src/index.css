@@ -150,3 +150,51 @@ html, body, #root {
   50% { opacity: 1; }
 }
 
+/* Dynamic Seamless Wind Flow Animations */
+/* Чтобы анимация не дёргалась при зацикливании (0% -> 100%), 
+   смещение (offset) обязано быть строго кратно длине паттерна (dash + gap):
+   - для dasharray 10 14 (сумма 24): 24 * 5 = 120
+   - для dasharray 8 12 (сумма 20): 20 * 6 = 120
+   - для dasharray 12 16 (сумма 28): 28 * 5 = 140
+   - для dasharray 8 10 (сумма 18): 18 * 8 = 144
+*/
+@keyframes windFlow24 {
+  from { stroke-dashoffset: 120; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes windFlow20 {
+  from { stroke-dashoffset: 120; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes windFlow28 {
+  from { stroke-dashoffset: 140; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes windFlow18 {
+  from { stroke-dashoffset: 144; }
+  to { stroke-dashoffset: 0; }
+}
+
+.wind-stream-flow-24 {
+  animation: windFlow24 linear infinite;
+  animation-duration: var(--wind-duration, 8s);
+}
+
+.wind-stream-flow-20 {
+  animation: windFlow20 linear infinite;
+  animation-duration: var(--wind-duration, 5s);
+}
+
+.wind-stream-flow-28 {
+  animation: windFlow28 linear infinite;
+  animation-duration: var(--wind-duration, 4s);
+}
+
+.wind-stream-flow-18 {
+  animation: windFlow18 linear infinite;
+  animation-duration: var(--wind-duration, 2s);
+}
+

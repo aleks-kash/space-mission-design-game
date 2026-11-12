@@ -68,7 +68,7 @@ GOTO end
 
 :dev_react_game
 echo Starting Vite dev server for game_on_react...
-powershell -Command "Start-Process 'http://localhost:5174/'"
+powershell -Command "Start-Process 'http://localhost:5175/'"
 npm --prefix game_on_react run dev
 GOTO end
 

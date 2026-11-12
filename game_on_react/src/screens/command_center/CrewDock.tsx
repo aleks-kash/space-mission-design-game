@@ -26,17 +26,19 @@ export const CrewDock: React.FC<CrewDockProps> = ({
     >
       {/* Crew Grid + Minimize Button */}
       <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2 sm:gap-3 flex-1 overflow-x-auto">
+        <div className="flex items-center justify-center gap-2 sm:gap-3 flex-1 overflow-x-auto">
           {crewList.map((member) => {
             const isActive = member.id === activeCrewId;
             return (
               <button
                 key={member.id}
                 onClick={() => onSelectCrew(member.id)}
-                className="flex-1 text-left cursor-pointer group active:scale-[0.98] transition-transform min-w-[100px]"
+                className={`text-left cursor-pointer group active:scale-[0.98] transition-transform shrink-0 w-[162px] ${
+                  isMinimized ? 'h-auto' : 'h-[120px]'
+                }`}
               >
                 <div
-                  className={`rounded-xl transition-all border-2 ${
+                  className={`w-full h-full rounded-xl transition-all border-2 flex flex-col justify-between ${
                     isMinimized ? 'p-1.5' : 'p-2'
                   } ${
                     isActive
@@ -51,12 +53,12 @@ export const CrewDock: React.FC<CrewDockProps> = ({
                   {/* Avatar graphic window (hidden when minimized) */}
                   {!isMinimized && (
                     <div
-                      className={`w-full h-20 sm:h-24 rounded-lg bg-gradient-to-b ${member.accentBg} border border-white/20 flex flex-col items-center justify-center overflow-hidden mb-2 relative group-hover:scale-[1.01] transition-transform`}
+                      className={`w-full flex-1 rounded-lg bg-gradient-to-b ${member.accentBg} border border-white/20 flex flex-col items-center justify-center overflow-hidden mb-1.5 relative group-hover:scale-[1.01] transition-transform`}
                     >
-                      <div className="w-10 sm:w-12 h-10 sm:h-12 rounded-full border border-dashed border-white/40 flex items-center justify-center bg-white/10 text-white font-bold text-base sm:text-lg">
+                      <div className="w-8 h-8 rounded-full border border-dashed border-white/40 flex items-center justify-center bg-white/10 text-white font-bold text-sm">
                         👤
                       </div>
-                      <span className="text-[9px] font-mono tracking-widest text-white/80 mt-1 uppercase font-bold">
+                      <span className="text-[9px] font-mono tracking-widest text-white/80 mt-0.5 uppercase font-bold leading-none">
                         {member.number}
                       </span>
                       {isActive && (
@@ -67,7 +69,7 @@ export const CrewDock: React.FC<CrewDockProps> = ({
 
                   {/* Role Name pill */}
                   <div
-                    className={`py-1.5 px-2 rounded-md text-center font-mono text-xs sm:text-sm font-black uppercase tracking-wider transition-colors ${
+                    className={`py-1 px-1.5 rounded-md text-center font-mono text-xs sm:text-sm font-black uppercase tracking-wider transition-colors shrink-0 ${
                       isActive
                         ? 'bg-blue-600 text-white shadow-xs'
                         : isDark

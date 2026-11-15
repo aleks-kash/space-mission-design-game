@@ -1,3 +1,11 @@
+import img01 from './assets/screenshots/01_main_menu.png';
+import img02 from './assets/screenshots/02_mission_select.png';
+import img03 from './assets/screenshots/03_sci_directive.png';
+import img04 from './assets/screenshots/04_alerts_scientist_report.png';
+import img05 from './assets/screenshots/05_progress_engineer_bus.png';
+import img06 from './assets/screenshots/06_alerts_navigator_rocket.png';
+import img07 from './assets/screenshots/07_mission_ready_100.png';
+
 export interface SlideContent {
   id: number;
   slideNumber: string;
@@ -41,7 +49,7 @@ export const SLIDES_DATA: Record<'en' | 'ru', SlideContent[]> = {
           description: "Features genuine NASA Earth Venture missions (TROPICS, RainCube) and certified vendors (SpaceX Falcon 9, Rocket Lab Electron, Blue Canyon Technologies)."
         }
       ],
-      screenshotUrl: "./screenshots/01_main_menu.png",
+      screenshotUrl: img01,
       screenshotCaption: "Main Menu UI: Clean singleplayer campaign launch, expandable cooperative architecture, and system settings.",
       keyTakeaway: "Core Value: Experiential learning that transforms abstract aerospace trade-offs into tangible, consequential gameplay.",
       stats: [
@@ -71,7 +79,7 @@ export const SLIDES_DATA: Record<'en' | 'ru', SlideContent[]> = {
           description: "Clicking 'ACCEPT' immediately commits the command center to this operational objective, broadcasting a radio alert across all crew consoles."
         }
       ],
-      screenshotUrl: "./screenshots/02_mission_select.png",
+      screenshotUrl: img02,
       screenshotCaption: "Mission Selection UI: Available orbital campaigns with telemetry requirements, objectives, and 'ACCEPT' action.",
       keyTakeaway: "Every mission profile sets hard baseline constraints for payload mass, required orbit inclination, and financial margins.",
       stats: [
@@ -101,7 +109,7 @@ export const SLIDES_DATA: Record<'en' | 'ru', SlideContent[]> = {
           description: "Clicking 'Assign Directive' engages a 10–20 second simulation timer in the crew dock with live radio chatter confirming hardware sizing."
         }
       ],
-      screenshotUrl: "./screenshots/03_sci_directive.png",
+      screenshotUrl: img03,
       screenshotCaption: "Scientist Crew Menu: Directives modal showing accuracy, mass, power, and cost trade-off alternatives.",
       keyTakeaway: "Directives let the Director govern high-level strategic trade-offs while the specialist crew executes detailed subsystem sizing.",
       stats: [
@@ -131,7 +139,7 @@ export const SLIDES_DATA: Record<'en' | 'ru', SlideContent[]> = {
           description: "Clicking '✓ Accept Equipment' debits the budget, notifies NASA, and automatically cascades requirements to the Flight Engineer for bus sizing."
         }
       ],
-      screenshotUrl: "./screenshots/04_alerts_scientist_report.png",
+      screenshotUrl: img04,
       screenshotCaption: "Alerts & Technical Reports UI: The Scientist's NASA JPL RainCube radar proposal with full specs and procurement actions.",
       keyTakeaway: "Auditing technical alerts in flight operations prevents downstream cascade failures and validates mission compliance.",
       stats: [
@@ -161,7 +169,7 @@ export const SLIDES_DATA: Record<'en' | 'ru', SlideContent[]> = {
           description: "Selects Blue Canyon Technologies ESPA-Class bus (38.5 kg, 120 W solar array, 3-axis reaction wheel stabilization, $1,650,000 USD)."
         }
       ],
-      screenshotUrl: "./screenshots/05_progress_engineer_bus.png",
+      screenshotUrl: img05,
       screenshotCaption: "Mission Progress UI: Stage 01 validated (33% readiness) and live telemetry tracking the Flight Engineer's bus calculation.",
       keyTakeaway: "Modular staging ensures that every subsystem seamlessly accommodates payload mass, volume, and power budgets.",
       stats: [
@@ -191,7 +199,7 @@ export const SLIDES_DATA: Record<'en' | 'ru', SlideContent[]> = {
           description: "The Navigator presents the optimal launch solution in Alerts; clicking '✓ Accept Equipment' integrates the booster and payload adapter."
         }
       ],
-      screenshotUrl: "./screenshots/06_alerts_navigator_rocket.png",
+      screenshotUrl: img06,
       screenshotCaption: "Flight Navigator Alert Report: Commercial launcher comparison, delta-V orbital requirements, and contract sign-off.",
       keyTakeaway: "Trajectory matching couples physical orbital mechanics with commercial aerospace launch contracts and payload adapter limits.",
       stats: [
@@ -221,7 +229,7 @@ export const SLIDES_DATA: Record<'en' | 'ru', SlideContent[]> = {
           description: "Sets the stage for real-time Cape Canaveral weather GO/NO-GO checks, launch sequence ignition, orbit insertion, and Earth observation science."
         }
       ],
-      screenshotUrl: "./screenshots/07_mission_ready_100.png",
+      screenshotUrl: img07,
       screenshotCaption: "Final Mission Progress UI: 100% Flight Readiness achieved with all three engineering stages validated and ready for countdown.",
       keyTakeaway: "From concept directive to 100% launch pad readiness, the simulator proves the power of integrated multidisciplinary space systems engineering.",
       stats: [
@@ -253,7 +261,7 @@ export const SLIDES_DATA: Record<'en' | 'ru', SlideContent[]> = {
           description: "Реальные миссии программы NASA Earth Venture (RainCube, TROPICS) и сертифицированные подрядчики (SpaceX Falcon 9, Rocket Lab, Blue Canyon Technologies)."
         }
       ],
-      screenshotUrl: "./screenshots/01_main_menu.png",
+      screenshotUrl: img01,
       screenshotCaption: "Главное меню: Запуск одиночной кампании, архитектура кооперативного режима и параметры системы.",
       keyTakeaway: "Ключевая ценность: Обучение через практику — превращение абстрактных инженерных ограничений в наглядный и увлекательный геймплей.",
       stats: [
@@ -283,7 +291,7 @@ export const SLIDES_DATA: Record<'en' | 'ru', SlideContent[]> = {
           description: "Нажатие кнопки «ПРИНЯТЬ» фиксирует целевую задачу и оповещает членов экипажа в радиоэфире о начале проектирования."
         }
       ],
-      screenshotUrl: "./screenshots/02_mission_select.png",
+      screenshotUrl: img02,
       screenshotCaption: "Интерфейс выбора миссий: Список доступных кампаний с техническими требованиями и кнопкой подтверждения.",
       keyTakeaway: "Каждая целевая миссия задает жесткие базовые требования к массе оборудования, наклонению орбиты и допустимому бюджету.",
       stats: [
@@ -313,7 +321,7 @@ export const SLIDES_DATA: Record<'en' | 'ru', SlideContent[]> = {
           description: "Нажатие «Назначить директиву» запускает обратный отсчет симуляции (10–20 сек) со звуковым и радиооповещением экипажа."
         }
       ],
-      screenshotUrl: "./screenshots/03_sci_directive.png",
+      screenshotUrl: img03,
       screenshotCaption: "Меню Ученого: Выпадающее окно директив с параметрами точности, массы, мощности и стоимости.",
       keyTakeaway: "Директивы позволяют Руководителю управлять стратегией миссии, делегируя расчет узлов профильным специалистам.",
       stats: [
@@ -343,7 +351,7 @@ export const SLIDES_DATA: Record<'en' | 'ru', SlideContent[]> = {
           description: "Нажатие «✓ Принять оборудование» списывает бюджет и автоматически передает ТЗ Бортовому инженеру для расчета спутниковой платформы."
         }
       ],
-      screenshotUrl: "./screenshots/04_alerts_scientist_report.png",
+      screenshotUrl: img04,
       screenshotCaption: "Раздел Оповещений: Технический отчет Ученого по радару RainCube с полными ТТХ и кнопками утверждения.",
       keyTakeaway: "Своевременный аудит отчетов в ЦУП исключает каскадные ошибки и гарантирует соответствие миссии требованиям заказчика.",
       stats: [
@@ -373,7 +381,7 @@ export const SLIDES_DATA: Record<'en' | 'ru', SlideContent[]> = {
           description: "Выбрана микроспутниковая платформа Blue Canyon Technologies класса ESPA (38.5 кг, 120 Вт панели, 3-осевая стабилизация, $1,650,000 USD)."
         }
       ],
-      screenshotUrl: "./screenshots/05_progress_engineer_bus.png",
+      screenshotUrl: img05,
       screenshotCaption: "Прогресс миссии: Этап 01 валидирован (33% готовности), активен расчет служебного борта спутника инженером.",
       keyTakeaway: "Модульная структура гарантирует точное соответствие бортовой платформы габаритам, массе и энергопотреблению научной полезной нагрузки.",
       stats: [
@@ -403,7 +411,7 @@ export const SLIDES_DATA: Record<'en' | 'ru', SlideContent[]> = {
           description: "Баллистик формирует отчет в Оповещениях; нажатие «✓ Принять оборудование» завершает контрактацию пусковых услуг."
         }
       ],
-      screenshotUrl: "./screenshots/06_alerts_navigator_rocket.png",
+      screenshotUrl: img06,
       screenshotCaption: "Отчет Баллистика в Оповещениях: Сравнение коммерческих ракет, дельта-V и подписание контракта на запуск.",
       keyTakeaway: "Баллистическое планирование связывает физику орбитального движения с коммерческими контрактами и адаптерами полезной нагрузки.",
       stats: [
@@ -433,7 +441,7 @@ export const SLIDES_DATA: Record<'en' | 'ru', SlideContent[]> = {
           description: "Переход к контролю метеоусловий космодрома Канаверал (GO/NO-GO), зажиганию ракетных ступеней, выведению на орбиту и сбору метеоданных."
         }
       ],
-      screenshotUrl: "./screenshots/07_mission_ready_100.png",
+      screenshotUrl: img07,
       screenshotCaption: "Финальный экран Прогресса миссии: 100% готовность к полету, все три инженерные подсистемы согласованы и готовы к обратному отсчету.",
       keyTakeaway: "От формулирования научной директивы до 100% готовности на стартовом столе — симулятор демонстрирует мощь системной аэрокосмической инженерии.",
       stats: [

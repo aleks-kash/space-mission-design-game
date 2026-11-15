@@ -1,14 +1,20 @@
+import { Language, translations } from './command_center/i18n';
+
 interface MainMenuProps {
-  onStartMission: () => void
-  onOpenVAB: () => void
-  onOpenSettings: () => void
+  onStartMission: () => void;
+  onOpenVAB: () => void;
+  onOpenSettings: () => void;
+  language?: Language;
 }
 
 export default function MainMenu({
   onStartMission,
   onOpenVAB,
-  onOpenSettings
+  onOpenSettings,
+  language = 'en',
 }: MainMenuProps) {
+  const t = translations[language];
+
   return (
     <div style={{
       display: 'flex',
@@ -42,7 +48,7 @@ export default function MainMenu({
       {/* Main Menu Box */}
       <div className="panel" style={{
         width: '100%',
-        maxWidth: '440px',
+        maxWidth: '460px',
         textAlign: 'center',
         padding: '38px 32px',
         display: 'flex',
@@ -96,7 +102,7 @@ export default function MainMenu({
             letterSpacing: '1px',
             textTransform: 'uppercase'
           }}>
-            Центр управления полетами
+            {t.menuSubtitle}
           </p>
         </div>
 
@@ -112,21 +118,21 @@ export default function MainMenu({
             className="btn-primary"
             onClick={onStartMission}
           >
-            🚀 Командный Центр «Аврора-7»
+            {t.menuStartCommandCenter}
           </button>
 
           <button 
             className="btn-secondary"
             onClick={onOpenVAB}
           >
-            🛠️ Конструктор ракет (VAB)
+            {t.menuOpenVAB}
           </button>
 
           <button 
             className="btn-secondary"
             onClick={onOpenSettings}
           >
-            ⚙️ Настройки & Сейвы
+            {t.menuOpenSettings}
           </button>
         </div>
 
@@ -137,10 +143,10 @@ export default function MainMenu({
           letterSpacing: '1px',
           marginTop: '4px'
         }}>
-          VERSION 0.1.0 • HTML5 WEB EDITION
+          {t.menuVersion}
         </div>
       </div>
     </div>
-  )
+  );
 }
 

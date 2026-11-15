@@ -10,6 +10,7 @@ interface HeaderResourcesProps {
   onClosePopover: () => void;
   isDark: boolean;
   onBackToMenu: () => void;
+  menuButtonLabel?: string;
 }
 
 export const HeaderResources: React.FC<HeaderResourcesProps> = ({
@@ -20,6 +21,7 @@ export const HeaderResources: React.FC<HeaderResourcesProps> = ({
   onClosePopover,
   isDark,
   onBackToMenu,
+  menuButtonLabel = 'MENU',
 }) => {
   const activeResource = activePopoverSlot !== null ? resources[activePopoverSlot] : null;
 
@@ -43,9 +45,9 @@ export const HeaderResources: React.FC<HeaderResourcesProps> = ({
               : 'bg-white border-blue-500 text-blue-900 hover:border-blue-600 hover:bg-blue-50 shadow-md shadow-blue-100'
           }`}
           style={{ paddingLeft: '10px', paddingRight: '10px' }}
-          title="Вернуться в меню"
+          title={menuButtonLabel}
         >
-          <span className="tracking-widest uppercase">МЕНЮ</span>
+          <span className="tracking-widest uppercase">{menuButtonLabel}</span>
         </button>
 
         <div className="flex items-center gap-2">

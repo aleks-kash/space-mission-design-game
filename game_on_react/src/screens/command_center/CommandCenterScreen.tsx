@@ -25,9 +25,12 @@ import { ConflictView } from './ConflictView';
 import { CrewDock } from './CrewDock';
 import { RadioFeedBlock, RadioMessage } from './RadioFeedBlock';
 
+import { Language, translations } from './i18n';
+
 interface CommandCenterScreenProps {
   onBackToMenu: () => void;
   isDarkTheme: boolean;
+  language?: Language;
 }
 
 const INITIAL_RADIO_MESSAGES: RadioMessage[] = [
@@ -50,7 +53,9 @@ const getNowTimeStr = () =>
 export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
   onBackToMenu,
   isDarkTheme,
+  language = 'en',
 }) => {
+  const t = translations[language];
   const [activeCrewId, setActiveCrewId] = useState<CrewRole>('cmd');
   const [activeFolder, setActiveFolder] = useState<FolderId>('mission');
   const [activeMapLayer, setActiveMapLayer] = useState<MapLayer>('isotopes');
@@ -441,7 +446,7 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
     >
       {/* 1. Верхняя статусная панель ресурсов */}
       <HeaderResources
-        missionName={acceptedMissionTitle ? `Миссия: «${acceptedMissionTitle}»` : ''}
+        missionName={acceptedMissionTitle ? `${t.missionPrefix}: «${acceptedMissionTitle}»` : ''}
         badgeText={currentCrew.badge}
         resources={dynamicResources}
         activePopoverSlot={activePopoverSlot}
@@ -449,6 +454,7 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
         onClosePopover={() => setActivePopoverSlot(null)}
         isDark={isDarkTheme}
         onBackToMenu={onBackToMenu}
+        menuButtonLabel={t.menuButton}
       />
 
       {/* 2. Центральная рабочая область */}
@@ -472,12 +478,16 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
           onToggleCollapse={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
           isDark={isDarkTheme}
           alertsCount={pendingAlertsCount}
+          language={language}
           radioFeedNode={
             <RadioFeedBlock
               messages={radioMessages}
               isDark={isDarkTheme}
               isCollapsed={isSidebarCollapsed}
               onClickMessage={handleClickRadioMessage}
+              openAlertLabel={t.radioOpenAlert}
+              radioTitleLabel={t.radioTitle}
+              onlineLabel={t.radioOnline}
             />
           }
         />
@@ -507,6 +517,7 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
               onAcceptReport={handleAcceptReport}
               onRejectReport={handleRejectReport}
               currentBudgetCr={budgetCr}
+              language={language}
             />
           )}
 
@@ -515,6 +526,7 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
               isDark={isDarkTheme}
               acceptedMissionTitle={acceptedMissionTitle}
               onAcceptMission={handleAcceptMission}
+              language={language}
             />
           )}
 
@@ -530,6 +542,7 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
               onOpenSciMenu={() => setIsSciSelectOpen(true)}
               onGoToAlerts={() => setActiveFolder('alerts')}
               hasPendingReportForCategory={hasPendingReportForCategory}
+              language={language}
             />
           )}
 
@@ -550,6 +563,7 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
             onAssignSciPriority={handleAssignSciPriority}
             hasAcceptedPayload={Boolean(acceptedPayload)}
             hasPendingSciReport={hasPendingReportForCategory('payload')}
+            language={language}
           />
         </main>
       </div>

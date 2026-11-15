@@ -167,7 +167,7 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
 
           {activeFolder === 'alerts' && <AlertsView isDark={isDarkTheme} />}
 
-          {activeFolder === 'mission' && <MissionView isDark={isDarkTheme} />}
+          {(activeFolder === 'mission' || activeFolder === 'mission_class') && <MissionView isDark={isDarkTheme} />}
 
           {activeFolder === 'conflict' && <ConflictView isDark={isDarkTheme} />}
 

@@ -8,7 +8,7 @@ export default defineConfig({
   // Critical for itch.io iframe and static asset serving
   base: './',
   server: {
-    port: 5174,
+    port: 5175,
     host: true
   }
 })

@@ -2,7 +2,7 @@ export type CrewRole = 'cmd' | 'sci' | 'nav' | 'eng';
 
 export type MapLayer = 'isotopes' | 'spectrum' | 'ions';
 
-export type FolderId = 'alerts' | 'weather' | 'mission' | 'conflict';
+export type FolderId = 'alerts' | 'weather' | 'mission' | 'mission_class' | 'conflict';
 
 export interface ResourceDetailItem {
   label: string;

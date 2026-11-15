@@ -149,7 +149,7 @@ export const translations: Record<Language, Translations> = {
     menuLoadGame: '💾 Load Game',
     menuComingSoonBadge: 'COMING SOON',
     menuOpenSettings: '⚙️ Settings & Language',
-    menuVersion: 'VERSION 0.1.0 • NASA EARTH VENTURE EDITION',
+    menuVersion: 'VERSION 0.1.0',
 
     // Settings
     settingsTitle: '⚙️ System Configuration',
@@ -286,7 +286,7 @@ export const translations: Record<Language, Translations> = {
     menuLoadGame: '💾 Загрузить',
     menuComingSoonBadge: 'СКОРО',
     menuOpenSettings: '⚙️ Настройки и Язык',
-    menuVersion: 'ВЕРСИЯ 0.1.0 • ИЗДАНИЕ NASA EARTH VENTURE',
+    menuVersion: 'ВЕРСИЯ 0.1.0',
 
     // Settings
     settingsTitle: '⚙️ Настройки Системы',

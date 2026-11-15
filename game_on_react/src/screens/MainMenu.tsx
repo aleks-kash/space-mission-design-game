@@ -83,25 +83,6 @@ export default function MainMenu({
           }}>
             Space Mission
           </h1>
-          <div style={{
-            fontSize: '1.15rem',
-            fontWeight: 600,
-            letterSpacing: '3px',
-            color: 'var(--cyan)',
-            marginTop: '3px',
-            textTransform: 'uppercase'
-          }}>
-            Design Game
-          </div>
-          <p style={{
-            fontSize: '0.8rem',
-            color: 'var(--text-muted)',
-            marginTop: '8px',
-            letterSpacing: '1px',
-            textTransform: 'uppercase'
-          }}>
-            {t.menuSubtitle}
-          </p>
         </div>
 
         {/* Menu Buttons Group */}
@@ -205,14 +186,18 @@ export default function MainMenu({
           </button>
         </div>
 
-        {/* Version info footer */}
+        {/* Version info footer (aligned to the right) */}
         <div style={{
+          width: '100%',
+          display: 'flex',
+          justifyContent: 'flex-end',
           fontSize: '0.72rem',
           color: 'var(--text-muted)',
           letterSpacing: '1px',
-          marginTop: '4px'
+          marginTop: '6px',
+          paddingRight: '4px'
         }}>
-          {t.menuVersion}
+          <span>{t.menuVersion}</span>
         </div>
       </div>
     </div>

@@ -38,7 +38,7 @@ export const SLIDES_DATA: Record<'en' | 'ru', SlideContent[]> = {
         },
         {
           title: "Authentic US Aerospace Pedigree",
-          description: "Features genuine NASA Earth Venture missions (TROPICS, CYGNSS, RainCube) and certified vendors (SpaceX Falcon 9, Rocket Lab Electron, Blue Canyon Technologies)."
+          description: "Features genuine NASA Earth Venture missions (TROPICS, RainCube) and certified vendors (SpaceX Falcon 9, Rocket Lab Electron, Blue Canyon Technologies)."
         }
       ],
       screenshotUrl: "./screenshots/01_main_menu.png",
@@ -53,181 +53,181 @@ export const SLIDES_DATA: Record<'en' | 'ru', SlideContent[]> = {
     {
       id: 2,
       slideNumber: "02 / 07",
-      category: "PROBLEM STATEMENT & OBJECTIVES",
-      title: "The Educational Gap in Space Mission Design",
-      subtitle: "Why Traditional Tools Fall Short and How Integrated Simulation Solves It",
-      summary: "Most existing space simulators isolate specific topics — rocket propulsion or orbital maneuvers — without showing how every subsystem imposes hard constraints on the rest of the spacecraft.",
+      category: "STEP 1: MISSION SELECTION",
+      title: "Target Orbital Campaign Selection",
+      subtitle: "Evaluating Environmental Directives, Launch Windows, and Operational Budgets",
+      summary: "The mission begins in the Command Center where the Director selects the primary orbital campaign based on NASA scientific priorities, strict launch windows, and initial capital reserves.",
       bullets: [
         {
-          title: "The Subsystem Isolation Dilemma",
-          description: "Students frequently learn orbital physics or rocketry in siloes, missing how sensor power drain or payload mass impacts bus thermal loops and launch vehicle class."
+          title: "Campaign Choice: Eye of the Cyclone",
+          description: "Atmospheric sounding of tropical cyclones and hurricanes in their genesis phase over equatorial oceans, measuring rapid intensification dynamics."
         },
         {
-          title: "Concrete Engineering Trade-Offs",
-          description: "Every decision carries immediate trade-offs: higher scientific fidelity increases mass, volume, and power demands, requiring larger satellite buses and more costly boosters."
+          title: "Initial Flight Parameters",
+          description: "Allocated budget of $4,850,000 USD, 92% NASA Trust, and a T-48 Days launch window countdown with 4 active NASA contracts."
         },
         {
-          title: "Mission Selection & Campaign Goals",
-          description: "Campaigns such as 'Eye of the Cyclone' challenge players to measure rapid cyclogenesis over warm oceans within strict orbital inclination and budget bounds."
+          title: "Mission Commitment & Onboarding",
+          description: "Clicking 'ACCEPT' immediately commits the command center to this operational objective, broadcasting a radio alert across all crew consoles."
         }
       ],
-      screenshotUrl: "./screenshots/02_mission_select.jpg",
-      screenshotCaption: "Mission Selection Terminal: Selecting active orbital campaigns with real-time budget, trust, and launch window telemetry.",
-      keyTakeaway: "Objective: Demystify complex systems engineering trade-offs through intuitive, hands-on command decisions.",
+      screenshotUrl: "./screenshots/02_mission_select.png",
+      screenshotCaption: "Mission Selection UI: Available orbital campaigns with telemetry requirements, objectives, and 'ACCEPT' action.",
+      keyTakeaway: "Every mission profile sets hard baseline constraints for payload mass, required orbit inclination, and financial margins.",
       stats: [
-        { value: "Zero Guesswork", label: "Predictable Physics Feedback" },
-        { value: "350–550 km", label: "Low Earth Orbit Range" },
-        { value: "30°–35°", label: "Tropical Storm Inclination" }
+        { value: "$4.85M", label: "Starting Capital" },
+        { value: "T-48 d", label: "Launch Window" },
+        { value: "92%", label: "NASA Trust Level" }
       ]
     },
     {
       id: 3,
       slideNumber: "03 / 07",
-      category: "CORE GAMEPLAY & DELEGATION",
-      title: "Crew Command & Technical Directives",
-      subtitle: "Asynchronous NPC Delegation with Dynamic Simulation Wait Times",
-      summary: "Instead of micromanaging raw CAD coordinates, the Director sets high-level technical criteria, delegating deep engineering simulations to specialized NPC division heads.",
+      category: "STEP 2: SCIENTIST DIRECTIVES",
+      title: "Assigning Payload Criteria to the Scientist",
+      subtitle: "Configuring Scientific Priorities & Modeling Real-Time Engineering Simulation",
+      summary: "The Director opens the Scientist (SCI) dock menu to dispatch a specific payload design directive, triggering a physics-based simulation with a realistic latency countdown.",
       bullets: [
         {
-          title: "Targeted Scientific Directives",
-          description: "Command the Scientist (SCI) via dropdown directives: Maximum Accuracy (98% fidelity), Ultra-Compact (2.8 kg), or Balanced Configuration (Cost/Quality)."
+          title: "Directive: Maximum Observation Accuracy",
+          description: "Prioritizes science fidelity (98% quality rating) to resolve micro-scale convective updrafts inside cyclone eye walls at higher mass and cost."
         },
         {
-          title: "Realistic Computational Latency",
-          description: "Specialists do not return instantaneous answers; an animated 10–20 second simulation timer reflects real-world engineering modeling time."
+          title: "Alternative Design Trade-offs",
+          description: "Ultra-Compact Form Factor (2.8 kg / 7 W) vs. Balanced Configuration (183 GHz scanning microwave radiometer, 5.5 kg / 14 W)."
         },
         {
-          title: "Live Radio Net Comms",
-          description: "Incoming specialist status dispatches appear in the live radio transcript with clickable links that immediately navigate to detailed engineering reports."
+          title: "Real-Time Simulation Latency",
+          description: "Clicking 'Assign Directive' engages a 10–20 second simulation timer in the crew dock with live radio chatter confirming hardware sizing."
         }
       ],
       screenshotUrl: "./screenshots/03_sci_directive.png",
-      screenshotCaption: "Scientist Directive Popover: Selecting scientific optimization criteria with active simulation spinners and progress indicators.",
-      keyTakeaway: "Director Experience: High-level strategic decision making with authentic latency, radio chatter, and department collaboration.",
+      screenshotCaption: "Scientist Crew Menu: Directives modal showing accuracy, mass, power, and cost trade-off alternatives.",
+      keyTakeaway: "Directives let the Director govern high-level strategic trade-offs while the specialist crew executes detailed subsystem sizing.",
       stats: [
-        { value: "10–20 sec", label: "Dynamic Simulation Latency" },
-        { value: "Radio Net", label: "Live Communications Link" },
-        { value: "3 Presets", label: "Fidelity vs Mass vs Cost" }
+        { value: "98%", label: "Sounding Accuracy" },
+        { value: "10-20s", label: "Simulation Latency" },
+        { value: "3 Options", label: "Sensor Architectures" }
       ]
     },
     {
       id: 4,
       slideNumber: "04 / 07",
-      category: "STAGED MISSION PROGRESS",
-      title: "Three-Phase Spacecraft Staging Pipeline",
-      subtitle: "Sequential Engineering Progression from Instrument to Launch Booster",
-      summary: "Mission development proceeds through three strictly interlocked milestones: accepting a validated payload automatically initiates satellite bus design, which subsequently feeds booster selection.",
+      category: "STEP 3: ALERTS & HARDWARE VERIFICATION",
+      title: "Technical Review & Scientific Sensor Procurement",
+      subtitle: "Auditing Full Technical Specifications and Approving the Ka-Band Radar",
+      summary: "Upon simulation completion, the Scientist submits a detailed technical report to the Alerts panel. The Director audits mass, power, telemetry, and financial impact before formal procurement.",
       bullets: [
         {
-          title: "Phase 1: Scientific Payload Acceptance",
-          description: "NASA JPL RainCube Ka-Band Radar (16.4 kg, 45W) or CYGNSS GNSS Reflectometer accepted and locked into mission configuration."
+          title: "NASA JPL RainCube Radar Configured",
+          description: "Engineered by NASA Jet Propulsion Laboratory: 35.75 GHz Ka-Band Precipitation Radar with an ultra-compact deployable parabolic antenna."
         },
         {
-          title: "Phase 2: Spacecraft Bus Engineering",
-          description: "Engineer auto-sizes structure, solar arrays, battery reserves, and star trackers (BCT ESPA-Class, 6U TROPICS, or XB3 3U bus)."
+          title: "Rigorous Specifications Audit",
+          description: "Dry Mass: 16.40 kg | Power Draw: 45.0 W | Data Rate: 8.5 Mbps | Component Procurement Cost: $1,850,000 USD."
         },
         {
-          title: "Phase 3: Launch Vehicle Matching",
-          description: "Navigator matches wet mass and target inclination with certified launchers: SpaceX Falcon 9 (SLC-40) or Rocket Lab Electron (LC-2)."
+          title: "Procurement Decision & Pipeline Cascade",
+          description: "Clicking '✓ Accept Equipment' debits the budget, notifies NASA, and automatically cascades requirements to the Flight Engineer for bus sizing."
         }
       ],
-      screenshotUrl: "./screenshots/04_mission_progress.png",
-      screenshotCaption: "Mission Progress Terminal: 67% Flight Readiness with commissioned JPL radar, BCT ESPA bus, and pending launch vehicle.",
-      keyTakeaway: "Engineering Hierarchy: Payload defines the spacecraft; the spacecraft defines the rocket; the mission dictates the outcome.",
+      screenshotUrl: "./screenshots/04_alerts_scientist_report.png",
+      screenshotCaption: "Alerts & Technical Reports UI: The Scientist's NASA JPL RainCube radar proposal with full specs and procurement actions.",
+      keyTakeaway: "Auditing technical alerts in flight operations prevents downstream cascade failures and validates mission compliance.",
       stats: [
-        { value: "Phase 1", label: "Payload Commissioned" },
-        { value: "Phase 2", label: "Spacecraft Bus Sized" },
-        { value: "Phase 3", label: "Launch Vehicle Matched" }
+        { value: "16.4 kg", label: "Payload Mass" },
+        { value: "45 W", label: "Peak Power" },
+        { value: "$1.85M", label: "Hardware Cost" }
       ]
     },
     {
       id: 5,
       slideNumber: "05 / 07",
-      category: "ALERTS & HARDWARE VERIFICATION",
-      title: "Engineering Reports, Specifications & Budgets",
-      subtitle: "Technical Review, Procurement Approvals, and NASA HQ Credit Lines",
-      summary: "Specialists submit formal engineering reports into the Alerts hub. The Director audits mass, envelope volume, power draw, and price tag before committing funds.",
+      category: "STEP 4: SATELLITE BUS SIZING",
+      title: "Staged Progression & Flight Engineer Architecture",
+      subtitle: "Tracking Flight Readiness Progression and Automated Spacecraft Platform Sizing",
+      summary: "Accepting the payload advances mission readiness to 33% (Stage 1 Commissioned). The Flight Engineer immediately initiates structural and electrical sizing for the satellite bus.",
       bullets: [
         {
-          title: "Comprehensive Subsystem Data",
-          description: "Reports display exact mass (kg), envelope dimensions, orbital power consumption (W), and observation fidelity metrics."
+          title: "Three-Stage Progressive Lifecycle",
+          description: "Stage 01: Scientific Payload [Commissioned] ➔ Stage 02: Spacecraft Bus [Active Sizing] ➔ Stage 03: Launch Vehicle [Pending]."
         },
         {
-          title: "NASA HQ Deficit Credit Mechanism",
-          description: "All hardware is priced in USD ($). If mission costs exceed the current balance, procurement proceeds on credit with a realistic Directorate Trust penalty."
+          title: "Automated Power & Mass Margins",
+          description: "The Flight Engineer analyzes payload requirements (16.4 kg, 45 W) to calculate solar panel area, battery capacity, and attitude control margins."
         },
         {
-          title: "Approve or Send for Revision",
-          description: "Directors can reject unsatisfactory submissions to request alternate technical configurations, preserving full strategic control."
+          title: "Platform Selection: X-SAT Saturn Microsat Bus",
+          description: "Selects Blue Canyon Technologies ESPA-Class bus (38.5 kg, 120 W solar array, 3-axis reaction wheel stabilization, $1,650,000 USD)."
         }
       ],
-      screenshotUrl: "./screenshots/05_alerts_reports.png",
-      screenshotCaption: "Alerts & Engineering Reports View: Falcon 9 rideshare specification table with USD cost audit, debt warnings, and approval actions.",
-      keyTakeaway: "Financial Realism: Budgets are not artificial game-over walls, but flexible credit lines governed by institutional trust.",
+      screenshotUrl: "./screenshots/05_progress_engineer_bus.png",
+      screenshotCaption: "Mission Progress UI: Stage 01 validated (33% readiness) and live telemetry tracking the Flight Engineer's bus calculation.",
+      keyTakeaway: "Modular staging ensures that every subsystem seamlessly accommodates payload mass, volume, and power budgets.",
       stats: [
-        { value: "$4.85M", label: "Baseline Project Allocation" },
-        { value: "-14%", label: "Trust Penalty per Overdraft" },
-        { value: "USD ($)", label: "Strict Aerospace Currency" }
+        { value: "33% → 66%", label: "Readiness Advance" },
+        { value: "38.5 kg", label: "Dry Bus Mass" },
+        { value: "120 W", label: "Solar Generation" }
       ]
     },
     {
       id: 6,
       slideNumber: "06 / 07",
-      category: "METEOROLOGY & ETHICAL DILEMMAS",
-      title: "Environmental Sensing & Tactical Disputes",
-      subtitle: "Multi-Spectral Atmospheric Sounding and COSPAR Planetary Protection",
-      summary: "Beyond vehicle configuration, players interact with real-time planetary environments and resolve high-stakes ethical disputes among crew members.",
+      category: "STEP 5: LAUNCH VEHICLE MATCHING",
+      title: "Flight Navigator Trajectory & Booster Matching",
+      subtitle: "Evaluating SpaceX Falcon 9 vs. Rocket Lab Electron for LEO Circular Insertion",
+      summary: "With payload and bus finalized (54.9 kg total wet mass), the Flight Navigator analyzes orbital mechanics, delta-V requirements, and commercial launch vehicle manifests.",
       bullets: [
         {
-          title: "Atmospheric Sounding Viewport",
-          description: "Interactive layers visualize jet stream wind streams (34 m/s shear), isotope concentrations, ion density, and safe landing corridors (Sector C-2)."
+          title: "Target Orbit Parameters",
+          description: "Low Earth Orbit (LEO) at 550 km altitude with a 30° tropical inclination, requiring 9,350 m/s total orbital insertion delta-V."
         },
         {
-          title: "Planetary Protection Protocols (COSPAR Cat-IV)",
-          description: "Tactical dispute scenarios: complete a 60-minute autoclave plasma sterilization cycle (+48 min delay) or flash pulse nozzles risking 18.4% contamination?"
+          title: "Booster Evaluation: Falcon 9 vs. Electron",
+          description: "SpaceX Transporter Rideshare ($2,100,000, multi-payload manifest) vs. Rocket Lab Electron Dedicated ($6,500,000, custom launch window)."
         },
         {
-          title: "Democratic Crew Voting Feedback",
-          description: "Each specialist provides distinct domain-driven recommendations, forcing the Director to balance scientific purity against mission timeline risks."
+          title: "Navigator Recommendation & Approval",
+          description: "The Navigator presents the optimal launch solution in Alerts; clicking '✓ Accept Equipment' integrates the booster and payload adapter."
         }
       ],
-      screenshotUrl: "./screenshots/07_conflict_resolution.png",
-      screenshotCaption: "Tactical Conflict Screen: Resolving bio-containment sterilization dilemma with Scientist (Option A) vs Engineer (Option B) stances.",
-      keyTakeaway: "Holistic Training: Space exploration demands ethical responsibility and environmental awareness alongside raw physics calculations.",
+      screenshotUrl: "./screenshots/06_alerts_navigator_rocket.png",
+      screenshotCaption: "Flight Navigator Alert Report: Commercial launcher comparison, delta-V orbital requirements, and contract sign-off.",
+      keyTakeaway: "Trajectory matching couples physical orbital mechanics with commercial aerospace launch contracts and payload adapter limits.",
       stats: [
-        { value: "COSPAR IV", label: "Planetary Bio-Protection" },
-        { value: "34 m/s", label: "Peak Atmospheric Wind Shear" },
-        { value: "3 Layers", label: "Wind, Spectrum, Ion Density" }
+        { value: "550 km", label: "Target Orbit" },
+        { value: "9,350 m/s", label: "Total Delta-V" },
+        { value: "Falcon 9", label: "Primary Launcher" }
       ]
     },
     {
       id: 7,
       slideNumber: "07 / 07",
-      category: "CONCLUSIONS & FUTURE HORIZONS",
-      title: "Architecture, Accessibility & Multiplayer Vision",
-      subtitle: "A Scalable, Accessible Foundation for Aerospace Education",
-      summary: "Built with modern React, TypeScript, and Vite, featuring 100% bilingual English/Russian localization, high-visibility UI styling, and a clean multiplayer-ready design.",
+      category: "STEP 6: FLIGHT READINESS",
+      title: "100% Mission Commissioning & Pad Staging",
+      subtitle: "All Systems Integrated, Flight Readiness Review Cleared, Ready for Launch",
+      summary: "All three core mission stages are fully validated and commissioned. Flight readiness reaches 100%, unlocking final launch pad staging and telemetry downlink operations.",
       bullets: [
         {
-          title: "Full Bilingual Localization (EN / RU)",
-          description: "Instant language toggle with every label, technical specification, dialogue box, and radio dispatch translated with authentic aerospace terminology."
+          title: "Complete Three-Stage Integration",
+          description: "Stage 01: JPL RainCube Radar (16.4 kg) | Stage 02: BCT X-SAT Bus (38.5 kg) | Stage 03: SpaceX Falcon 9 Insertion Adapter."
         },
         {
-          title: "Accessible High-Visibility HUD",
-          description: "Custom neon cyan high-contrast scrollbars, dark/light themes, and dynamic font scaling ensure comfortable viewing across all displays."
+          title: "Mission Operations Dashboard",
+          description: "Mission Progress confirms 100% Flight Readiness (3 / 3 stages complete), with real-time budget tracking and active NASA contract compliance."
         },
         {
-          title: "Multiplayer Expansion Pathway",
-          description: "Component architecture allows seamless replacement of NPC specialists with up to 4 human players in real-time collaborative command sessions."
+          title: "Next Milestones: Dynamic Launch Operations",
+          description: "Sets the stage for real-time Cape Canaveral weather GO/NO-GO checks, launch sequence ignition, orbit insertion, and Earth observation science."
         }
       ],
-      screenshotUrl: "./screenshots/06_weather_map.png",
-      screenshotCaption: "Meteorology Viewport: Live animated airflow vectors, thermal anomaly tracking, and high-visibility cyan sci-fi controls.",
-      keyTakeaway: "Project Summary: An engaging, extensible, scientifically grounded space mission game ready for classroom, competition, and public demonstration.",
+      screenshotUrl: "./screenshots/07_mission_ready_100.png",
+      screenshotCaption: "Final Mission Progress UI: 100% Flight Readiness achieved with all three engineering stages validated and ready for countdown.",
+      keyTakeaway: "From concept directive to 100% launch pad readiness, the simulator proves the power of integrated multidisciplinary space systems engineering.",
       stats: [
-        { value: "100%", label: "Bilingual (EN / RU)" },
-        { value: "4 Players", label: "Multiplayer Architecture" },
-        { value: "< 1s", label: "Vite Fast Load Time" }
+        { value: "100%", label: "Flight Readiness" },
+        { value: "3 / 3", label: "Stages Commissioned" },
+        { value: "GO", label: "Launch Status" }
       ]
     }
   ],
@@ -235,211 +235,211 @@ export const SLIDES_DATA: Record<'en' | 'ru', SlideContent[]> = {
     {
       id: 1,
       slideNumber: "01 / 07",
-      category: "ОБЗОР ПРОЕКТА & ТИТУЛЬНЫЙ",
+      category: "ОБЗОР ПРОЕКТА И НАЗВАНИЕ",
       title: "Space Mission Design Game",
-      subtitle: "Интегрированный симулятор управления полетами и системной инженерии",
-      summary: "Интерактивный веб-симулятор Центра управления полетами, созданный для преодоления разрыва между сухой астрофизической теорией и реальным процессом принятия комплексных инженерных решений.",
+      subtitle: "Интегрированный симулятор управления космическими полетами и системной инженерии",
+      summary: "Интерактивный веб-симулятор центра управления полетами, объединяющий теоретическую астрофизику и практические инженерные компромиссы при проектировании космических аппаратов.",
       bullets: [
         {
-          title: "Взгляд Руководителя полетов NASA (CMD)",
-          description: "Игрок берет на себя роль директора миссии, управляя рабочими процессами и ставя технические задачи специализированному экипажу специалистов (NPC)."
+          title: "Роль руководителя полета (CMD)",
+          description: "Игрок выступает в роли Mission Director, управляя рабочими процессами и выдавая технические директивы специализированному экипажу специалистов."
         },
         {
-          title: "Сквозной жизненный цикл миссии",
-          description: "Моделирует полную цепочку: от первичных научных требований и сенсоров до расчета спутниковой платформы, баллистики и интеграции с ракетой-носителем."
+          title: "Полный жизненный цикл миссии",
+          description: "Моделирование всей цепочки: от научной полезной нагрузки и выбора сенсоров до платформы спутника, баллистики и интеграции с ракетой-носителем."
         },
         {
-          title: "Подлинная база космических программ США",
-          description: "Опирается на реальные малые спутники NASA (TROPICS, CYGNSS, RainCube) и сертифицированные носители (SpaceX Falcon 9, Rocket Lab Electron, Blue Canyon Technologies)."
+          title: "Реалистичная аэрокосмическая база США",
+          description: "Реальные миссии программы NASA Earth Venture (RainCube, TROPICS) и сертифицированные подрядчики (SpaceX Falcon 9, Rocket Lab, Blue Canyon Technologies)."
         }
       ],
       screenshotUrl: "./screenshots/01_main_menu.png",
-      screenshotCaption: "Главное меню: Запуск одиночной кампании, архитектурная база под кооперативный режим и настройки системы.",
-      keyTakeaway: "Главная ценность: Практическое обучение, превращающее абстрактные аэрокосмические компромиссы в осязаемый игровой процесс.",
+      screenshotCaption: "Главное меню: Запуск одиночной кампании, архитектура кооперативного режима и параметры системы.",
+      keyTakeaway: "Ключевая ценность: Обучение через практику — превращение абстрактных инженерных ограничений в наглядный и увлекательный геймплей.",
       stats: [
         { value: "4 Роли", label: "CMD, SCI, NAV, ENG" },
-        { value: "100% США", label: "Технологии NASA и частных компаний" },
-        { value: "USD ($)", label: "Реалистичный финансовый учет" }
+        { value: "100% США", label: "NASA и коммерческие технологии" },
+        { value: "USD ($)", label: "Реалистичная экономика" }
       ]
     },
     {
       id: 2,
       slideNumber: "02 / 07",
-      category: "ПРОБЛЕМА & ЦЕЛИ ЧЕЛЛЕНДЖА",
-      title: "Пробел в аэрокосмическом образовании",
-      subtitle: "Почему изолированные симуляторы не работают и как наш проект решает эту задачу",
-      summary: "Большинство существующих программ обучают ракетной тяге или орбитальным маневрам по отдельности, не показывая, как подсистемы космического аппарата жестко ограничивают друг друга.",
+      category: "ЭТАП 1: ВЫБОР МИССИИ",
+      title: "Выбор целевой орбитальной кампании",
+      subtitle: "Оценка экологических директив, стартового окна и операционного бюджета",
+      summary: "Миссия начинается в Центре управления полетами, где Руководитель выбирает ключевую кампанию на основе научных приоритетов NASA, стартового окна и доступного бюджета.",
       bullets: [
         {
-          title: "Проблема изолированного обучения",
-          description: "Студенты изучают баллистику или ракеты раздельно, не понимая, как энергопотребление сенсора или масса полезной нагрузки влияют на выбор ракеты-носителя."
+          title: "Выбор кампании: «Око циклона»",
+          description: "Зондирование тропических ураганов и циклонов в фазе зарождения над океаном, измерение динамики и скорости набора разрушительной силы."
         },
         {
-          title: "Наглядные инженерные компромиссы",
-          description: "Каждое решение влечет последствия: более высокая точность измерений увеличивает массу и питание, требуя более мощный спутник и дорогой пусковой носитель."
+          title: "Стартовые параметры полета",
+          description: "Бюджет $4,850,000 USD, доверие ЦУП 92%, окно запуска Фаза 1 T-48 дней и 4 активных контракта NASA."
         },
         {
-          title: "Кампания «Око циклона»",
-          description: "Игроки решают задачу зондирования тропических ураганов в фазе зарождения над океаном в рамках строгого наклонения орбиты и лимитов бюджета."
+          title: "Принятие миссии в работу",
+          description: "Нажатие кнопки «ПРИНЯТЬ» фиксирует целевую задачу и оповещает членов экипажа в радиоэфире о начале проектирования."
         }
       ],
-      screenshotUrl: "./screenshots/02_mission_select.jpg",
-      screenshotCaption: "Терминал выбора миссии: Выбор активной орбитальной кампании с живой телеметрией бюджета, доверия ЦУП и стартовых окон.",
-      keyTakeaway: "Цель проекта: Сделать понятными и увлекательными системные инженерные компромиссы через практическое руководство ЦУП.",
+      screenshotUrl: "./screenshots/02_mission_select.png",
+      screenshotCaption: "Интерфейс выбора миссий: Список доступных кампаний с техническими требованиями и кнопкой подтверждения.",
+      keyTakeaway: "Каждая целевая миссия задает жесткие базовые требования к массе оборудования, наклонению орбиты и допустимому бюджету.",
       stats: [
-        { value: "0 Теории", label: "Практический опыт ЦУП" },
-        { value: "350–550 км", label: "Целевые высоты LEO" },
-        { value: "30°–35°", label: "Наклонение для тропических штормов" }
+        { value: "$4.85M", label: "Стартовый капитал" },
+        { value: "T-48 дн", label: "Окно запуска" },
+        { value: "92%", label: "Доверие NASA" }
       ]
     },
     {
       id: 3,
       slideNumber: "03 / 07",
-      category: "ГЕЙМПЛЕЙ & ДЕЛЕГИРОВАНИЕ",
-      title: "Управление экипажем и поручения специалистам",
-      subtitle: "Асинхронное делегирование задач NPC со случайным временем расчета 10–20 секунд",
-      summary: "Вместо рутинного черчения узлов, Руководитель задает стратегические критерии оптимизации, поручая глубокие инженерные расчеты главам специализированных отделов.",
+      category: "ЭТАП 2: ДИРЕКТИВЫ УЧЕНОМУ",
+      title: "Выдача директивы Ученому на подбор приборов",
+      subtitle: "Конфигурация научных приоритетов и запуск симуляции с задержкой",
+      summary: "Руководитель открывает меню Ученого (SCI) в нижнем доке экипажа и выбирает директиву для полезной нагрузки, запуская реальный расчет с таймером симуляции.",
       bullets: [
         {
-          title: "Технические поручения Ученому (SCI)",
-          description: "Постановка ТЗ через контекстное меню: Максимальная точность (98%), Ультракомпактный форм-фактор (2.8 кг) или Баланс цены/качества (88%)."
+          title: "Директива: Максимальная точность зондирования",
+          description: "Приоритет качества наблюдений (98%) для разрешения конвективных восходящих потоков внутри глаза урагана ценой повышенной массы и стоимости."
         },
         {
-          title: "Реалистичное время моделирования",
-          description: "Специалисты не дают ответ мгновенно — анимированный спиннер с задержкой 10–20 секунд отражает реальный процесс моделирования прибора в лаборатории."
+          title: "Инженерные альтернативы",
+          description: "Ультракомпактный форм-фактор (2.8 кг / 7 Вт) против Сбалансированной конфигурации (радиометр 183 ГГц, 5.5 кг / 14 Вт)."
         },
         {
-          title: "Живой радиоэфир (Radio Net)",
-          description: "Сообщения специалистов поступают в ленту переговоров с интерактивными ссылками, мгновенно открывающими готовый инженерный отчет."
+          title: "Симуляция в реальном времени",
+          description: "Нажатие «Назначить директиву» запускает обратный отсчет симуляции (10–20 сек) со звуковым и радиооповещением экипажа."
         }
       ],
       screenshotUrl: "./screenshots/03_sci_directive.png",
-      screenshotCaption: "Меню постановки ТЗ Ученому: Выбор критериев оптимизации аппаратуры с отображением оставшегося времени расчета.",
-      keyTakeaway: "Опыт руководителя: Стратегическое командование с реалистичными таймерами расчетов, переговорами и командным взаимодействием.",
+      screenshotCaption: "Меню Ученого: Выпадающее окно директив с параметрами точности, массы, мощности и стоимости.",
+      keyTakeaway: "Директивы позволяют Руководителю управлять стратегией миссии, делегируя расчет узлов профильным специалистам.",
       stats: [
-        { value: "10–20 сек", label: "Таймер моделирования задачи" },
-        { value: "Радиоэфир", label: "Прямой канал связи специалистов" },
-        { value: "3 Критерия", label: "Точность vs Масса vs Бюджет" }
+        { value: "98%", label: "Точность зондирования" },
+        { value: "10-20с", label: "Таймер симуляции" },
+        { value: "3 Варианта", label: "Архитектуры сенсоров" }
       ]
     },
     {
       id: 4,
       slideNumber: "04 / 07",
-      category: "ПРОГРЕСС & СТАДИИ МИССИИ",
-      title: "Трехэтапный конвейер комплектации аппарата",
-      subtitle: "Последовательная цепочка: Научный прибор → Платформа КА → Ракета-носитель",
-      summary: "Разработка миссии строго структурирована: утверждение научного сенсора автоматически инициирует расчет спутника Инженером, а готовый спутник запускает подбор ракеты Баллистиком.",
+      category: "ЭТАП 3: ОПОВЕЩЕНИЯ И ПРИБОРЫ",
+      title: "Технический аудит и утверждение полезной нагрузки",
+      subtitle: "Проверка спецификаций в Оповещениях и закупка Ka-Band радара",
+      summary: "После завершения симуляции Ученый направляет отчет в раздел Оповещений. Руководитель проверяет массу, энергопотребление и смету перед утверждением закупки.",
       bullets: [
         {
-          title: "Шаг 1: Утверждение полезной нагрузки",
-          description: "Когерентный радар JPL RainCube (16.4 кг, 45 Вт) или GPS-рефлектометр CYGNSS принимаются и фиксируются в системе."
+          title: "NASA JPL RainCube Radar сконфигурирован",
+          description: "Разработка Лаборатории реактивного движения NASA: радар осадков Ka-диапазона (35.75 ГГц) с компактной складной параболической антенной."
         },
         {
-          title: "Шаг 2: Проектирование спутниковой платформы",
-          description: "Инженер автоматически рассчитывает шасси, солнечные батареи, аккумуляторы и ориентацию (BCT ESPA-класс, 6U TROPICS или XB3 3U)."
+          title: "Аудит технических спецификаций",
+          description: "Сухая масса: 16.40 кг | Мощность: 45.0 Вт | Скорость данных: 8.5 Мбит/с | Стоимость закупки: $1,850,000 USD."
         },
         {
-          title: "Шаг 3: Подбор ракеты-носителя NASA",
-          description: "Баллистик рассчитывает массу и подбирает сертифицированную американскую РН: SpaceX Falcon 9 (SLC-40) или Rocket Lab Electron (LC-2)."
+          title: "Утверждение и каскадный переход",
+          description: "Нажатие «✓ Принять оборудование» списывает бюджет и автоматически передает ТЗ Бортовому инженеру для расчета спутниковой платформы."
         }
       ],
-      screenshotUrl: "./screenshots/04_mission_progress.png",
-      screenshotCaption: "Экран прогресса миссии: Готовность проекта 67% с утвержденным радаром JPL, платформой BCT ESPA и ожиданием ракеты-носителя.",
-      keyTakeaway: "Инженерная иерархия: Научная аппаратура диктует спутник; спутник диктует ракету; ракета обеспечивает миссию.",
+      screenshotUrl: "./screenshots/04_alerts_scientist_report.png",
+      screenshotCaption: "Раздел Оповещений: Технический отчет Ученого по радару RainCube с полными ТТХ и кнопками утверждения.",
+      keyTakeaway: "Своевременный аудит отчетов в ЦУП исключает каскадные ошибки и гарантирует соответствие миссии требованиям заказчика.",
       stats: [
-        { value: "Шаг 1", label: "Прибор утвержден" },
-        { value: "Шаг 2", label: "Платформа рассчитана" },
-        { value: "Шаг 3", label: "Ракета подобрана" }
+        { value: "16.4 кг", label: "Масса полезной нагрузки" },
+        { value: "45 Вт", label: "Пиковая мощность" },
+        { value: "$1.85M", label: "Стоимость прибора" }
       ]
     },
     {
       id: 5,
       slideNumber: "05 / 07",
-      category: "ОПОВЕЩЕНИЯ & ТЕХНИЧЕСКИЙ АУДИТ",
-      title: "Инженерные отчеты, спецификации и бюджет",
-      subtitle: "Экспертиза документации, утверждение и кредитная линия NASA HQ",
-      summary: "Специалисты отправляют готовые спецификации в раздел Оповещений. Руководитель проверяет массу, габариты, энергопотребление и стоимость до подписания контракта.",
+      category: "ЭТАП 4: ПЛАТФОРМА СПУТНИКА",
+      title: "Поэтапный прогресс и расчет Бортового инженера",
+      subtitle: "Отслеживание готовности миссии и автоматический подбор платформы спутника",
+      summary: "Принятие оборудования переводит миссию на 33% готовности (Этап 1 сдан). Бортовой инженер мгновенно начинает расчет служебной платформы и энергосистемы.",
       bullets: [
         {
-          title: "Полные технические спецификации",
-          description: "В отчетах детально указаны масса (кг), габаритный объем (л), пиковая мощность питания (Вт) и точность исследования."
+          title: "Трехэтапный жизненный цикл сборки",
+          description: "Этап 01: Научные приборы [Принято] ➔ Этап 02: Платформа спутника [Расчет] ➔ Этап 03: Ракета-носитель [В ожидании]."
         },
         {
-          title: "Кредитная линия NASA HQ при дефиците",
-          description: "Все контракты оцениваются в USD ($). При нехватке средств закупка оформляется в долг со снижением Доверия ЦУП со стороны дирекции NASA."
+          title: "Автоматический расчет энергобаланса",
+          description: "Инженер анализирует требования радара (16.4 кг, 45 Вт), вычисляя необходимую площадь солнечных панелей, емкость АКБ и маховики ориентации."
         },
         {
-          title: "Право утверждения или отклонения",
-          description: "Руководитель может отклонить отчет и отправить специалиста на повторное моделирование с другими критериями ТЗ."
+          title: "Подбор платформы: X-SAT Saturn Microsat Bus",
+          description: "Выбрана микроспутниковая платформа Blue Canyon Technologies класса ESPA (38.5 кг, 120 Вт панели, 3-осевая стабилизация, $1,650,000 USD)."
         }
       ],
-      screenshotUrl: "./screenshots/05_alerts_reports.png",
-      screenshotCaption: "Раздел Оповещений: Спецификация пуска Falcon 9 с финансовым аудитом в USD, предупреждением о долге и кнопками решений.",
-      keyTakeaway: "Финансовая гибкость: Бюджет не является глухим барьером, а моделирует реалистичную кредитную линию с репутационными рисками.",
+      screenshotUrl: "./screenshots/05_progress_engineer_bus.png",
+      screenshotCaption: "Прогресс миссии: Этап 01 валидирован (33% готовности), активен расчет служебного борта спутника инженером.",
+      keyTakeaway: "Модульная структура гарантирует точное соответствие бортовой платформы габаритам, массе и энергопотреблению научной полезной нагрузки.",
       stats: [
-        { value: "$4.85M", label: "Базовый баланс миссии" },
-        { value: "-14%", label: "Штраф доверия за уход в минус" },
-        { value: "USD ($)", label: "Реалистичная валюта контрактов" }
+        { value: "33% → 66%", label: "Рост готовности" },
+        { value: "38.5 кг", label: "Сухая масса борта" },
+        { value: "120 Вт", label: "Генерация энергии" }
       ]
     },
     {
       id: 6,
       slideNumber: "06 / 07",
-      category: "МЕТЕОСЛУЖБА & ЭТИКА",
-      title: "Атмосферное зондирование и тактические споры",
-      subtitle: "Многоспектральный метеорадар и протокол биозащиты COSPAR Cat-IV",
-      summary: "Помимо конфигурации аппарата, игроки оценивают погодную обстановку на планете и принимают сложные этические решения при разногласиях в команде.",
+      category: "ЭТАП 5: РАКЕТА-НОСИТЕЛЬ",
+      title: "Баллистический расчет и выбор ракеты-носителя",
+      subtitle: "Сравнение SpaceX Falcon 9 и Rocket Lab Electron для выведения на низкую околоземную орбиту",
+      summary: "После формирования связки полезной нагрузки и платформы (54.9 кг), Баллистик рассчитывает орбитальную механику, запас характеристической скорости (дельта-V) и подбирает ракету.",
       bullets: [
         {
-          title: "Многослойный метеорадар",
-          description: "Интерактивная карта отражает воздушные потоки со сдвигом ветра 34 м/с, распределение изотопов, ионную плотность и посадочный сектор С-2."
+          title: "Параметры целевой орбиты",
+          description: "Низкая околоземная орбита (НОО) высотой 550 км с наклонением 30°, требующая запаса характеристической скорости 9 350 м/с."
         },
         {
-          title: "Протоколы биозащиты планет (COSPAR Cat-IV)",
-          description: "Тактический спор: провести полный 60-минутный цикл автоклава (+48 мин задержки) или экспресс-прожиг сопла с риском контаминации 18.4%?"
+          title: "Сравнение носителей: Falcon 9 vs. Electron",
+          description: "SpaceX Transporter попутная нагрузка ($2,100,000, общий пуск) против выделенного запуска Rocket Lab Electron ($6,500,000, персональное окно)."
         },
         {
-          title: "Голосование и аргументы экипажа",
-          description: "Ученый выступает за чистоту науки, Инженер — за сохранность аппарата, заставляя игрока взвешивать все риски миссии."
+          title: "Рекомендация Баллистика и согласование",
+          description: "Баллистик формирует отчет в Оповещениях; нажатие «✓ Принять оборудование» завершает контрактацию пусковых услуг."
         }
       ],
-      screenshotUrl: "./screenshots/07_conflict_resolution.png",
-      screenshotCaption: "Экран тактического конфликта: Разрешение дилеммы стерилизации бура между рекомендациями Ученого (Вариант А) и Инженера (Вариант Б).",
-      keyTakeaway: "Целостный опыт: Освоение космоса требует не только точных формул баллистики, но и этической ответственности исследователей.",
+      screenshotUrl: "./screenshots/06_alerts_navigator_rocket.png",
+      screenshotCaption: "Отчет Баллистика в Оповещениях: Сравнение коммерческих ракет, дельта-V и подписание контракта на запуск.",
+      keyTakeaway: "Баллистическое планирование связывает физику орбитального движения с коммерческими контрактами и адаптерами полезной нагрузки.",
       stats: [
-        { value: "COSPAR IV", label: "Международный регламент" },
-        { value: "34 м/с", label: "Штормовой ветровой сдвиг" },
-        { value: "3 Режима", label: "Изотопы, Спектр, Ионы" }
+        { value: "550 км", label: "Целевая орбита" },
+        { value: "9 350 м/с", label: "Дельта-V выведения" },
+        { value: "Falcon 9", label: "Выбранный носитель" }
       ]
     },
     {
       id: 7,
       slideNumber: "07 / 07",
-      category: "ИТОГИ & БУДУЩИЕ ГОРИЗОНТЫ",
-      title: "Архитектура, доступность и перспективы",
-      subtitle: "Масштабируемая и наглядная платформа для аэрокосмического образования",
-      summary: "Создано на стеке React, TypeScript и Vite; включает 100% двуязычную локализацию, контрастный научный интерфейс и готовность к кооперативному мультиплееру.",
+      category: "ЭТАП 6: ГОТОВНОСТЬ К СТАРТУ",
+      title: "100% готовность миссии и подготовка к старту",
+      subtitle: "Все бортовые системы интегрированы, предполетный контроль пройден, готовность к старту",
+      summary: "Все три ключевых этапа проектирования успешно пройдены и утверждены. Готовность космической миссии достигает 100%, открывая финальную стадию запуска.",
       bullets: [
         {
-          title: "100% Двуязычность (English / Русский)",
-          description: "Мгновенное переключение языка в Настройках: каждый статус, спецификация, диалог и радиосообщение переведены на оба языка."
+          title: "Полная трехэтапная интеграция",
+          description: "Этап 01: Радар JPL RainCube (16.4 кг) | Этап 02: Платформа BCT X-SAT (38.5 кг) | Этап 03: Адаптер SpaceX Falcon 9."
         },
         {
-          title: "Высококонтрастный доступный HUD",
-          description: "Фирменные неоновые скроллбары высокой видимости, масштабирование шрифтов, темная и светлая темы для комфортной игры."
+          title: "Итоговый пульт управления миссией",
+          description: "Экран прогресса миссии подтверждает 100% готовность (3 из 3 этапов завершены), фиксацию бюджета и выполнение критериев контракта NASA."
         },
         {
-          title: "Архитектура под кооператив на 4 игроков",
-          description: "Модульная структура позволяет легко заменить NPC-специалистов на живых игроков в мультиплеере (CMD, SCI, NAV, ENG)."
+          title: "Следующие горизонты: Динамика запуска",
+          description: "Переход к контролю метеоусловий космодрома Канаверал (GO/NO-GO), зажиганию ракетных ступеней, выведению на орбиту и сбору метеоданных."
         }
       ],
-      screenshotUrl: "./screenshots/06_weather_map.png",
-      screenshotCaption: "Метеорологический терминал: Анимированные воздушные потоки, карта крио-плато и контрастные элементы управления ЦУП.",
-      keyTakeaway: "Итог: Увлекательная, расширяемая и научно достоверная игра, готовая к демонстрации на хакатонах, уроках и соревнованиях.",
+      screenshotUrl: "./screenshots/07_mission_ready_100.png",
+      screenshotCaption: "Финальный экран Прогресса миссии: 100% готовность к полету, все три инженерные подсистемы согласованы и готовы к обратному отсчету.",
+      keyTakeaway: "От формулирования научной директивы до 100% готовности на стартовом столе — симулятор демонстрирует мощь системной аэрокосмической инженерии.",
       stats: [
-        { value: "100%", label: "Двуязычность (EN / RU)" },
-        { value: "4 Игрока", label: "База для кооператива" },
-        { value: "< 1 сек", label: "Быстрый запуск на Vite" }
+        { value: "100%", label: "Готовность к полету" },
+        { value: "3 / 3", label: "Этапа согласовано" },
+        { value: "GO", label: "Статус к запуску" }
       ]
     }
   ]

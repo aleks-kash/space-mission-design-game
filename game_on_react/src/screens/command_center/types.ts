@@ -2,7 +2,9 @@ export type CrewRole = 'cmd' | 'sci' | 'nav' | 'eng';
 
 export type MapLayer = 'isotopes' | 'spectrum' | 'ions';
 
-export type FolderId = 'alerts' | 'weather' | 'mission' | 'mission_class' | 'conflict';
+export type FolderId = 'alerts' | 'weather' | 'mission' | 'mission_progress' | 'conflict';
+
+export type SciPriorityId = 'accuracy' | 'compact' | 'balance';
 
 export interface ResourceDetailItem {
   label: string;
@@ -43,3 +45,37 @@ export interface MapProbeTelemetry {
   ionDensity: string;
 }
 
+export interface EquipmentSpec {
+  id: string;
+  category: 'payload' | 'satellite' | 'rocket';
+  priorityId?: SciPriorityId;
+  name: string;
+  code: string;
+  summary: string;
+  details: string;
+  massKg: number;
+  volumeU: string;
+  powerW: number;
+  researchQuality: number;
+  costCr: number;
+  orbitSpec?: string;
+}
+
+export interface AlertReport {
+  id: string;
+  senderRole: 'SCI' | 'ENG' | 'NAV';
+  senderName: string;
+  time: string;
+  title: string;
+  subtitle: string;
+  priorityLabel: string;
+  spec: EquipmentSpec;
+  status: 'pending' | 'accepted' | 'rejected';
+}
+
+export interface CrewTaskState {
+  isWorking: boolean;
+  label: string;
+  remainingSec: number;
+  totalSec: number;
+}

@@ -8,6 +8,7 @@ interface SidebarFoldersProps {
   onToggleCollapse: () => void;
   isDark: boolean;
   radioFeedNode?: React.ReactNode;
+  alertsCount?: number;
 }
 
 export const SidebarFolders: React.FC<SidebarFoldersProps> = ({
@@ -17,6 +18,7 @@ export const SidebarFolders: React.FC<SidebarFoldersProps> = ({
   onToggleCollapse,
   isDark,
   radioFeedNode,
+  alertsCount = 0,
 }) => {
   const folders: {
     id: FolderId;
@@ -33,7 +35,7 @@ export const SidebarFolders: React.FC<SidebarFoldersProps> = ({
       id: 'alerts',
       code: 'ALERT // 01',
       title: 'Оповещения',
-      count: 3,
+      count: alertsCount > 0 ? alertsCount : undefined,
       iconSvg: (
         <svg className="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
           <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
@@ -60,7 +62,7 @@ export const SidebarFolders: React.FC<SidebarFoldersProps> = ({
       isGroup: true,
       subItems: [
         { id: 'mission', title: 'Выбор миссия' },
-        { id: 'mission_class', title: 'Класс миссии' },
+        { id: 'mission_progress', title: 'Прогресс миссии' },
       ],
       iconSvg: (
         <svg className="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">

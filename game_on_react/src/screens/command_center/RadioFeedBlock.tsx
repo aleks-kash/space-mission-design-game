@@ -7,18 +7,21 @@ export interface RadioMessage {
   text: string;
   time: string;
   accentColor: string;
+  alertReportId?: string;
 }
 
 interface RadioFeedBlockProps {
   messages: RadioMessage[];
   isDark: boolean;
   isCollapsed: boolean;
+  onClickMessage?: (msg: RadioMessage) => void;
 }
 
 export const RadioFeedBlock: React.FC<RadioFeedBlockProps> = ({
   messages,
   isDark,
   isCollapsed,
+  onClickMessage,
 }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -82,30 +85,47 @@ export const RadioFeedBlock: React.FC<RadioFeedBlockProps> = ({
         ref={scrollRef}
         className="flex-1 overflow-y-auto pr-1.5 space-y-2.5 select-text leading-relaxed custom-scrollbar"
       >
-        {messages.map((msg) => (
-          <div
-            key={msg.id}
-            className={`p-2.5 rounded-lg border transition-colors ${
-              isDark
-                ? 'bg-slate-900/70 border-slate-800/80 hover:border-slate-700'
-                : 'bg-slate-50 border-slate-200 hover:border-slate-300'
-            }`}
-          >
-            <div className="flex items-center justify-between mb-1.5">
-              <span
-                className={`font-black uppercase px-2 py-0.5 rounded font-mono text-[11px] sm:text-xs ${msg.accentColor}`}
-              >
-                {msg.senderRole} // {msg.senderName}
-              </span>
-              <span className="text-slate-400 text-[11px] font-mono">{msg.time}</span>
+        {messages.map((msg) => {
+          const isInteractive = Boolean(msg.alertReportId);
+          return (
+            <div
+              key={msg.id}
+              onClick={() => {
+                if (isInteractive && onClickMessage) {
+                  onClickMessage(msg);
+                }
+              }}
+              className={`p-2.5 rounded-lg border transition-all ${
+                isInteractive
+                  ? isDark
+                    ? 'bg-cyan-950/40 border-cyan-500/70 hover:bg-cyan-900/40 hover:border-cyan-400 cursor-pointer shadow-sm'
+                    : 'bg-cyan-50 border-cyan-400 hover:bg-cyan-100 cursor-pointer'
+                  : isDark
+                    ? 'bg-slate-900/70 border-slate-800/80 hover:border-slate-700'
+                    : 'bg-slate-50 border-slate-200 hover:border-slate-300'
+              }`}
+            >
+              <div className="flex items-center justify-between mb-1.5">
+                <span
+                  className={`font-black uppercase px-2 py-0.5 rounded font-mono text-[11px] sm:text-xs ${msg.accentColor}`}
+                >
+                  {msg.senderRole} // {msg.senderName}
+                </span>
+                <span className="text-slate-400 text-[11px] font-mono">{msg.time}</span>
+              </div>
+              <p className="text-sm text-slate-200 font-sans leading-snug">
+                {msg.text}
+              </p>
+              {isInteractive && (
+                <div className="mt-1.5 text-[11px] font-mono font-bold text-cyan-400 flex items-center justify-between">
+                  <span>→ Открыть отчет в Оповещениях</span>
+                  <span className="animate-pulse">●</span>
+                </div>
+              )}
             </div>
-            <p className="text-sm text-slate-200 font-sans leading-snug">
-              {msg.text}
-            </p>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
 };
-

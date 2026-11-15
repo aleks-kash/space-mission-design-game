@@ -1,32 +1,165 @@
-import { CrewMember, CrewRole } from './types';
+import { CrewMember, CrewRole, EquipmentSpec, SciPriorityId } from './types';
+
+export const CYCLONE_PAYLOAD_BY_PRIORITY: Record<SciPriorityId, EquipmentSpec> = {
+  accuracy: {
+    id: 'payload-ka-radar',
+    category: 'payload',
+    priorityId: 'accuracy',
+    name: 'NASA JPL RainCube Ka-Band Precipitation Radar (35.75 ГГц)',
+    code: 'JPL-RADAR // KA-BAND',
+    summary: 'Когерентный доплеровский радар осадков JPL NASA: 3D-сканирование вертикальных потоков и стенки глаза урагана (точность 98%).',
+    details:
+      'Разработка Лаборатории реактивного движения NASA (JPL). Активный миллиметровый радар с разворачиваемой параболической антенной 0.5 м. Позволяет просвечивать плотную облачность тропического циклона и измерять скорость восходящих конвективных вихрей внутри ядра шторма.',
+    massKg: 16.4,
+    volumeU: '6U (12.0 л)',
+    powerW: 45,
+    researchQuality: 98,
+    costCr: 1850000,
+  },
+  compact: {
+    id: 'payload-gnss-refl',
+    category: 'payload',
+    priorityId: 'compact',
+    name: 'NASA CYGNSS Delay Doppler Mapping Instrument (DDMI)',
+    code: 'SWRI-GNSS // L1-DDMI',
+    summary: 'Сверхлегкий приемник GPS-рефлектометрии NASA CYGNSS для измерения приземного ветра над океаном (2.8 кг, 7 Вт).',
+    details:
+      'Штатный прибор миссии NASA CYGNSS (разработка SwRI и Surrey). Анализирует рассеяние сигналов GPS L1 от взволнованной поверхности океана внутри тропических штормов. Минимальная масса и энергопотребление, но не фиксирует высотный температурный профиль.',
+    massKg: 2.8,
+    volumeU: '1.5U (2.2 л)',
+    powerW: 7,
+    researchQuality: 68,
+    costCr: 520000,
+  },
+  balance: {
+    id: 'payload-mw-radiometer',
+    category: 'payload',
+    priorityId: 'balance',
+    name: 'MIT Lincoln Lab MicroMAS-2 Microwave Radiometer (90–205 ГГц)',
+    code: 'NASA-TROPICS // MWR-12CH',
+    summary: 'Штатный 12-канальный радиометр миссии NASA TROPICS: профиль температуры ядра и влажности шторма.',
+    details:
+      'Сканирующий микроволновый радиометр лаборатории Линкольна MIT для созвездия NASA TROPICS. Работает на частотах поглощения кислорода (118 ГГц) и водяного пара (183 ГГц), фиксируя взрывную интенсификацию и прогрев центрального ядра урагана.',
+    massKg: 5.5,
+    volumeU: '3U (4.8 л)',
+    powerW: 14,
+    researchQuality: 88,
+    costCr: 980000,
+  },
+};
+
+export function buildSatelliteSpecForPayload(payload: EquipmentSpec): EquipmentSpec {
+  if (payload.massKg > 10) {
+    return {
+      id: 'sat-heavy-bus',
+      category: 'satellite',
+      name: 'Blue Canyon Technologies ESPA-Class Microsat Bus «X-SAT Saturn»',
+      code: 'BCT-BUS // ESPA-XSAT',
+      summary: 'Американская микроспутниковая платформа BCT (110 Вт, трехосная стабилизация, термоконтур под радар JPL).',
+      details:
+        'Платформа повышенной грузоподъемности от Blue Canyon Technologies (Колорадо, США), используемая в миссиях NASA. Оснащена прецизионными звездными датчиками, маховиками и солнечными панелями 110 Вт для питания радара Ka-диапазона.',
+      massKg: 48.0,
+      volumeU: 'ESPA-шина 60×60×80 см',
+      powerW: 110,
+      researchQuality: payload.researchQuality,
+      costCr: 1650000,
+    };
+  }
+  if (payload.massKg <= 3.5) {
+    return {
+      id: 'sat-nano-3u',
+      category: 'satellite',
+      name: 'Blue Canyon Technologies XB3 3U CubeSat Bus',
+      code: 'BCT-BUS // CUBESAT-3U',
+      summary: 'Компактная американская платформа стандарта NASA CubeSat 3U с системой ориентации XACT.',
+      details:
+        'Ультралегкое шасси серии XB от Blue Canyon Technologies. Позволяет разместить прибор GPS-рефлектометрии DDMI при минимальных затратах бюджета NASA Earth Venture.',
+      massKg: 6.2,
+      volumeU: '3U (10×10×34 см)',
+      powerW: 18,
+      researchQuality: payload.researchQuality,
+      costCr: 480000,
+    };
+  }
+  return {
+    id: 'sat-cubesat-6u',
+    category: 'satellite',
+    name: 'Blue Canyon Technologies 6U CubeSat Bus (платформа миссии NASA TROPICS)',
+    code: 'BCT-BUS // TROPICS-6U',
+    summary: 'Оригинальная 6U-платформа миссии NASA TROPICS: вращающийся сканер радиометра и солнечные крылья 45 Вт.',
+    details:
+      'Серийная американская шина 6U от Blue Canyon Technologies, специально спроектированная по контракту NASA для группировки TROPICS. Обеспечивает компенсацию момента вращения антенны радиометра MicroMAS-2.',
+    massKg: 14.5,
+    volumeU: '6U (20×10×34 см)',
+    powerW: 45,
+    researchQuality: payload.researchQuality,
+    costCr: 890000,
+  };
+}
+
+export function buildRocketSpecForSystem(payload: EquipmentSpec, satellite: EquipmentSpec): EquipmentSpec {
+  const totalMass = +(payload.massKg + satellite.massKg).toFixed(1);
+  if (totalMass > 40) {
+    return {
+      id: 'rocket-medium',
+      category: 'rocket',
+      name: 'SpaceX Falcon 9 Block 5 (Программа NASA VADR / Rideshare)',
+      code: 'SPACEX // SLC-40 CAPE CANAVERAL',
+      summary: `Пуск со стартового комплекса SLC-40 (Мыс Канаверал, Флорида, США). Выведение ${totalMass} кг на орбиту 550 км (32°).`,
+      details:
+        'Двухступенчатая ракета-носитель SpaceX Falcon 9, сертифицированная NASA Launch Services Program. Старт с космодрома на мысе Канаверал (Флорида) обеспечивает прямое выведение аппарата над тропическим поясом Атлантики.',
+      massKg: totalMass,
+      volumeU: 'Адаптер ESPA Grande',
+      powerW: 0,
+      researchQuality: payload.researchQuality,
+      costCr: 2100000,
+      orbitSpec: '550 км // наклон 32.0° (Мыс Канаверал, США)',
+    };
+  }
+  return {
+    id: 'rocket-microlauncher',
+    category: 'rocket',
+    name: 'Rocket Lab Electron (NASA VCLS / Космодром Уоллопс, Вирджиния, США)',
+    code: 'ROCKETLAB // LC-2 WALLOPS USA',
+    summary: `Штатный носитель миссии NASA TROPICS. Старт с LC-2 (о. Уоллопс, США), выведение ${totalMass} кг на 550 км (наклон 30°).`,
+    details:
+      'Американская ракета-носитель сверхлегкого класса Rocket Lab Electron с разгонной ступенью Kick Stage (двигатель Curie). Именно эта ракета со стартового комплекса LC-2 в Вирджинии (США) вывела спутники NASA TROPICS на целевую орбиту 30°.',
+    massKg: totalMass,
+    volumeU: 'Диспенсер Maxwell 6U',
+    powerW: 0,
+    researchQuality: payload.researchQuality,
+    costCr: 1150000,
+    orbitSpec: '550 км // наклон 30.0° (Уоллопс LC-2, США)',
+  };
+}
 
 export const CREW_MEMBERS: Record<CrewRole, CrewMember> = {
   cmd: {
     id: 'cmd',
     number: '01 // CMD',
     name: 'Руководитель',
-    title: 'Командование миссией',
+    title: 'Командование миссией NASA',
     badge: 'CMD // РУКОВОДИТЕЛЬ',
     accentBg: 'from-[#1e3a8a] via-[#172554] to-[#0f172a]',
     accentBorder: 'border-blue-500',
     accentText: 'text-blue-400',
-    quote: '«Командование: посадочный коридор С-2 утвержден. Ожидается телеметрия с метеозонда.»',
+    quote: '«Командование: стартовый комплекс во Флориде и Уоллопс готовы. Ожидается утверждение миссии.»',
     resources: [
       {
         id: 'budget',
         label: 'БЮДЖЕТ',
-        value: '₳ 4,850,000 Cr',
-        subValue: '-120K/МЕС',
+        value: '$4,850,000',
+        subValue: '-$120K/МЕС',
         isPositive: false,
         themeColor: 'emerald',
-        popoverTitle: 'ФИНАНСОВЫЙ АУДИТ // БЮДЖЕТ МИССИИ',
+        popoverTitle: 'ФИНАНСОВЫЙ АУДИТ // БЮДЖЕТ МИССИИ NASA',
         popoverDetails: [
-          { label: 'Текущий баланс миссии:', value: '₳ 4,850,000 Cr', color: 'text-emerald-400' },
-          { label: 'Ежемесячный расход:', value: '-120,000 Cr / мес', color: 'text-rose-400' },
-          { label: 'Грант Академии наук:', value: '+300,000 Cr (за керн)', color: 'text-cyan-400' },
-          { label: 'Автономия базы:', value: '40.4 месяцев', color: 'text-slate-300' },
+          { label: 'Текущий баланс миссии:', value: '$4,850,000 USD', color: 'text-emerald-400' },
+          { label: 'Операционный расход:', value: '-$120,000 / мес', color: 'text-rose-400' },
+          { label: 'Грант NASA Earth Venture:', value: '+$500,000 (резерв)', color: 'text-cyan-400' },
+          { label: 'База запуска:', value: 'Мыс Канаверал / Уоллопс, США', color: 'text-slate-300' },
         ],
-        popoverNote: 'Статус финансирования: стабильный профицит на первый этап программы.',
+        popoverNote: 'Все расчеты с подрядчиками США (JPL, MIT LL, BCT, Rocket Lab, SpaceX) ведутся в долларах США (USD).',
       },
       {
         id: 'trust',

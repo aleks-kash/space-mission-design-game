@@ -26,6 +26,8 @@ export const SidebarFolders: React.FC<SidebarFoldersProps> = ({
     count?: number;
     badge?: string;
     iconSvg: React.ReactNode;
+    isGroup?: boolean;
+    subItems?: { id: FolderId; title: string; badge?: string }[];
   }[] = [
     {
       id: 'alerts',
@@ -54,10 +56,13 @@ export const SidebarFolders: React.FC<SidebarFoldersProps> = ({
     },
     {
       id: 'mission',
-      code: 'CLASS // 03',
+      code: 'Миссия',
       title: 'Миссия',
-      subtitle: 'Класс миссии',
-      badge: 'ВЫБОР',
+      isGroup: true,
+      subItems: [
+        { id: 'mission', title: 'Выбор миссия', badge: 'ВЫБОР' },
+        { id: 'mission_class', title: 'Класс миссии' },
+      ],
       iconSvg: (
         <svg className="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
           <polygon points="12 2 2 7 12 12 22 7 12 12" />
@@ -112,7 +117,7 @@ export const SidebarFolders: React.FC<SidebarFoldersProps> = ({
         </div>
 
         {/* Folders navigation */}
-        <nav className="flex flex-col gap-5 pt-2 pb-2 font-mono">
+        <nav className="flex flex-col gap-10 pt-2 pb-2 font-mono">
           {folders.map((folder) => {
             const isActive = activeFolder === folder.id;
 
@@ -145,6 +150,106 @@ export const SidebarFolders: React.FC<SidebarFoldersProps> = ({
               );
             }
 
+            // Если это группа с несколькими кнопками внутри одной плашки (Миссия)
+            if (folder.isGroup && folder.subItems) {
+              const isAnyActive = folder.subItems.some(item => item.id === activeFolder);
+
+              return (
+                <div
+                  key={folder.id}
+                  className={`relative rounded-xl border-2 p-2.5 pt-3.5 transition-all ${
+                    isAnyActive
+                      ? isDark
+                        ? 'bg-blue-950/20 border-blue-500/80 shadow-md'
+                        : 'bg-blue-50/70 border-blue-500/80 shadow-sm'
+                      : isDark
+                        ? 'bg-[#ffedd5]/10 text-slate-100 border-amber-600/50'
+                        : 'bg-[#ffedd5] text-slate-900 border-[#ea580c]/80 shadow-xs'
+                  }`}
+                >
+                  {/* Folder tag */}
+                  <div
+                    style={{
+                      paddingLeft: '10px',
+                      paddingRight: '10px',
+                    }}
+                    className={`absolute -top-7 left-3 border-t-2 border-l-2 border-r-2 rounded-t-md py-0.5 text-[18px] font-bold inline-flex items-center justify-center ${
+                      isAnyActive
+                        ? isDark
+                          ? 'bg-blue-950 text-blue-300 border-blue-500'
+                          : 'bg-blue-100 text-blue-900 border-blue-600'
+                        : isDark
+                          ? 'bg-slate-900 text-amber-300 border-amber-600/50'
+                          : 'bg-[#ffedd5] text-slate-700 border-[#ea580c]/80'
+                    }`}
+                  >
+                    {folder.code}
+                  </div>
+
+                  {/* Список кнопок внутри одной общей вкладки */}
+                  <div className="flex flex-col gap-2 mt-0.5">
+                    {folder.subItems.map((item) => {
+                      const isItemActive = activeFolder === item.id;
+
+                      return (
+                        <button
+                          style={{
+                            paddingLeft: '10px'
+                          }}
+                          key={item.id}
+                          onClick={() => onSelectFolder(item.id)}
+                          className={`group w-full text-left px-3 py-2 rounded-lg border transition-all cursor-pointer flex items-center justify-between ${
+                            isItemActive
+                              ? isDark
+                                ? 'bg-blue-900/60 border-blue-400 text-white shadow-md ring-1 ring-blue-400/40'
+                                : 'bg-blue-100 border-blue-600 text-blue-950 shadow-xs'
+                              : isDark
+                                ? 'border-transparent text-slate-200 hover:border-slate-700 hover:bg-slate-800/40'
+                                : 'border-transparent text-slate-800 hover:border-slate-300 hover:bg-white/50'
+                          }`}
+                        >
+                          <div className="flex items-center gap-2.5">
+                            {/* Стрелочка на активном элементе */}
+                            {isItemActive && (
+                              <span className="text-white text-base font-black leading-none drop-shadow">
+                                ➔
+                              </span>
+                            )}
+
+                            <span
+                              className={`text-base sm:text-lg font-black tracking-wide block transition-transform group-hover:translate-x-1 ${
+                                isItemActive
+                                  ? 'text-white'
+                                  : isDark
+                                    ? 'text-slate-200 group-hover:text-cyan-300'
+                                    : 'text-slate-800 group-hover:text-blue-700'
+                              }`}
+                            >
+                              {item.title}
+                            </span>
+                          </div>
+
+                          {item.badge && (
+                            <span
+                              className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                                isItemActive
+                                  ? 'bg-amber-500 text-slate-950 font-black shadow-xs'
+                                  : isDark
+                                    ? 'bg-amber-900/60 text-amber-300 border border-amber-600/40'
+                                    : 'bg-amber-200 text-amber-950 border border-amber-600/30'
+                              }`}
+                            >
+                              {item.badge}
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            }
+
             return (
               <button
                 key={folder.id}
@@ -158,13 +263,17 @@ export const SidebarFolders: React.FC<SidebarFoldersProps> = ({
                         ? 'bg-blue-950/40 border-blue-500 ring-2 ring-blue-500/30 shadow-lg'
                         : 'bg-blue-100/90 border-blue-600 ring-2 ring-blue-500/20 shadow-md'
                       : isDark
-                        ? 'bg-[#ffedd5]/10 hover:bg-[#ffedd5]/20 text-slate-100 border-amber-600/50 hover:border-amber-500'
-                        : 'bg-[#ffedd5] hover:bg-[#fed7aa] text-slate-900 border-[#ea580c]/80 shadow-xs'
+                        ? 'bg-[#ffedd5]/10 hover:bg-blue-950/30 text-slate-100 border-amber-600/50 hover:border-blue-400'
+                        : 'bg-[#ffedd5] hover:bg-blue-50 text-slate-900 border-[#ea580c]/80 hover:border-blue-500 shadow-xs'
                   }`}
                 >
                   {/* Folder tag */}
                   <div
-                    className={`absolute -top-3 left-3 border-t-2 border-l-2 border-r-2 rounded-t-md px-2 py-0.2 text-[9px] font-bold ${
+                    style={{
+                      paddingLeft: '10px',
+                      paddingRight: '10px',
+                    }}
+                    className={`absolute -top-7 left-3 border-t-2 border-l-2 border-r-2 rounded-t-md py-0.5 text-[18px] font-bold inline-flex items-center justify-center ${
                       isActive
                         ? isDark
                           ? 'bg-blue-950 text-blue-300 border-blue-500'
@@ -177,26 +286,33 @@ export const SidebarFolders: React.FC<SidebarFoldersProps> = ({
                     {folder.code}
                   </div>
 
-                  <div className="flex items-center justify-between mt-0.5">
-                    <div>
+                  <div 
+                    style={{
+                      paddingLeft: '10px'
+                    }}
+                    className="flex items-center justify-between mt-0.5"
+                  >
+                    <div className="flex items-center gap-2">
+                      {/* Стрелочка на активном элементе */}
+                      {isActive && (
+                        <span className="text-white text-lg font-black leading-none drop-shadow">
+                          ➔
+                        </span>
+                      )}
+
                       <span
-                        className={`text-lg font-black tracking-wide block ${
+                        className={`text-lg font-black tracking-wide block transition-transform group-hover:translate-x-1 ${
                           isActive
                             ? isDark
                               ? 'text-blue-300'
                               : 'text-blue-950'
                             : isDark
-                              ? 'text-slate-100'
-                              : 'text-slate-950'
+                              ? 'text-slate-100 group-hover:text-cyan-300'
+                              : 'text-slate-950 group-hover:text-blue-700'
                         }`}
                       >
                         {folder.title}
                       </span>
-                      {folder.subtitle && (
-                        <span className="text-[10px] text-slate-400 font-bold -mt-0.5 block">
-                          {folder.subtitle}
-                        </span>
-                      )}
                     </div>
 
                     {folder.count !== undefined && (

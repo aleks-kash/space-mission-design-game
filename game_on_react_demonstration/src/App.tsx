@@ -3,7 +3,7 @@ import { SLIDES_DATA, SlideContent } from './slidesData';
 
 export const App: React.FC = () => {
   const [currentSlideIndex, setCurrentSlideIndex] = useState<number>(0);
-  const [lang, setLang] = useState<'en' | 'ru'>('ru');
+  const [lang, setLang] = useState<'en' | 'ru'>('en');
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const [isZoomModalOpen, setIsZoomModalOpen] = useState<boolean>(false);
 

@@ -1,5 +1,6 @@
 import React from 'react';
 import { AlertReport } from './types';
+import { Language, translations } from './i18n';
 
 interface AlertsViewProps {
   isDark: boolean;
@@ -9,6 +10,7 @@ interface AlertsViewProps {
   onAcceptReport: (report: AlertReport) => void;
   onRejectReport: (report: AlertReport) => void;
   currentBudgetCr: number;
+  language?: Language;
 }
 
 export const AlertsView: React.FC<AlertsViewProps> = ({
@@ -19,7 +21,10 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
   onAcceptReport,
   onRejectReport,
   currentBudgetCr,
+  language = 'en',
 }) => {
+  const t = translations[language];
+
   const activeReport =
     reports.find((r) => r.id === selectedReportId) || reports[0] || null;
 
@@ -55,13 +60,13 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
           />
           <div>
             <h1 style={{ fontSize: '17px', letterSpacing: '0.05em' }} className="font-mono font-bold text-emerald-400 uppercase">
-              Оповещения и инженерные отчеты специалистов
+              {t.alertsHeaderTitle}
             </h1>
           </div>
         </div>
         <div className="flex items-center gap-3 font-mono text-xs">
           <span className="text-slate-400">
-            ОЖИДАЮТ РЕШЕНИЯ: <span className="text-emerald-400 font-bold">{pendingCount}</span>
+            {t.alertsPendingLabel} <span className="text-emerald-400 font-bold">{pendingCount}</span>
           </span>
         </div>
       </header>
@@ -75,10 +80,10 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
             📡
           </div>
           <h2 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '8px' }} className="text-slate-300 font-sans">
-            НЕТ ВХОДЯЩИХ СПЕЦИФИКАЦИЙ
+            {t.alertsNoReportsTitle}
           </h2>
           <p style={{ fontSize: '15px', maxWidth: '460px', lineHeight: 1.5 }} className="text-slate-400 font-sans">
-            Нажмите на карточку <strong>«УЧЕНЫЙ»</strong> в нижней панели экипажа и поручите подбор прибора для выбранной миссии.
+            {t.alertsNoReportsDesc}
           </p>
         </div>
       ) : (
@@ -127,17 +132,17 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
                     <span className="text-slate-400">{rep.priorityLabel}</span>
                     {rep.status === 'pending' && (
                       <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 font-bold">
-                        НОВЫЙ
+                        {t.alertNewBadge}
                       </span>
                     )}
                     {rep.status === 'accepted' && (
                       <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold">
-                        ✓ ПРИНЯТО
+                        {t.alertAcceptedBadge}
                       </span>
                     )}
                     {rep.status === 'rejected' && (
                       <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 font-bold">
-                        ОТКЛОНЕНО
+                        {t.alertRejectedBadge}
                       </span>
                     )}
                   </div>
@@ -161,15 +166,15 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
                 >
                   <div className="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
                     <span>
-                      ОТДЕЛ: {activeReport.senderRole} // {activeReport.senderName.toUpperCase()}
+                      {language === 'ru' ? 'ОТДЕЛ' : 'DIVISION'}: {activeReport.senderRole} // {activeReport.senderName.toUpperCase()}
                     </span>
-                    <span className="text-cyan-400 font-bold">КОД: {activeReport.spec.code}</span>
+                    <span className="text-cyan-400 font-bold">CODE: {activeReport.spec.code}</span>
                   </div>
                   <h2 style={{ fontSize: '24px', fontWeight: 800, lineHeight: 1.3 }} className="font-sans">
                     {activeReport.spec.name}
                   </h2>
                   <p style={{ fontSize: '14px', marginTop: '6px' }} className="text-emerald-400 font-mono font-bold">
-                    Критерий ТЗ: {activeReport.priorityLabel}
+                    {language === 'ru' ? 'Критерий ТЗ' : 'Directive Criterion'}: {activeReport.priorityLabel}
                   </p>
                 </div>
 
@@ -191,33 +196,33 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
                         isDark ? 'text-slate-400 border-slate-800' : 'text-slate-500 border-slate-200'
                       }`}
                     >
-                      Спецификация оборудования и нагрузка на систему
+                      {t.alertSpecHeader}
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4" style={{ fontSize: '14px' }}>
                       <div className="flex items-center justify-between p-3 rounded-lg bg-slate-900/60 border border-slate-800/80">
-                        <span className="text-slate-400">Масса (Вес):</span>
+                        <span className="text-slate-400">{t.alertMassLabel}</span>
                         <span className="font-bold text-white" style={{ fontSize: '16px' }}>
-                          {activeReport.spec.massKg} кг
+                          {activeReport.spec.massKg} {t.massUnit}
                         </span>
                       </div>
 
                       <div className="flex items-center justify-between p-3 rounded-lg bg-slate-900/60 border border-slate-800/80">
-                        <span className="text-slate-400">Габаритный объем:</span>
+                        <span className="text-slate-400">{t.alertVolumeLabel}</span>
                         <span className="font-bold text-cyan-300" style={{ fontSize: '16px' }}>
                           {activeReport.spec.volumeU}
                         </span>
                       </div>
 
                       <div className="flex items-center justify-between p-3 rounded-lg bg-slate-900/60 border border-slate-800/80">
-                        <span className="text-slate-400">Энергопотребление:</span>
+                        <span className="text-slate-400">{t.alertPowerLabel}</span>
                         <span className="font-bold text-amber-400" style={{ fontSize: '16px' }}>
-                          {activeReport.spec.powerW > 0 ? `${activeReport.spec.powerW} Вт` : 'Автономно (РН)'}
+                          {activeReport.spec.powerW > 0 ? `${activeReport.spec.powerW} ${t.powerUnit}` : t.powerAutonomous}
                         </span>
                       </div>
 
                       <div className="flex items-center justify-between p-3 rounded-lg bg-slate-900/60 border border-slate-800/80">
-                        <span className="text-slate-400">Качество исследования:</span>
+                        <span className="text-slate-400">{t.alertQualityLabel}</span>
                         <span className="font-bold text-emerald-400" style={{ fontSize: '16px' }}>
                           {activeReport.spec.researchQuality}%
                         </span>
@@ -230,7 +235,7 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
                       className="border-t border-slate-800 flex flex-wrap items-center justify-between gap-3"
                     >
                       <div>
-                        <span className="text-xs text-slate-400 block">СТОИМОСТЬ ПРОИЗВОДСТВА И ИНТЕГРАЦИИ (USD):</span>
+                        <span className="text-xs text-slate-400 block">{t.alertCostLabel}</span>
                         <span style={{ fontSize: '20px' }} className="font-black text-cyan-400">
                           ${activeReport.spec.costCr.toLocaleString('en-US')}
                         </span>
@@ -241,7 +246,7 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
                           style={{ padding: '8px 14px', borderRadius: '10px', fontSize: '12px' }}
                           className="bg-rose-950/60 border border-rose-500/50 text-rose-300 font-mono"
                         >
-                          ⚠️ Превышение бюджета: списание пойдет <strong>в долг (Кредит NASA HQ)</strong> со снижением доверия!
+                          {t.alertDebtWarning}
                         </div>
                       )}
                     </div>
@@ -264,7 +269,7 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
                       style={{ padding: '13px 24px', borderRadius: '10px', fontSize: '13px' }}
                       className="font-mono font-bold border border-rose-500/50 bg-rose-950/30 hover:bg-rose-900/50 text-rose-300 transition-all cursor-pointer"
                     >
-                      ✕ Отклонить / Другое ТЗ
+                      {t.alertRejectBtn}
                     </button>
 
                     <button
@@ -273,15 +278,13 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
                       style={{ padding: '14px 36px', borderRadius: '10px', fontSize: '15px' }}
                       className="font-mono font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/25 transition-all cursor-pointer active:scale-95"
                     >
-                      ✓ Принять
+                      {t.alertAcceptBtn}
                     </button>
                   </>
                 ) : (
                   <div className="w-full flex items-center justify-between font-mono text-sm">
                     <span className={activeReport.status === 'accepted' ? 'text-emerald-400 font-bold' : 'text-rose-400 font-bold'}>
-                      {activeReport.status === 'accepted'
-                        ? '✓ ОБОРУДОВАНИЕ УТВЕРЖДЕНО И ПЕРЕДАНО В ПРОГРЕСС МИССИИ'
-                        : '✕ ОТЧЕТ ОТКЛОНЕН РУКОВОДИТЕЛЕМ'}
+                      {activeReport.status === 'accepted' ? t.alertStatusApproved : t.alertStatusRejected}
                     </span>
                   </div>
                 )}

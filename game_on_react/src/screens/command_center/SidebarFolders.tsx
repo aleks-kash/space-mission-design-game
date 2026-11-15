@@ -1,5 +1,6 @@
 import React from 'react';
 import { FolderId } from './types';
+import { Language, translations } from './i18n';
 
 interface SidebarFoldersProps {
   activeFolder: FolderId;
@@ -9,6 +10,7 @@ interface SidebarFoldersProps {
   isDark: boolean;
   radioFeedNode?: React.ReactNode;
   alertsCount?: number;
+  language?: Language;
 }
 
 export const SidebarFolders: React.FC<SidebarFoldersProps> = ({
@@ -19,7 +21,10 @@ export const SidebarFolders: React.FC<SidebarFoldersProps> = ({
   isDark,
   radioFeedNode,
   alertsCount = 0,
+  language = 'en',
 }) => {
+  const t = translations[language];
+
   const folders: {
     id: FolderId;
     code: string;
@@ -34,7 +39,7 @@ export const SidebarFolders: React.FC<SidebarFoldersProps> = ({
     {
       id: 'alerts',
       code: 'ALERT // 01',
-      title: 'Оповещения',
+      title: t.folderAlerts,
       count: alertsCount > 0 ? alertsCount : undefined,
       iconSvg: (
         <svg className="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
@@ -46,7 +51,7 @@ export const SidebarFolders: React.FC<SidebarFoldersProps> = ({
     {
       id: 'weather',
       code: 'METEO // 02',
-      title: 'Погода',
+      title: t.folderWeather,
       iconSvg: (
         <svg className="w-5 h-5 text-cyan-500" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
           <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2" />
@@ -57,12 +62,12 @@ export const SidebarFolders: React.FC<SidebarFoldersProps> = ({
     },
     {
       id: 'mission',
-      code: 'Миссия',
-      title: 'Миссия',
+      code: 'MISSION',
+      title: t.folderMission,
       isGroup: true,
       subItems: [
-        { id: 'mission', title: 'Выбор миссия' },
-        { id: 'mission_progress', title: 'Прогресс миссии' },
+        { id: 'mission', title: t.folderMissionSelect },
+        { id: 'mission_progress', title: t.folderMissionProgress },
       ],
       iconSvg: (
         <svg className="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
@@ -75,7 +80,7 @@ export const SidebarFolders: React.FC<SidebarFoldersProps> = ({
     {
       id: 'conflict',
       code: 'ALERT // 04',
-      title: 'Конфликт',
+      title: t.folderConflict,
       count: 1,
       iconSvg: (
         <svg className="w-5 h-5 text-rose-500" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">

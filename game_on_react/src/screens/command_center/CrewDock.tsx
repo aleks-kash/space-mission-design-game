@@ -1,5 +1,6 @@
 import React from 'react';
 import { CrewMember, CrewRole, CrewTaskState, SciPriorityId } from './types';
+import { Language, translations } from './i18n';
 
 interface CrewDockProps {
   crewList: CrewMember[];
@@ -15,6 +16,7 @@ interface CrewDockProps {
   onAssignSciPriority: (priority: SciPriorityId) => void;
   hasAcceptedPayload: boolean;
   hasPendingSciReport: boolean;
+  language?: Language;
 }
 
 export const CrewDock: React.FC<CrewDockProps> = ({
@@ -31,27 +33,45 @@ export const CrewDock: React.FC<CrewDockProps> = ({
   onAssignSciPriority,
   hasAcceptedPayload,
   hasPendingSciReport,
+  language = 'en',
 }) => {
+  const t = translations[language];
+
   const sciPriorities: { id: SciPriorityId; title: string; subtitle: string; tag: string }[] = [
     {
       id: 'accuracy',
-      title: 'Максимальная точность зондирования',
-      subtitle: 'Приоритет качества (98%). Позволяет видеть вертикальные вихри в ядре циклона, но тяжелый и дорогой.',
-      tag: 'КАЧЕСТВО 98%',
+      title: t.sciPriorityAccuracyTitle,
+      subtitle: t.sciPriorityAccuracyDesc,
+      tag: t.sciPriorityAccuracyTag,
     },
     {
       id: 'compact',
-      title: 'Ультракомпактный форм-фактор',
-      subtitle: 'Минимальная масса (2.8 кг) и питание (7 Вт). Экономия бюджета и легкая спутниковая шина.',
-      tag: 'МАССА 2.8 КГ',
+      title: t.sciPriorityCompactTitle,
+      subtitle: t.sciPriorityCompactDesc,
+      tag: t.sciPriorityCompactTag,
     },
     {
       id: 'balance',
-      title: 'Оптимальный баланс (Цена / Качество)',
-      subtitle: 'Микроволновый радиометр 183 ГГц (5.5 кг, 14 Вт). Стандарт малых спутников мониторинга штормов.',
-      tag: 'БАЛАНС 88%',
+      title: t.sciPriorityBalanceTitle,
+      subtitle: t.sciPriorityBalanceDesc,
+      tag: t.sciPriorityBalanceTag,
     },
   ];
+
+  const getMemberDisplayName = (role: CrewRole) => {
+    switch (role) {
+      case 'cmd':
+        return t.crewCmd;
+      case 'sci':
+        return t.crewSci;
+      case 'nav':
+        return t.crewNav;
+      case 'eng':
+        return t.crewEng;
+      default:
+        return role;
+    }
+  };
 
   return (
     <footer
@@ -83,10 +103,10 @@ export const CrewDock: React.FC<CrewDockProps> = ({
               </span>
               <div>
                 <h3 style={{ fontSize: '16px', fontWeight: 700 }} className="font-sans">
-                  Постановка ТЗ: Научный прибор
+                  {t.sciPopupTitle}
                 </h3>
                 <p style={{ fontSize: '12px' }} className="text-slate-400 font-mono">
-                  {acceptedMissionTitle ? `Целевая миссия: «${acceptedMissionTitle}»` : 'Миссия не выбрана'}
+                  {acceptedMissionTitle ? `${t.currentProgramLabel}: «${acceptedMissionTitle}»` : t.sciPopupSubtitleNoMission}
                 </p>
               </div>
             </div>
@@ -100,14 +120,16 @@ export const CrewDock: React.FC<CrewDockProps> = ({
                   : 'border-slate-200 bg-slate-100 text-slate-600 hover:text-slate-900'
               }`}
             >
-              ✕ ЗАКРЫТЬ
+              {t.closeButton}
             </button>
           </div>
 
           {!acceptedMissionTitle ? (
             <div style={{ padding: '16px' }} className="rounded-xl border border-dashed border-slate-700 text-center">
               <p style={{ fontSize: '14px' }} className="text-slate-400 font-sans">
-                Сначала примите миссию во вкладке <strong>«Выбор миссии»</strong>, чтобы Ученый знал параметры целевого исследования.
+                {language === 'ru'
+                  ? 'Сначала примите миссию во вкладке «Выбор миссии», чтобы Ученый знал параметры целевого исследования.'
+                  : 'Please accept a mission in the «Select Mission» tab first so the Scientist knows target mission parameters.'}
               </p>
             </div>
           ) : crewTasks.sci.isWorking ? (
@@ -116,10 +138,10 @@ export const CrewDock: React.FC<CrewDockProps> = ({
                 <div className="w-6 h-6 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin shrink-0" />
                 <div>
                   <div style={{ fontSize: '15px', fontWeight: 700 }} className="text-emerald-300">
-                    Идет лабораторное моделирование прибора...
+                    {t.sciPopupWorking}
                   </div>
                   <div style={{ fontSize: '13px' }} className="text-slate-400 font-mono">
-                    Осталось ~{crewTasks.sci.remainingSec} сек. По завершении отчет поступит в Радиоэфир и Оповещения.
+                    {t.sciPopupWorkingHint.replace('{sec}', crewTasks.sci.remainingSec.toString())}
                   </div>
                 </div>
               </div>
@@ -127,13 +149,13 @@ export const CrewDock: React.FC<CrewDockProps> = ({
           ) : hasAcceptedPayload ? (
             <div style={{ padding: '16px' }} className="rounded-xl border border-emerald-500/40 bg-emerald-950/20 text-center">
               <p style={{ fontSize: '14px' }} className="text-emerald-300 font-mono font-bold">
-                ✓ Научный прибор для миссии уже утвержден и передан в разработку.
+                {t.sciPopupAlreadyAccepted}
               </p>
             </div>
           ) : (
             <div className="flex flex-col" style={{ gap: '10px' }}>
               <p style={{ fontSize: '13px', marginBottom: '4px' }} className="text-slate-400 font-sans">
-                Выберите критерий подбора аппаратуры для зондирования зарождающихся тропических ураганов (расчет займет 10–20 сек):
+                {t.sciPopupChoosePrompt}
               </p>
               {sciPriorities.map((item) => (
                 <button
@@ -167,14 +189,14 @@ export const CrewDock: React.FC<CrewDockProps> = ({
                       {item.tag}
                     </span>
                     <span className="text-xs font-mono text-emerald-400 font-bold">
-                      Поручить →
+                      {t.assignButton}
                     </span>
                   </div>
                 </button>
               ))}
               {hasPendingSciReport && (
                 <div style={{ marginTop: '4px', fontSize: '12px' }} className="text-amber-400 font-mono text-center">
-                  * Новый выбор заменит текущий неподтвержденный отчет в Оповещениях.
+                  {t.sciReplacePendingWarning}
                 </div>
               )}
             </div>
@@ -262,7 +284,7 @@ export const CrewDock: React.FC<CrewDockProps> = ({
                               : 'bg-slate-200 text-slate-800'
                     }`}
                   >
-                    <span>{member.name}</span>
+                    <span>{getMemberDisplayName(member.id)}</span>
                     {member.id === 'sci' && !taskState?.isWorking && (
                       <span className="text-[10px] opacity-80">▲</span>
                     )}
@@ -282,7 +304,7 @@ export const CrewDock: React.FC<CrewDockProps> = ({
                 ? 'bg-slate-900 border-slate-700 text-slate-300 hover:border-cyan-400 hover:text-white'
                 : 'bg-white border-slate-200 text-slate-700 hover:border-blue-400 shadow-xs'
             }`}
-            title={isMinimized ? 'Развернуть карточки экипажа' : 'Свернуть карточки экипажа'}
+            title={isMinimized ? t.crewDockToggleExpand : t.crewDockToggleCollapse}
           >
             <svg
               className={`w-4 h-4 transition-transform duration-200 ${isMinimized ? 'rotate-180' : ''}`}
@@ -295,7 +317,7 @@ export const CrewDock: React.FC<CrewDockProps> = ({
             </svg>
           </button>
           <span className="text-[8px] font-mono text-slate-400 uppercase tracking-wider font-bold">
-            ЭКИПАЖ
+            {t.crewPill}
           </span>
         </div>
       </div>

@@ -15,6 +15,9 @@ interface RadioFeedBlockProps {
   isDark: boolean;
   isCollapsed: boolean;
   onClickMessage?: (msg: RadioMessage) => void;
+  openAlertLabel?: string;
+  radioTitleLabel?: string;
+  onlineLabel?: string;
 }
 
 export const RadioFeedBlock: React.FC<RadioFeedBlockProps> = ({
@@ -22,6 +25,9 @@ export const RadioFeedBlock: React.FC<RadioFeedBlockProps> = ({
   isDark,
   isCollapsed,
   onClickMessage,
+  openAlertLabel = '→ Open Report in Alerts',
+  radioTitleLabel = 'RADIO NET',
+  onlineLabel = 'ONLINE',
 }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -68,14 +74,14 @@ export const RadioFeedBlock: React.FC<RadioFeedBlockProps> = ({
         <div className="flex items-center gap-2">
           <span className="text-base">📻</span>
           <span className="text-xs sm:text-sm font-black uppercase tracking-wider text-blue-500">
-            РАДИОЭФИР
+            {radioTitleLabel}
           </span>
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
           <span className="text-xs text-emerald-500 font-bold uppercase tracking-wider">
-            ОНЛАЙН
+            {onlineLabel}
           </span>
         </div>
       </div>
@@ -118,7 +124,7 @@ export const RadioFeedBlock: React.FC<RadioFeedBlockProps> = ({
               </p>
               {isInteractive && (
                 <div className="mt-1.5 text-[11px] font-mono font-bold text-cyan-400 flex items-center justify-between">
-                  <span>→ Открыть отчет в Оповещениях</span>
+                  <span>{openAlertLabel}</span>
                   <span className="animate-pulse">●</span>
                 </div>
               )}

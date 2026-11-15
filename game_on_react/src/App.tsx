@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import MainMenu from './screens/MainMenu'
 import CommandCenterScreen from './screens/command_center/CommandCenterScreen'
+import { Language, LANGUAGE_STORAGE_KEY, translations } from './screens/command_center/i18n'
 
 type ScreenState = 'menu' | 'mission' | 'vab' | 'settings'
 
@@ -9,6 +10,17 @@ const FONT_SCALE_STORAGE_KEY = 'aurora7_font_scale'
 
 export default function App() {
   const [currentScreen, setCurrentScreen] = useState<ScreenState>('menu')
+
+  // Язык интерфейса: по умолчанию 'en' (английский), доступен 'ru' (русский)
+  const [language, setLanguage] = useState<Language>(() => {
+    try {
+      const saved = localStorage.getItem(LANGUAGE_STORAGE_KEY)
+      return saved === 'ru' || saved === 'en' ? saved : 'en'
+    } catch {
+      return 'en'
+    }
+  })
+
   const [isDarkTheme, setIsDarkTheme] = useState<boolean>(() => {
     try {
       const saved = localStorage.getItem(THEME_STORAGE_KEY)
@@ -28,18 +40,30 @@ export default function App() {
     }
   })
 
+  const t = translations[language]
+
   const toggleTheme = () => setIsDarkTheme(prev => !prev)
 
   const resetSettings = () => {
     try {
       localStorage.removeItem(THEME_STORAGE_KEY)
       localStorage.removeItem(FONT_SCALE_STORAGE_KEY)
+      localStorage.removeItem(LANGUAGE_STORAGE_KEY)
     } catch {
       // ignore
     }
     setIsDarkTheme(true)
     setFontScale(1)
+    setLanguage('en')
   }
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(LANGUAGE_STORAGE_KEY, language)
+    } catch {
+      // ignore
+    }
+  }, [language])
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', isDarkTheme ? 'dark' : 'light')
@@ -69,6 +93,7 @@ export default function App() {
           onStartMission={() => setCurrentScreen('mission')}
           onOpenVAB={() => setCurrentScreen('vab')}
           onOpenSettings={() => setCurrentScreen('settings')}
+          language={language}
         />
       )}
 
@@ -76,6 +101,7 @@ export default function App() {
         <CommandCenterScreen 
           onBackToMenu={() => setCurrentScreen('menu')}
           isDarkTheme={isDarkTheme}
+          language={language}
         />
       )}
 
@@ -88,11 +114,12 @@ export default function App() {
           height: '100%',
           gap: '20px'
         }}>
-          <div className="panel" style={{ padding: '36px 44px', textAlign: 'center', maxWidth: '620px', width: '92%' }}>
+          <div className="panel" style={{ padding: '36px 44px', textAlign: 'center', maxWidth: '640px', width: '92%' }}>
             <h2 style={{ color: 'var(--cyan)', marginBottom: '20px', fontSize: '1.4rem' }}>
-              ⚙️ Настройки Системы
+              {t.settingsTitle}
             </h2>
-            {/* Переключатель темы */}
+
+            {/* Выбор языка: English (default) и Русский */}
             <div style={{
               display: 'flex',
               justifyContent: 'space-between',
@@ -104,8 +131,7 @@ export default function App() {
               marginBottom: '16px'
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span style={{ fontWeight: 'bold', fontSize: '1.3rem' }}>Тема оформления</span>
-                {/* Кружочек 'i' с тултипом */}
+                <span style={{ fontWeight: 'bold', fontSize: '1.25rem' }}>{t.settingsLanguage}</span>
                 <span 
                   className="group relative inline-flex items-center justify-center cursor-help shrink-0"
                   style={{
@@ -124,7 +150,7 @@ export default function App() {
                   <span 
                     className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-full mb-2 hidden group-hover:block z-50 whitespace-nowrap rounded-lg shadow-xl"
                     style={{
-                      fontSize: '1.2rem',
+                      fontSize: '1.1rem',
                       padding: '6px 12px',
                       backgroundColor: isDarkTheme ? '#0f172a' : '#ffffff',
                       color: isDarkTheme ? '#f1f5f9' : '#0f172a',
@@ -132,16 +158,99 @@ export default function App() {
                       boxShadow: '0 8px 20px rgba(0,0,0,0.4)',
                     }}
                   >
-                    Вся система и командный центр
+                    {t.settingsLanguageHint}
+                  </span>
+                </span>
+              </div>
+
+              {/* Селектор/переключатель языков: English | Русский */}
+              <div style={{ display: 'flex', gap: '8px' }}>
+                <button
+                  type="button"
+                  onClick={() => setLanguage('en')}
+                  style={{
+                    padding: '8px 16px',
+                    borderRadius: '8px',
+                    fontSize: '0.95rem',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    transition: 'all 0.15s ease',
+                    border: language === 'en' ? '2px solid var(--cyan)' : '1px solid rgba(148, 163, 184, 0.3)',
+                    background: language === 'en' ? 'rgba(0, 240, 255, 0.18)' : 'transparent',
+                    color: language === 'en' ? 'var(--cyan)' : 'inherit',
+                  }}
+                >
+                  🇺🇸 English
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLanguage('ru')}
+                  style={{
+                    padding: '8px 16px',
+                    borderRadius: '8px',
+                    fontSize: '0.95rem',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    transition: 'all 0.15s ease',
+                    border: language === 'ru' ? '2px solid var(--cyan)' : '1px solid rgba(148, 163, 184, 0.3)',
+                    background: language === 'ru' ? 'rgba(0, 240, 255, 0.18)' : 'transparent',
+                    color: language === 'ru' ? 'var(--cyan)' : 'inherit',
+                  }}
+                >
+                  🇷🇺 Русский
+                </button>
+              </div>
+            </div>
+
+            {/* Переключатель темы */}
+            <div style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              padding: '16px 20px',
+              borderRadius: '10px',
+              background: isDarkTheme ? 'rgba(15, 23, 42, 0.6)' : 'rgba(241, 245, 249, 0.8)',
+              border: isDarkTheme ? '1px solid rgba(0, 240, 255, 0.2)' : '1px solid rgba(2, 132, 199, 0.2)',
+              marginBottom: '16px'
+            }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <span style={{ fontWeight: 'bold', fontSize: '1.25rem' }}>{t.settingsTheme}</span>
+                <span 
+                  className="group relative inline-flex items-center justify-center cursor-help shrink-0"
+                  style={{
+                    width: '18px',
+                    height: '18px',
+                    borderRadius: '50%',
+                    border: '1px solid var(--cyan)',
+                    color: 'var(--cyan)',
+                    fontSize: '11px',
+                    fontFamily: 'monospace',
+                    fontWeight: 'bold',
+                    lineHeight: 1
+                  }}
+                >
+                  i
+                  <span 
+                    className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-full mb-2 hidden group-hover:block z-50 whitespace-nowrap rounded-lg shadow-xl"
+                    style={{
+                      fontSize: '1.1rem',
+                      padding: '6px 12px',
+                      backgroundColor: isDarkTheme ? '#0f172a' : '#ffffff',
+                      color: isDarkTheme ? '#f1f5f9' : '#0f172a',
+                      border: isDarkTheme ? '1px solid #334155' : '1px solid #cbd5e1',
+                      boxShadow: '0 8px 20px rgba(0,0,0,0.4)',
+                    }}
+                  >
+                    {t.settingsThemeHint}
                   </span>
                 </span>
               </div>
               <button
                 className="btn-primary"
                 onClick={toggleTheme}
-                style={{ width: 'auto', padding: '8px 20px', fontSize: '1rem' }}
+                style={{ width: 'auto', padding: '8px 20px', fontSize: '0.95rem' }}
               >
-                {isDarkTheme ? '🌙 ТЁМНАЯ' : '☀️ СВЕТЛАЯ'}
+                {isDarkTheme ? t.settingsThemeDark : t.settingsThemeLight}
               </button>
             </div>
 
@@ -155,8 +264,7 @@ export default function App() {
               textAlign: 'left'
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-                <span style={{ fontWeight: 'bold', fontSize: '1.3rem' }}>Масштаб текста</span>
-                {/* Кружочек 'i' с тултипом */}
+                <span style={{ fontWeight: 'bold', fontSize: '1.25rem' }}>{t.settingsScale}</span>
                 <span 
                   className="group relative inline-flex items-center justify-center cursor-help shrink-0"
                   style={{
@@ -175,7 +283,7 @@ export default function App() {
                   <span 
                     className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-full mb-2 hidden group-hover:block z-50 whitespace-nowrap rounded-lg shadow-xl"
                     style={{
-                      fontSize: '1.2rem',
+                      fontSize: '1.1rem',
                       padding: '6px 12px',
                       backgroundColor: isDarkTheme ? '#0f172a' : '#ffffff',
                       color: isDarkTheme ? '#f1f5f9' : '#0f172a',
@@ -183,7 +291,7 @@ export default function App() {
                       boxShadow: '0 8px 20px rgba(0,0,0,0.4)',
                     }}
                   >
-                    Размер интерфейса и шрифтов
+                    {t.settingsScaleHint}
                   </span>
                 </span>
               </div>
@@ -234,6 +342,7 @@ export default function App() {
                 </span>
               </div>
             </div>
+
             <div style={{
               display: 'flex',
               flexDirection: 'column',
@@ -264,15 +373,15 @@ export default function App() {
                   e.currentTarget.style.borderColor = 'rgba(239, 68, 68, 0.5)'
                 }}
               >
-                🔄 Сбросить настройки по умолчанию
+                {t.settingsReset}
               </button>
 
               <button 
                 className="btn-secondary" 
                 onClick={() => setCurrentScreen('menu')}
-                style={{ width: '100%', fontSize: '1.4rem', padding: '14px 20px', fontWeight: 600 }}
+                style={{ width: '100%', fontSize: '1.2rem', padding: '12px 20px', fontWeight: 600 }}
               >
-                ← В Главное Меню
+                {t.settingsBackToMenu}
               </button>
             </div>
           </div>
@@ -290,17 +399,19 @@ export default function App() {
         }}>
           <div className="panel" style={{ padding: '30px 40px', textAlign: 'center' }}>
             <h2 style={{ color: 'var(--cyan)', marginBottom: '10px' }}>
-              🛠️ Конструктор ракеты (VAB)
+              🛠️ {language === 'ru' ? 'Конструктор ракет (VAB)' : 'Vehicle Assembly Building (VAB)'}
             </h2>
             <p style={{ color: 'var(--text-muted)', marginBottom: '24px' }}>
-              Раздел находится в разработке (следующие шаги).
+              {language === 'ru'
+                ? 'Раздел находится в разработке (следующие шаги).'
+                : 'Subsystem under development for future mission design milestones.'}
             </p>
             <button 
               className="btn-primary" 
               onClick={() => setCurrentScreen('menu')}
               style={{ minWidth: '180px' }}
             >
-              ← В Главное Меню
+              {t.settingsBackToMenu}
             </button>
           </div>
         </div>
@@ -308,4 +419,3 @@ export default function App() {
     </div>
   )
 }
-

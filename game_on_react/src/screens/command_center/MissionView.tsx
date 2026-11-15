@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Language, translations } from './i18n';
 
 interface MissionItem {
   id: string;
@@ -11,34 +12,46 @@ interface MissionViewProps {
   isDark: boolean;
   acceptedMissionTitle?: string | null;
   onAcceptMission?: (title: string) => void;
+  language?: Language;
 }
 
 export const MissionView: React.FC<MissionViewProps> = ({
   isDark,
   acceptedMissionTitle,
   onAcceptMission,
+  language = 'en',
 }) => {
+  const t = translations[language];
+
   // По умолчанию никакая миссия не выбрана
   const [selectedMissionId, setSelectedMissionId] = useState<string | null>(null);
 
   const missions: MissionItem[] = [
     {
       id: 'cyclone-eye',
-      title: 'Око циклона',
+      title: language === 'ru' ? 'Око циклона' : 'Eye of the Cyclone',
       description:
-        'Зондирование тропических ураганов и циклонов в фазе зарождения над океаном. Измерение динамики и скорости набора разрушительной силы.',
+        language === 'ru'
+          ? 'Зондирование тропических ураганов и циклонов в фазе зарождения над океаном. Измерение динамики и скорости набора разрушительной силы.'
+          : 'Sounding tropical hurricanes and cyclones during rapid cyclogenesis over warm oceans. Measuring eyewall intensification dynamics and barometric pressure drops.',
       isAvailable: true,
     },
     {
       id: 'mission-upcoming-1',
-      title: 'Глубокое радарное картирование',
-      description: 'Исследование тектонических разломов и геотермальной активности скрытых океанических впадин.',
+      title: language === 'ru' ? 'Глубокое радарное картирование' : 'Subsurface Oceanic Radar Mapping',
+      description:
+        language === 'ru'
+          ? 'Исследование тектонических разломов и геотермальной активности скрытых океанических впадин.'
+          : 'High-resolution synthetic aperture radar (SAR) exploration of ocean trenches and geothermal rift vents.',
       isAvailable: true,
     },
     {
       id: 'mission-upcoming-2',
-      title: 'Солнечный парус: точка Лагранжа L1',
-      description: 'Вывод аппарата раннего предупреждения корональных выбросов массы и мониторинга солнечного ветра.',
+      title: language === 'ru' ? 'Солнечный парус: точка Лагранжа L1' : 'Solar Sail: Sun-Earth Lagrange Point L1',
+      description:
+        language === 'ru'
+          ? 'Вывод аппарата раннего предупреждения корональных выбросов массы и мониторинга солнечного ветра.'
+          : 'Deep space deployment of an early warning coronagraph for solar coronal mass ejections and geomagnetic storms.',
       isAvailable: false,
     },
   ];
@@ -93,7 +106,7 @@ export const MissionView: React.FC<MissionViewProps> = ({
             style={{ fontSize: '18px', letterSpacing: '0.05em', lineHeight: 1.2 }}
             className="font-mono font-bold text-cyan-400 uppercase"
           >
-            Выбор миссии
+            {t.missionSelectHeader}
           </h1>
         </div>
       </header>
@@ -140,7 +153,7 @@ export const MissionView: React.FC<MissionViewProps> = ({
                       }}
                       className="font-mono tracking-widest text-slate-500 font-bold border border-slate-800/60 bg-slate-900/30"
                     >
-                      {!mission.isAvailable ? '[ СЕКТОР ЗАКРЫТ // СКОРО ]' : '[ НЕДОСТУПНО // ВЫБРАНА ДРУГАЯ МИССИЯ ]'}
+                      {!mission.isAvailable ? t.sectorLockedBadge : t.notAvailableOtherMissionBadge}
                     </span>
                   </div>
                   <p
@@ -239,7 +252,7 @@ export const MissionView: React.FC<MissionViewProps> = ({
                           : 'bg-slate-200 hover:bg-slate-300 hover:border-cyan-600 text-slate-800 cursor-pointer active:scale-95'
                     }`}
                   >
-                    {isAccepted ? '✓ ПРИНЯТО' : 'ПРИНЯТЬ'}
+                    {isAccepted ? t.acceptedMissionBtn : t.acceptMissionBtn}
                   </button>
                 </div>
               </div>

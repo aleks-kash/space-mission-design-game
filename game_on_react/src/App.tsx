@@ -91,7 +91,6 @@ export default function App() {
       {currentScreen === 'menu' && (
         <MainMenu
           onStartMission={() => setCurrentScreen('mission')}
-          onOpenVAB={() => setCurrentScreen('vab')}
           onOpenSettings={() => setCurrentScreen('settings')}
           language={language}
         />

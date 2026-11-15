@@ -2,14 +2,12 @@ import { Language, translations } from './command_center/i18n';
 
 interface MainMenuProps {
   onStartMission: () => void;
-  onOpenVAB: () => void;
   onOpenSettings: () => void;
   language?: Language;
 }
 
 export default function MainMenu({
   onStartMission,
-  onOpenVAB,
   onOpenSettings,
   language = 'en',
 }: MainMenuProps) {
@@ -110,10 +108,11 @@ export default function MainMenu({
         <div style={{
           display: 'flex',
           flexDirection: 'column',
-          gap: '14px',
+          gap: '12px',
           width: '100%',
           marginTop: '6px'
         }}>
+          {/* New Game (Singleplayer) */}
           <button 
             className="btn-primary"
             onClick={onStartMission}
@@ -121,13 +120,83 @@ export default function MainMenu({
             {t.menuStartCommandCenter}
           </button>
 
+          {/* Cooperative Mode (Disabled, Coming Soon) */}
           <button 
-            className="btn-secondary"
-            onClick={onOpenVAB}
+            disabled
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '8px',
+              padding: '12px 18px',
+              borderRadius: '8px',
+              border: '1px solid rgba(255, 255, 255, 0.08)',
+              background: 'rgba(15, 23, 42, 0.45)',
+              color: 'var(--text-muted, #64748b)',
+              fontSize: '0.85rem',
+              fontWeight: 600,
+              letterSpacing: '0.5px',
+              cursor: 'not-allowed',
+              opacity: 0.65,
+              position: 'relative',
+              userSelect: 'none',
+            }}
           >
-            {t.menuOpenVAB}
+            <span>{t.menuCoop}</span>
+            <span style={{
+              fontSize: '0.65rem',
+              fontWeight: 800,
+              padding: '2px 6px',
+              borderRadius: '4px',
+              background: 'rgba(234, 179, 8, 0.15)',
+              color: '#facc15',
+              border: '1px solid rgba(234, 179, 8, 0.3)',
+              letterSpacing: '1px',
+              textTransform: 'uppercase'
+            }}>
+              [{t.menuComingSoonBadge}]
+            </span>
           </button>
 
+          {/* Load Game (Disabled, Coming Soon) */}
+          <button 
+            disabled
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '8px',
+              padding: '12px 18px',
+              borderRadius: '8px',
+              border: '1px solid rgba(255, 255, 255, 0.08)',
+              background: 'rgba(15, 23, 42, 0.45)',
+              color: 'var(--text-muted, #64748b)',
+              fontSize: '0.85rem',
+              fontWeight: 600,
+              letterSpacing: '0.5px',
+              cursor: 'not-allowed',
+              opacity: 0.65,
+              position: 'relative',
+              userSelect: 'none',
+            }}
+          >
+            <span>{t.menuLoadGame}</span>
+            <span style={{
+              fontSize: '0.65rem',
+              fontWeight: 800,
+              padding: '2px 6px',
+              borderRadius: '4px',
+              background: 'rgba(234, 179, 8, 0.15)',
+              color: '#facc15',
+              border: '1px solid rgba(234, 179, 8, 0.3)',
+              letterSpacing: '1px',
+              textTransform: 'uppercase'
+            }}>
+              [{t.menuComingSoonBadge}]
+            </span>
+          </button>
+
+          {/* Settings */}
           <button 
             className="btn-secondary"
             onClick={onOpenSettings}

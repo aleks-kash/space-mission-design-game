@@ -6,7 +6,9 @@ export interface Translations {
   // Main Menu
   menuSubtitle: string;
   menuStartCommandCenter: string;
-  menuOpenVAB: string;
+  menuCoop: string;
+  menuLoadGame: string;
+  menuComingSoonBadge: string;
   menuOpenSettings: string;
   menuVersion: string;
 
@@ -142,8 +144,10 @@ export const translations: Record<Language, Translations> = {
   en: {
     // Main Menu
     menuSubtitle: 'Mission Operations & Flight Command',
-    menuStartCommandCenter: '🚀 Mission Control Center',
-    menuOpenVAB: '🛠️ Vehicle Assembly Building (VAB)',
+    menuStartCommandCenter: '🚀 New Game (Singleplayer)',
+    menuCoop: '👥 Cooperative Mode',
+    menuLoadGame: '💾 Load Game',
+    menuComingSoonBadge: 'COMING SOON',
     menuOpenSettings: '⚙️ Settings & Language',
     menuVersion: 'VERSION 0.1.0 • NASA EARTH VENTURE EDITION',
 
@@ -277,8 +281,10 @@ export const translations: Record<Language, Translations> = {
   ru: {
     // Main Menu
     menuSubtitle: 'Центр управления полетами',
-    menuStartCommandCenter: '🚀 Командный Центр «Аврора-7»',
-    menuOpenVAB: '🛠️ Конструктор ракет (VAB)',
+    menuStartCommandCenter: '🚀 Новая игра (Одиночная)',
+    menuCoop: '👥 Кооператив',
+    menuLoadGame: '💾 Загрузить',
+    menuComingSoonBadge: 'СКОРО',
     menuOpenSettings: '⚙️ Настройки и Язык',
     menuVersion: 'ВЕРСИЯ 0.1.0 • ИЗДАНИЕ NASA EARTH VENTURE',
 

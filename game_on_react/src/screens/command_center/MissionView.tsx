@@ -1,201 +1,252 @@
 import React, { useState } from 'react';
 
-interface MissionViewProps {
-  isDark: boolean;
+interface MissionItem {
+  id: string;
+  title: string;
+  description: string;
+  isAvailable: boolean;
 }
 
-export const MissionView: React.FC<MissionViewProps> = ({ isDark }) => {
-  const [activeProgram, setActiveProgram] = useState<string>('ice-purity');
+interface MissionViewProps {
+  isDark: boolean;
+  acceptedMissionTitle?: string | null;
+  onAcceptMission?: (title: string) => void;
+}
 
-  const programs = [
+export const MissionView: React.FC<MissionViewProps> = ({
+  isDark,
+  acceptedMissionTitle,
+  onAcceptMission,
+}) => {
+  // По умолчанию никакая миссия не выбрана
+  const [selectedMissionId, setSelectedMissionId] = useState<string | null>(null);
+
+  const missions: MissionItem[] = [
     {
-      id: 'ice-purity',
-      code: 'ПРОГРАММА 01 // ПРИОРИТЕТ',
-      title: 'Анализ чистоты подповерхностного льда',
-      desc: 'Определение глубины залегания чистого водяного льда для снабжения базы. Устранение риска включений солей и тяжелых металлов.',
-      depth: 'до 18.5 м',
-      yield: '+320 RP / +450k Cr',
-      accentColor: 'emerald',
+      id: 'cyclone-eye',
+      title: 'Око циклона',
+      description:
+        'Зондирование тропических ураганов и циклонов в фазе зарождения над океаном. Измерение динамики и скорости набора разрушительной силы.',
+      isAvailable: true,
     },
     {
-      id: 'methane-pockets',
-      code: 'ПРОГРАММА 02',
-      title: 'Поиск эндогенных метановых карманов',
-      desc: 'Детекция полостей высокого давления под криопленкой. Оценка потенциала для добычи углеводородного ракетного топлива на месте.',
-      depth: 'до 42.0 м',
-      yield: '+280 RP / Топливный бонус',
-      accentColor: 'amber',
+      id: 'mission-upcoming-1',
+      title: 'Глубокое радарное картирование',
+      description: 'Исследование тектонических разломов и геотермальной активности скрытых океанических впадин.',
+      isAvailable: true,
     },
     {
-      id: 'crystallohydrates',
-      code: 'ПРОГРАММА 03',
-      title: 'Синтез кристаллогидратов',
-      desc: 'Исследование стабильности криоструктур в условиях радиационного фона. Разработка новых сверхпрочных композитных экранов.',
-      depth: 'Спектр криосферы',
-      yield: '+410 RP / Патент',
-      accentColor: 'cyan',
-    },
-    {
-      id: 'radiation-map',
-      code: 'ПРОГРАММА 04',
-      title: 'Оценка радиационного фона мезосферы',
-      desc: 'Непрерывный мониторинг космических лучей и ионизации льда для обеспечения биобезопасности будущей базы экспедиции.',
-      depth: 'Орбитальный лидар',
-      yield: '+190 RP / Грант ЦУП',
-      accentColor: 'purple',
+      id: 'mission-upcoming-2',
+      title: 'Солнечный парус: точка Лагранжа L1',
+      description: 'Вывод аппарата раннего предупреждения корональных выбросов массы и мониторинга солнечного ветра.',
+      isAvailable: false,
     },
   ];
 
-  const currentProg = programs.find((p) => p.id === activeProgram) || programs[0];
+  const handleCardClick = (mission: MissionItem) => {
+    // Если уже какая-то миссия принята, другие карточки не активны для выбора
+    if (acceptedMissionTitle && acceptedMissionTitle !== mission.title) return;
+    setSelectedMissionId(mission.id);
+  };
+
+  const handleAccept = (mission: MissionItem) => {
+    // Если уже принята эта или другая миссия — действие заблокировано
+    if (acceptedMissionTitle) return;
+
+    setSelectedMissionId(mission.id);
+    if (onAcceptMission) {
+      onAcceptMission(mission.title);
+    }
+  };
 
   return (
     <div
       className={`relative flex-1 w-full h-full rounded-2xl border overflow-hidden flex flex-col transition-colors shadow-2xl ${
-        isDark ? 'bg-slate-900/95 border-slate-700/80 text-slate-200' : 'bg-white border-slate-200 text-slate-800'
+        isDark ? 'bg-slate-900/95 border-slate-700/80 text-slate-100' : 'bg-white border-slate-200 text-slate-900'
       }`}
     >
+      {/* Шапка экрана: чистый заголовок БЕЗ дублирующего блока "ВЫБРАННАЯ МИССИЯ" */}
       <header
-        className={`h-14 border-b px-4 flex items-center justify-between shrink-0 z-20 ${
-          isDark ? 'bg-slate-950/70 border-slate-800' : 'bg-slate-50 border-slate-200'
+        style={{
+          paddingTop: '20px',
+          paddingBottom: '20px',
+          paddingLeft: '32px',
+          paddingRight: '32px',
+        }}
+        className={`border-b flex items-center justify-between shrink-0 z-20 ${
+          isDark ? 'bg-slate-950/80 border-slate-800' : 'bg-slate-50 border-slate-200'
         }`}
       >
-        <div className="flex items-center gap-3">
-          <span className="h-3 w-3 bg-emerald-400 rounded-xs" />
-          <div>
-            <h1 className="text-sm font-mono font-bold tracking-wider text-emerald-500 uppercase">
-              Научные цели // Исследовательские программы
-            </h1>
-            <p className="text-[11px] text-slate-400 font-mono">
-              КОМПЛЕКС ИЗУЧЕНИЯ ПОДПОВЕРХНОСТНОГО ЛЬДА И ЭКЗОБИОЛОГИИ
-            </p>
-          </div>
-        </div>
-        <div className="flex items-center gap-2 font-mono text-xs">
-          <span className="text-slate-400 hidden sm:inline">ПРИОРИТЕТНАЯ ПРОГРАММА:</span>
+        <div className="flex items-center" style={{ gap: '16px' }}>
           <span
-            className={`px-2.5 py-0.5 rounded font-bold border ${
-              isDark
-                ? 'bg-emerald-950 text-emerald-400 border-emerald-600/50'
-                : 'bg-emerald-50 text-emerald-700 border-emerald-300'
-            }`}
+            style={{
+              width: '14px',
+              height: '14px',
+              borderRadius: '50%',
+              backgroundColor: '#22d3ee',
+              boxShadow: '0 0 12px rgba(34, 211, 238, 0.8)',
+              display: 'inline-block',
+              flexShrink: 0,
+            }}
+          />
+          <h1
+            style={{ fontSize: '18px', letterSpacing: '0.05em', lineHeight: 1.2 }}
+            className="font-mono font-bold text-cyan-400 uppercase"
           >
-            {currentProg.title}
-          </span>
+            Выбор миссии
+          </h1>
         </div>
       </header>
 
-      <div className="flex-1 p-5 overflow-y-auto flex flex-col justify-between gap-4">
-        {/* Intro banner */}
-        <div
-          className={`border rounded-xl p-4 ${
-            isDark ? 'bg-slate-950/70 border-slate-800' : 'bg-slate-50 border-slate-200'
-          }`}
-        >
-          <div className="flex items-start gap-3">
-            <div className="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-500 border border-emerald-500/40 flex items-center justify-center shrink-0">
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="10" />
-                <path d="M12 16v-4" />
-                <path d="M12 8h.01" />
-              </svg>
-            </div>
-            <div className="flex-1">
-              <h3 className="text-sm font-bold font-mono mb-1">
-                Научно-исследовательские директивы экспедиции
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed font-sans font-medium">
-                Ученый определяет ключевые научные приоритеты зондирования криосферы. От выбора программ зависят
-                необходимые энергетические мощности, выделение грантов Академии и глубина бурения.
-              </p>
-              <div className="mt-2 text-xs font-mono text-emerald-500 flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                <span>Выберите целевую научную программу для текущего витка:</span>
-              </div>
-            </div>
-          </div>
-        </div>
+      {/* Основной контент со списком миссий */}
+      <div
+        style={{
+          paddingTop: '32px',
+          paddingBottom: '32px',
+          paddingLeft: '36px',
+          paddingRight: '36px',
+          gap: '24px',
+        }}
+        className="flex-1 overflow-y-auto flex flex-col"
+      >
+        <div className="flex flex-col w-full max-w-5xl" style={{ gap: '20px' }}>
+          {missions.map((mission) => {
+            const isSelected = selectedMissionId === mission.id;
+            const isAccepted = acceptedMissionTitle === mission.title;
+            // Если игрок уже принял какую-то миссию, все остальные становятся заблокированными/недоступными
+            const isLockedByAnother = Boolean(acceptedMissionTitle && !isAccepted);
 
-        {/* 4 Program cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {programs.map((prog) => {
-            const isSelected = activeProgram === prog.id;
-            return (
-              <div
-                key={prog.id}
-                onClick={() => setActiveProgram(prog.id)}
-                className={`border-2 rounded-xl p-4 transition-all relative flex flex-col justify-between cursor-pointer ${
-                  isSelected
-                    ? isDark
-                      ? 'border-emerald-500 bg-slate-950/90 shadow-emerald-950/50 shadow-lg'
-                      : 'border-emerald-600 bg-emerald-50/50 shadow-md'
-                    : isDark
-                      ? 'border-slate-800 bg-slate-950/50 hover:border-slate-700'
-                      : 'border-slate-200 bg-slate-50 hover:border-slate-300'
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <span
-                      className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${
-                        isDark
-                          ? 'bg-emerald-950 text-emerald-300 border-emerald-600/60'
-                          : 'bg-emerald-100 text-emerald-800 border-emerald-300'
-                      }`}
-                    >
-                      {prog.code}
-                    </span>
-                    {isSelected && (
-                      <span className="text-xs font-mono font-bold text-emerald-500">
-                        ✓ АКТИВНА
-                      </span>
-                    )}
-                  </div>
-                  <h4 className="text-sm sm:text-base font-bold font-mono mb-1">{prog.title}</h4>
-                  <p className="text-xs text-slate-400 leading-normal mb-3">{prog.desc}</p>
-                  <div className="space-y-1 text-[11px] font-mono">
-                    <div className="flex justify-between">
-                      <span className="text-slate-400">Глубина зондирования:</span>
-                      <span className="text-emerald-500 font-bold">{prog.depth}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-slate-400">Научная отдача:</span>
-                      <span className="text-cyan-500 font-bold">{prog.yield}</span>
-                    </div>
-                  </div>
-                </div>
-
-                <button
-                  className={`mt-4 w-full py-2 rounded-lg font-mono text-xs font-bold transition-all cursor-pointer ${
-                    isSelected
-                      ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-md'
-                      : isDark
-                        ? 'bg-slate-800 hover:bg-slate-700 text-slate-300'
-                        : 'bg-slate-200 hover:bg-slate-300 text-slate-800'
+            if (!mission.isAvailable || isLockedByAnother) {
+              return (
+                <div
+                  key={mission.id}
+                  style={{
+                    padding: '24px 28px',
+                    borderRadius: '16px',
+                  }}
+                  className={`border-2 select-none opacity-40 border-dashed transition-all ${
+                    isDark ? 'border-slate-800/80 bg-slate-950/30' : 'border-slate-300 bg-slate-100/60'
                   }`}
                 >
-                  {isSelected ? 'Выбрано в качестве основной' : 'Активировать программу'}
-                </button>
+                  <div className="flex flex-wrap items-center justify-between" style={{ gap: '12px', marginBottom: '10px' }}>
+                    <h3 style={{ fontSize: '20px', fontWeight: 'bold' }} className="text-slate-500 font-sans tracking-wide">
+                      {mission.title}
+                    </h3>
+                    <span
+                      style={{
+                        padding: '4px 12px',
+                        borderRadius: '6px',
+                        fontSize: '12px',
+                      }}
+                      className="font-mono tracking-widest text-slate-500 font-bold border border-slate-800/60 bg-slate-900/30"
+                    >
+                      {!mission.isAvailable ? '[ СЕКТОР ЗАКРЫТ // СКОРО ]' : '[ НЕДОСТУПНО // ВЫБРАНА ДРУГАЯ МИССИЯ ]'}
+                    </span>
+                  </div>
+                  <p
+                    style={{ fontSize: '15px', lineHeight: 1.6 }}
+                    className="text-slate-500 font-sans max-w-3xl"
+                  >
+                    {mission.description}
+                  </p>
+                </div>
+              );
+            }
+
+            return (
+              <div
+                key={mission.id}
+                onClick={() => handleCardClick(mission)}
+                style={{
+                  padding: '28px 32px',
+                  borderRadius: '16px',
+                  gap: '24px',
+                }}
+                className={`border-2 transition-all duration-150 flex flex-col md:flex-row items-start md:items-center justify-between ${
+                  isAccepted
+                    ? isDark
+                      ? 'border-cyan-400/80 bg-gradient-to-r from-cyan-950/40 via-slate-900/90 to-slate-900/90 shadow-[0_0_24px_rgba(6,182,212,0.2)]'
+                      : 'border-cyan-600 bg-cyan-50/70 shadow-lg'
+                    : isSelected
+                      ? isDark
+                        ? 'border-cyan-500/60 bg-slate-950/80 shadow-md'
+                        : 'border-cyan-400 bg-cyan-50/40 shadow-sm'
+                      : isDark
+                        ? 'border-slate-800 bg-slate-950/60 hover:border-slate-700 hover:bg-slate-950/80'
+                        : 'border-slate-200 bg-slate-50 hover:border-slate-300'
+                } ${isAccepted ? 'cursor-default' : 'cursor-pointer'}`}
+              >
+                <div className="flex-1" style={{ paddingRight: '16px' }}>
+                  <h3
+                    style={{
+                      fontSize: '24px',
+                      fontWeight: 700,
+                      marginBottom: '10px',
+                      lineHeight: 1.3,
+                    }}
+                    className={`font-sans tracking-wide transition-colors ${
+                      isAccepted
+                        ? isDark
+                          ? 'text-cyan-300'
+                          : 'text-cyan-900'
+                        : isSelected
+                          ? isDark
+                            ? 'text-cyan-200'
+                            : 'text-cyan-800'
+                          : isDark
+                            ? 'text-slate-200'
+                            : 'text-slate-800'
+                    }`}
+                  >
+                    {mission.title}
+                  </h3>
+                  <p
+                    style={{
+                      fontSize: '16px',
+                      lineHeight: 1.6,
+                    }}
+                    className={`font-sans max-w-3xl ${
+                      isAccepted
+                        ? isDark
+                          ? 'text-slate-200 font-normal'
+                          : 'text-slate-700'
+                        : 'text-slate-400'
+                    }`}
+                  >
+                    {mission.description}
+                  </p>
+                </div>
+
+                <div className="shrink-0 w-full md:w-auto">
+                  <button
+                    type="button"
+                    disabled={isAccepted}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleAccept(mission);
+                    }}
+                    style={{
+                      padding: '14px 32px',
+                      borderRadius: '10px',
+                      fontSize: '14px',
+                      minWidth: '150px',
+                    }}
+                    className={`w-full md:w-auto font-mono font-bold tracking-wider transition-all duration-150 ${
+                      isAccepted
+                        ? 'bg-cyan-500/80 text-slate-950 shadow-[0_0_16px_rgba(6,182,212,0.3)] opacity-90 cursor-default'
+                        : isDark
+                          ? 'bg-slate-800 hover:bg-slate-700 hover:border-cyan-500/50 text-slate-200 border border-slate-700 cursor-pointer active:scale-95'
+                          : 'bg-slate-200 hover:bg-slate-300 hover:border-cyan-600 text-slate-800 cursor-pointer active:scale-95'
+                    }`}
+                  >
+                    {isAccepted ? '✓ ПРИНЯТО' : 'ПРИНЯТЬ'}
+                  </button>
+                </div>
               </div>
             );
           })}
-        </div>
-
-        {/* Footer summary */}
-        <div
-          className={`p-3 border rounded-lg flex flex-col sm:flex-row items-center justify-between text-xs font-mono gap-2 ${
-            isDark ? 'bg-slate-950/80 border-slate-800' : 'bg-slate-50 border-slate-200'
-          }`}
-        >
-          <span className="text-slate-400">
-            Текущая программа: <strong className="text-emerald-500">{currentProg.title}</strong>
-          </span>
-          <div className="flex items-center gap-2">
-            <span className="text-slate-400">СТАТУС ЛАБОРАТОРИИ:</span>
-            <span className="text-emerald-500 font-bold">ГОТОВА К ЗОНДИРОВАНИЮ</span>
-          </div>
         </div>
       </div>
     </div>
   );
 };
-

@@ -46,40 +46,127 @@ export const App: React.FC = () => {
   }, [totalSlides]);
 
   return (
-    <div className="w-screen h-screen flex flex-col bg-[#0b0f19] text-slate-100 font-sans select-none overflow-hidden relative">
+    <div
+      style={{
+        width: '100vw',
+        height: '100vh',
+        display: 'flex',
+        flexDirection: 'column',
+        backgroundColor: '#0b0f19',
+        color: '#f1f5f9',
+        fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+        userSelect: 'none',
+        overflow: 'hidden',
+        position: 'relative',
+      }}
+    >
       {/* Top Standard Presentation Bar */}
-      <header className="h-14 bg-[#111827] border-b border-slate-700/80 px-6 flex items-center justify-between shrink-0 z-20 shadow-md">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded bg-cyan-600 flex items-center justify-center font-bold text-white shadow-sm text-sm">
+      <header
+        style={{
+          height: '56px',
+          backgroundColor: '#111827',
+          borderBottom: '1px solid rgba(51, 65, 85, 0.8)',
+          paddingLeft: '24px',
+          paddingRight: '24px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexShrink: 0,
+          zIndex: 20,
+          boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <div
+            style={{
+              width: '32px',
+              height: '32px',
+              borderRadius: '6px',
+              backgroundColor: '#0891b2',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontWeight: 'bold',
+              color: '#ffffff',
+              fontSize: '14px',
+              boxShadow: '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
+            }}
+          >
             🚀
           </div>
           <div>
-            <span className="font-semibold text-sm text-white tracking-wide block">
+            <span
+              style={{
+                fontWeight: 600,
+                fontSize: '14px',
+                color: '#ffffff',
+                letterSpacing: '0.025em',
+                display: 'block',
+                lineHeight: 1.2,
+              }}
+            >
               Space Mission Design Game — Project Demo
             </span>
-            <span className="text-[11px] text-slate-400 font-mono">
+            <span
+              style={{
+                fontSize: '11px',
+                color: '#94a3b8',
+                fontFamily: 'monospace',
+              }}
+            >
               {lang === 'ru' ? 'Стандартный формат презентации (7 слайдов)' : 'Standard Presentation Format (7 Slides)'}
             </span>
           </div>
         </div>
 
         {/* Controls */}
-        <div className="flex items-center gap-3 text-xs font-mono">
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '12px', fontFamily: 'monospace' }}>
           {/* Language Selector */}
-          <div className="flex items-center bg-slate-800 border border-slate-700 rounded-md p-0.5">
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              backgroundColor: '#1e293b',
+              border: '1px solid #334155',
+              borderRadius: '6px',
+              padding: '2px',
+            }}
+          >
             <button
               onClick={() => setLang('ru')}
-              className={`px-3 py-1 rounded text-xs font-bold transition-all cursor-pointer ${
-                lang === 'ru' ? 'bg-cyan-600 text-white shadow' : 'text-slate-400 hover:text-white'
-              }`}
+              style={{
+                paddingTop: '4px',
+                paddingBottom: '4px',
+                paddingLeft: '12px',
+                paddingRight: '12px',
+                borderRadius: '4px',
+                fontSize: '12px',
+                fontWeight: 'bold',
+                cursor: 'pointer',
+                transition: 'all 0.15s ease',
+                border: 'none',
+                backgroundColor: lang === 'ru' ? '#0891b2' : 'transparent',
+                color: lang === 'ru' ? '#ffffff' : '#94a3b8',
+              }}
             >
               RU
             </button>
             <button
               onClick={() => setLang('en')}
-              className={`px-3 py-1 rounded text-xs font-bold transition-all cursor-pointer ${
-                lang === 'en' ? 'bg-cyan-600 text-white shadow' : 'text-slate-400 hover:text-white'
-              }`}
+              style={{
+                paddingTop: '4px',
+                paddingBottom: '4px',
+                paddingLeft: '12px',
+                paddingRight: '12px',
+                borderRadius: '4px',
+                fontSize: '12px',
+                fontWeight: 'bold',
+                cursor: 'pointer',
+                transition: 'all 0.15s ease',
+                border: 'none',
+                backgroundColor: lang === 'en' ? '#0891b2' : 'transparent',
+                color: lang === 'en' ? '#ffffff' : '#94a3b8',
+              }}
             >
               EN
             </button>
@@ -88,66 +175,211 @@ export const App: React.FC = () => {
           {/* Fullscreen Button */}
           <button
             onClick={toggleFullscreen}
-            className="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all cursor-pointer flex items-center gap-1.5"
+            style={{
+              paddingTop: '6px',
+              paddingBottom: '6px',
+              paddingLeft: '12px',
+              paddingRight: '12px',
+              borderRadius: '6px',
+              backgroundColor: '#1e293b',
+              color: '#cbd5e1',
+              border: '1px solid #334155',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px',
+            }}
             title="Fullscreen (F)"
           >
             <span>{isFullscreen ? '🗗' : '⛶'}</span>
-            <span className="hidden sm:inline">{isFullscreen ? (lang === 'ru' ? 'Окно' : 'Exit') : (lang === 'ru' ? 'Во весь экран' : 'Fullscreen')}</span>
+            <span>{isFullscreen ? (lang === 'ru' ? 'Окно' : 'Exit') : (lang === 'ru' ? 'Во весь экран' : 'Fullscreen')}</span>
           </button>
         </div>
       </header>
 
       {/* Main Slide Presentation Stage (16:9 Canvas) */}
-      <main className="flex-1 flex items-center justify-center p-4 sm:p-6 overflow-hidden">
+      <main
+        style={{
+          flex: 1,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          paddingTop: '20px',
+          paddingBottom: '20px',
+          paddingLeft: '24px',
+          paddingRight: '24px',
+          overflow: 'hidden',
+        }}
+      >
         {/* Slide Canvas Card */}
-        <div className="w-full max-w-6xl h-full max-h-[760px] bg-[#161f30] border border-slate-700/80 rounded-xl shadow-2xl flex flex-col overflow-hidden relative">
-          
+        <div
+          style={{
+            width: '100%',
+            maxWidth: '1200px',
+            height: '100%',
+            maxHeight: '780px',
+            backgroundColor: '#161f30',
+            border: '1px solid rgba(51, 65, 85, 0.8)',
+            borderRadius: '12px',
+            boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
+            display: 'flex',
+            flexDirection: 'column',
+            overflow: 'hidden',
+            position: 'relative',
+          }}
+        >
           {/* Slide Header Strip */}
-          <div className="h-16 border-b border-slate-700/80 px-6 sm:px-8 bg-[#131b2b] flex items-center justify-between shrink-0">
-            <div className="flex items-center gap-3">
-              <span className="px-2.5 py-1 rounded bg-cyan-950 text-cyan-400 border border-cyan-800 font-mono text-[11px] font-bold tracking-wider uppercase">
+          <div
+            style={{
+              height: '64px',
+              borderBottom: '1px solid rgba(51, 65, 85, 0.8)',
+              paddingLeft: '32px',
+              paddingRight: '32px',
+              backgroundColor: '#131b2b',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexShrink: 0,
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+              <span
+                style={{
+                  paddingTop: '4px',
+                  paddingBottom: '4px',
+                  paddingLeft: '10px',
+                  paddingRight: '10px',
+                  borderRadius: '4px',
+                  backgroundColor: '#083344',
+                  color: '#22d3ee',
+                  border: '1px solid #155e75',
+                  fontFamily: 'monospace',
+                  fontSize: '11px',
+                  fontWeight: 'bold',
+                  letterSpacing: '0.05em',
+                  textTransform: 'uppercase',
+                }}
+              >
                 {slide.category}
               </span>
-              <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight">
+              <h2 style={{ fontSize: '20px', fontWeight: 'bold', color: '#ffffff', letterSpacing: '-0.025em', margin: 0 }}>
                 {slide.title}
               </h2>
             </div>
-            <div className="font-mono text-sm font-bold text-slate-400 bg-slate-800/80 px-3 py-1 rounded border border-slate-700">
+            <div
+              style={{
+                fontFamily: 'monospace',
+                fontSize: '14px',
+                fontWeight: 'bold',
+                color: '#94a3b8',
+                backgroundColor: 'rgba(30, 41, 59, 0.8)',
+                paddingTop: '4px',
+                paddingBottom: '4px',
+                paddingLeft: '12px',
+                paddingRight: '12px',
+                borderRadius: '4px',
+                border: '1px solid #334155',
+              }}
+            >
               {slide.slideNumber}
             </div>
           </div>
 
           {/* Subtitle banner */}
-          <div className="px-6 sm:px-8 py-2 bg-cyan-950/20 border-b border-cyan-900/30 flex items-center justify-between shrink-0">
-            <p className="text-xs sm:text-sm text-cyan-300 font-medium font-sans">
+          <div
+            style={{
+              paddingTop: '10px',
+              paddingBottom: '10px',
+              paddingLeft: '32px',
+              paddingRight: '32px',
+              backgroundColor: 'rgba(8, 51, 68, 0.25)',
+              borderBottom: '1px solid rgba(22, 78, 99, 0.4)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexShrink: 0,
+            }}
+          >
+            <p style={{ fontSize: '14px', color: '#67e8f9', fontWeight: 500, margin: 0 }}>
               {slide.subtitle}
             </p>
-            <span className="text-[11px] text-slate-400 font-mono hidden md:inline">
+            <span style={{ fontSize: '11px', color: '#94a3b8', fontFamily: 'monospace' }}>
               NASA Earth Venture • SmallSat Edition
             </span>
           </div>
 
           {/* Slide Content Split (Left: Content / Right: Screenshot) */}
-          <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 p-6 sm:p-8 min-h-0 overflow-y-auto">
-            {/* Left Column: Bullet points and summary (7 cols) */}
-            <div className="lg:col-span-7 flex flex-col justify-between space-y-4">
-              <div>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-sans mb-4 p-3 rounded-lg bg-slate-900/60 border border-slate-800">
+          <div
+            style={{
+              flex: 1,
+              display: 'grid',
+              gridTemplateColumns: 'minmax(0, 1.25fr) minmax(0, 1fr)',
+              gap: '28px',
+              paddingTop: '24px',
+              paddingBottom: '24px',
+              paddingLeft: '32px',
+              paddingRight: '32px',
+              minHeight: 0,
+              overflowY: 'auto',
+            }}
+          >
+            {/* Left Column: Bullet points and summary */}
+            <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '16px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                <p
+                  style={{
+                    fontSize: '13px',
+                    color: '#cbd5e1',
+                    lineHeight: 1.6,
+                    padding: '12px 16px',
+                    borderRadius: '8px',
+                    backgroundColor: 'rgba(15, 23, 42, 0.6)',
+                    border: '1px solid #1e293b',
+                    margin: 0,
+                  }}
+                >
                   {slide.summary}
                 </p>
 
                 {/* 3 Structured Core Points */}
-                <div className="space-y-3">
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                   {slide.bullets.map((b, idx) => (
-                    <div key={idx} className="flex items-start gap-3 p-3 rounded-lg bg-slate-800/40 border border-slate-700/50">
-                      <div className="w-5 h-5 rounded-full bg-cyan-600/30 text-cyan-300 border border-cyan-500/40 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+                    <div
+                      key={idx}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'flex-start',
+                        gap: '12px',
+                        padding: '12px 14px',
+                        borderRadius: '8px',
+                        backgroundColor: 'rgba(30, 41, 59, 0.4)',
+                        border: '1px solid rgba(51, 65, 85, 0.5)',
+                      }}
+                    >
+                      <div
+                        style={{
+                          width: '22px',
+                          height: '22px',
+                          borderRadius: '50%',
+                          backgroundColor: 'rgba(8, 145, 178, 0.3)',
+                          color: '#67e8f9',
+                          border: '1px solid rgba(6, 182, 212, 0.5)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          fontSize: '12px',
+                          fontWeight: 'bold',
+                          flexShrink: 0,
+                          marginTop: '2px',
+                        }}
+                      >
                         {idx + 1}
                       </div>
-                      <div className="space-y-0.5">
-                        <h4 className="text-xs sm:text-sm font-bold text-slate-100">
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                        <h4 style={{ fontSize: '13px', fontWeight: 'bold', color: '#f8fafc', margin: 0 }}>
                           {b.title}
                         </h4>
-                        <p className="text-xs text-slate-300 leading-relaxed">
+                        <p style={{ fontSize: '12px', color: '#cbd5e1', lineHeight: 1.5, margin: 0 }}>
                           {b.description}
                         </p>
                       </div>
@@ -157,43 +389,94 @@ export const App: React.FC = () => {
               </div>
 
               {/* Key Takeaway Highlight */}
-              <div className="p-3 rounded-lg border border-cyan-500/30 bg-cyan-950/20 text-xs font-mono text-cyan-200">
-                <span className="font-bold text-cyan-400">💡 {lang === 'ru' ? 'Ключевой вывод' : 'Takeaway'}: </span>
+              <div
+                style={{
+                  padding: '12px 16px',
+                  borderRadius: '8px',
+                  border: '1px solid rgba(6, 182, 212, 0.35)',
+                  backgroundColor: 'rgba(8, 51, 68, 0.25)',
+                  fontSize: '12px',
+                  fontFamily: 'monospace',
+                  color: '#a5f3fc',
+                  lineHeight: 1.5,
+                }}
+              >
+                <span style={{ fontWeight: 'bold', color: '#22d3ee' }}>💡 {lang === 'ru' ? 'Ключевой вывод' : 'Takeaway'}: </span>
                 <span>{slide.keyTakeaway}</span>
               </div>
             </div>
 
-            {/* Right Column: Screenshot & Data Specs (5 cols) */}
-            <div className="lg:col-span-5 flex flex-col justify-between space-y-4">
+            {/* Right Column: Screenshot & Data Specs */}
+            <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '16px' }}>
               {/* Screenshot Frame with Zoom Action */}
-              <div className="space-y-2">
-                <div 
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <div
                   onClick={() => setIsZoomModalOpen(true)}
-                  className="rounded-lg border-2 border-slate-700 overflow-hidden bg-black/60 shadow-lg relative group cursor-pointer aspect-video flex items-center justify-center"
+                  style={{
+                    borderRadius: '8px',
+                    border: '2px solid #334155',
+                    overflow: 'hidden',
+                    backgroundColor: 'rgba(0, 0, 0, 0.6)',
+                    boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.3)',
+                    position: 'relative',
+                    cursor: 'pointer',
+                    aspectRatio: '16 / 9',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
                 >
                   <img
                     src={slide.screenshotUrl}
                     alt={slide.screenshotCaption}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      display: 'block',
+                    }}
                   />
-                  <div className="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white font-mono text-xs font-bold">
-                    <span>🔍 {lang === 'ru' ? 'Увеличить скриншот' : 'Zoom Screenshot'}</span>
+                  <div
+                    style={{
+                      position: 'absolute',
+                      bottom: '8px',
+                      right: '8px',
+                      backgroundColor: 'rgba(15, 23, 42, 0.85)',
+                      padding: '4px 8px',
+                      borderRadius: '4px',
+                      fontSize: '11px',
+                      color: '#ffffff',
+                      fontFamily: 'monospace',
+                      border: '1px solid #334155',
+                    }}
+                  >
+                    🔍 {lang === 'ru' ? 'Увеличить' : 'Zoom'}
                   </div>
                 </div>
-                <p className="text-[11px] text-slate-400 font-mono italic leading-snug">
+                <p style={{ fontSize: '11px', color: '#94a3b8', fontFamily: 'monospace', fontStyle: 'italic', margin: 0, lineHeight: 1.4 }}>
                   {slide.screenshotCaption}
                 </p>
               </div>
 
               {/* Stats badges */}
               {slide.stats && (
-                <div className="grid grid-cols-3 gap-2 p-2.5 rounded-lg bg-slate-900/80 border border-slate-800">
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(3, 1fr)',
+                    gap: '10px',
+                    padding: '12px 14px',
+                    borderRadius: '8px',
+                    backgroundColor: 'rgba(15, 23, 42, 0.8)',
+                    border: '1px solid #1e293b',
+                  }}
+                >
                   {slide.stats.map((s, idx) => (
-                    <div key={idx} className="text-center font-mono">
-                      <div className="text-xs sm:text-sm font-bold text-cyan-400">
+                    <div key={idx} style={{ textAlign: 'center', fontFamily: 'monospace' }}>
+                      <div style={{ fontSize: '13px', fontWeight: 'bold', color: '#22d3ee' }}>
                         {s.value}
                       </div>
-                      <div className="text-[10px] text-slate-400 leading-tight">
+                      <div style={{ fontSize: '10px', color: '#94a3b8', lineHeight: 1.3, marginTop: '2px' }}>
                         {s.label}
                       </div>
                     </div>
@@ -206,28 +489,71 @@ export const App: React.FC = () => {
       </main>
 
       {/* Bottom Navigation Toolbar */}
-      <footer className="h-16 bg-[#111827] border-t border-slate-700/80 px-6 flex items-center justify-between shrink-0 z-20">
+      <footer
+        style={{
+          height: '64px',
+          backgroundColor: '#111827',
+          borderTop: '1px solid rgba(51, 65, 85, 0.8)',
+          paddingLeft: '24px',
+          paddingRight: '24px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexShrink: 0,
+          zIndex: 20,
+        }}
+      >
         <button
           onClick={prevSlide}
-          className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono text-xs font-bold border border-slate-700 transition-all cursor-pointer flex items-center gap-2"
+          style={{
+            paddingTop: '8px',
+            paddingBottom: '8px',
+            paddingLeft: '16px',
+            paddingRight: '16px',
+            borderRadius: '6px',
+            backgroundColor: '#1e293b',
+            color: '#f1f5f9',
+            fontFamily: 'monospace',
+            fontSize: '12px',
+            fontWeight: 'bold',
+            border: '1px solid #334155',
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+          }}
         >
           <span>←</span>
           <span>{lang === 'ru' ? 'Предыдущий' : 'Previous'}</span>
         </button>
 
         {/* 7 Slide Navigation Pills */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
           {slides.map((s, idx) => {
             const isActive = idx === currentSlideIndex;
             return (
               <button
                 key={s.id}
                 onClick={() => setCurrentSlideIndex(idx)}
-                className={`px-3 py-1 rounded text-xs font-mono font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-                  isActive
-                    ? 'bg-cyan-600 text-white shadow-md border border-cyan-400 scale-105'
-                    : 'bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-700'
-                }`}
+                style={{
+                  paddingTop: '6px',
+                  paddingBottom: '6px',
+                  paddingLeft: '14px',
+                  paddingRight: '14px',
+                  borderRadius: '6px',
+                  fontSize: '12px',
+                  fontFamily: 'monospace',
+                  fontWeight: 'bold',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  transition: 'all 0.15s ease',
+                  backgroundColor: isActive ? '#0891b2' : '#1e293b',
+                  color: isActive ? '#ffffff' : '#94a3b8',
+                  border: isActive ? '1px solid #22d3ee' : '1px solid #334155',
+                  boxShadow: isActive ? '0 0 10px rgba(6, 182, 212, 0.5)' : 'none',
+                }}
               >
                 <span>{s.id}</span>
               </button>
@@ -237,7 +563,24 @@ export const App: React.FC = () => {
 
         <button
           onClick={nextSlide}
-          className="px-4 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-mono text-xs font-bold border border-cyan-500 transition-all cursor-pointer flex items-center gap-2 shadow"
+          style={{
+            paddingTop: '8px',
+            paddingBottom: '8px',
+            paddingLeft: '16px',
+            paddingRight: '16px',
+            borderRadius: '6px',
+            backgroundColor: '#0891b2',
+            color: '#ffffff',
+            fontFamily: 'monospace',
+            fontSize: '12px',
+            fontWeight: 'bold',
+            border: '1px solid #06b6d4',
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1)',
+          }}
         >
           <span>{lang === 'ru' ? 'Следующий' : 'Next'}</span>
           <span>→</span>
@@ -246,16 +589,57 @@ export const App: React.FC = () => {
 
       {/* Screenshot Zoom Modal */}
       {isZoomModalOpen && (
-        <div 
+        <div
           onClick={() => setIsZoomModalOpen(false)}
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 cursor-pointer"
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 50,
+            backgroundColor: 'rgba(0, 0, 0, 0.85)',
+            backdropFilter: 'blur(4px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '24px',
+            cursor: 'pointer',
+          }}
         >
-          <div className="max-w-5xl max-h-[90vh] bg-slate-900 border border-slate-700 rounded-xl overflow-hidden shadow-2xl flex flex-col">
-            <div className="p-3 bg-slate-800 border-b border-slate-700 flex justify-between items-center text-xs font-mono">
-              <span className="font-bold text-slate-200">{slide.screenshotCaption}</span>
-              <button 
+          <div
+            style={{
+              maxWidth: '1100px',
+              maxHeight: '90vh',
+              backgroundColor: '#0f172a',
+              border: '1px solid #334155',
+              borderRadius: '12px',
+              overflow: 'hidden',
+              boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.75)',
+              display: 'flex',
+              flexDirection: 'column',
+            }}
+          >
+            <div
+              style={{
+                padding: '12px 16px',
+                backgroundColor: '#1e293b',
+                borderBottom: '1px solid #334155',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                fontSize: '12px',
+                fontFamily: 'monospace',
+              }}
+            >
+              <span style={{ fontWeight: 'bold', color: '#e2e8f0' }}>{slide.screenshotCaption}</span>
+              <button
                 onClick={() => setIsZoomModalOpen(false)}
-                className="text-slate-400 hover:text-white px-2 py-1 rounded"
+                style={{
+                  color: '#94a3b8',
+                  backgroundColor: 'transparent',
+                  border: 'none',
+                  padding: '4px 8px',
+                  borderRadius: '4px',
+                  cursor: 'pointer',
+                }}
               >
                 ✕ {lang === 'ru' ? 'Закрыть' : 'Close'}
               </button>
@@ -263,7 +647,12 @@ export const App: React.FC = () => {
             <img
               src={slide.screenshotUrl}
               alt={slide.screenshotCaption}
-              className="max-h-[80vh] w-auto object-contain"
+              style={{
+                maxHeight: '80vh',
+                width: 'auto',
+                objectFit: 'contain',
+                display: 'block',
+              }}
             />
           </div>
         </div>

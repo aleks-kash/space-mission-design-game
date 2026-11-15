@@ -1,446 +1,446 @@
 export interface SlideContent {
   id: number;
-  badge: string;
+  slideNumber: string;
+  category: string;
   title: string;
   subtitle: string;
-  tagline: string;
-  points: {
-    icon: string;
-    label: string;
-    desc: string;
+  summary: string;
+  bullets: {
+    title: string;
+    description: string;
   }[];
-  metrics?: {
+  screenshotUrl: string;
+  screenshotCaption: string;
+  keyTakeaway: string;
+  stats?: {
     value: string;
     label: string;
-    color: string;
   }[];
-  quote?: string;
-  author?: string;
-  mockupSnippet?: string;
 }
 
 export const SLIDES_DATA: Record<'en' | 'ru', SlideContent[]> = {
   en: [
     {
       id: 1,
-      badge: "SLIDE 01 // TITLE & CONCEPT",
-      title: "SPACE MISSION DESIGN GAME",
-      subtitle: "Integrated Mission Operations, Systems Engineering & NPC Crew Command",
-      tagline: "Bridging the gap between theoretical astrophysics and full-cycle aerospace decision making.",
-      points: [
+      slideNumber: "01 / 07",
+      category: "PROJECT OVERVIEW & TITLE",
+      title: "Space Mission Design Game",
+      subtitle: "Integrated Flight Operations & Systems Engineering Simulator",
+      summary: "An interactive, web-based mission command simulator designed to bridge the gap between theoretical space science and practical systems-level engineering decision making.",
+      bullets: [
         {
-          icon: "🚀",
-          label: "Full Mission Lifecycle",
-          desc: "From initial scientific directive to payload selection, bus engineering, and orbital launch insertion."
+          title: "NASA Mission Director Perspective",
+          description: "Players assume the role of Mission Director (CMD), managing operational workflows and assigning technical directives to a specialized multidisciplinary NPC crew."
         },
         {
-          icon: "🧑‍🚀",
-          label: "Mission Director Gameplay",
-          desc: "Take the seat of Flight Command (CMD), assigning real-time directives to specialized department NPCs."
+          title: "Holistic Mission Lifecycle",
+          description: "Simulates the entire space mission chain: from initial scientific requirements and sensor payloads to bus sizing, orbital injection, and launch vehicle integration."
         },
         {
-          icon: "🛰️",
-          label: "Real-World NASA Fidelity",
-          desc: "Built on authentic NASA Earth Venture & SmallSat missions (TROPICS, CYGNSS, RainCube) and US aerospace contractors."
+          title: "Authentic US Aerospace Pedigree",
+          description: "Features genuine NASA Earth Venture missions (TROPICS, CYGNSS, RainCube) and certified vendors (SpaceX Falcon 9, Rocket Lab Electron, Blue Canyon Technologies)."
         }
       ],
-      metrics: [
-        { value: "4 ROLES", label: "CMD, SCI, NAV, ENG", color: "text-cyan-400" },
-        { value: "100% US", label: "NASA & Commercial Tech", color: "text-emerald-400" },
-        { value: "USD ($)", label: "Realistic Budget & Debt", color: "text-amber-400" }
-      ],
-      quote: "Space missions are complex integrated systems where a single technical decision echoes across mass, power, orbits, and budgets.",
-      author: "NASA Mission Operations Framework"
+      screenshotUrl: "./screenshots/01_main_menu.png",
+      screenshotCaption: "Main Menu UI: Clean singleplayer campaign launch, expandable cooperative architecture, and system settings.",
+      keyTakeaway: "Core Value: Experiential learning that transforms abstract aerospace trade-offs into tangible, consequential gameplay.",
+      stats: [
+        { value: "4 Roles", label: "CMD, SCI, NAV, ENG" },
+        { value: "100% US", label: "NASA & Commercial Tech" },
+        { value: "USD ($)", label: "Realistic Financial Model" }
+      ]
     },
     {
       id: 2,
-      badge: "SLIDE 02 // PROBLEM & CHALLENGE OBJECTIVE",
-      title: "THE EDUCATIONAL GAP IN MISSION DESIGN",
-      subtitle: "Why Isolated Simulators Fall Short and How Our Game Solves It",
-      tagline: "Existing tools teach orbital mechanics or rocket building in isolation without integrated systems-level trade-offs.",
-      points: [
+      slideNumber: "02 / 07",
+      category: "PROBLEM STATEMENT & OBJECTIVES",
+      title: "The Educational Gap in Space Mission Design",
+      subtitle: "Why Traditional Tools Fall Short and How Integrated Simulation Solves It",
+      summary: "Most existing space simulators isolate specific topics — rocket propulsion or orbital maneuvers — without showing how every subsystem imposes hard constraints on the rest of the spacecraft.",
+      bullets: [
         {
-          icon: "📉",
-          label: "Fragmented Space Tools",
-          desc: "Students learn rocket staging, satellite electronics, or orbits separately, never experiencing how they restrict each other."
+          title: "The Subsystem Isolation Dilemma",
+          description: "Students frequently learn orbital physics or rocketry in siloes, missing how sensor power drain or payload mass impacts bus thermal loops and launch vehicle class."
         },
         {
-          icon: "⚖️",
-          label: "Abstract Trade-Offs",
-          desc: "Higher sensor fidelity increases mass and power consumption, demanding a larger satellite bus and higher-class launch vehicle."
+          title: "Concrete Engineering Trade-Offs",
+          description: "Every decision carries immediate trade-offs: higher scientific fidelity increases mass, volume, and power demands, requiring larger satellite buses and more costly boosters."
         },
         {
-          icon: "🎯",
-          label: "The Solution: Systems Synergy",
-          desc: "A hands-on command center where every player directive has immediate physical, budgetary, and orbital consequences."
+          title: "Mission Selection & Campaign Goals",
+          description: "Campaigns such as 'Eye of the Cyclone' challenge players to measure rapid cyclogenesis over warm oceans within strict orbital inclination and budget bounds."
         }
       ],
-      metrics: [
-        { value: "0 GUESSWORK", label: "Multi-Constraint Matrix", color: "text-purple-400" },
-        { value: "SYSTEMS", label: "Holistic Engineering View", color: "text-cyan-400" },
-        { value: "EXPERIENTIAL", label: "Active Learning Loop", color: "text-emerald-400" }
-      ],
-      quote: "Understanding competing demands is the core competency required for the next generation of aerospace engineers.",
-      author: "Systems Engineering Challenge Brief"
+      screenshotUrl: "./screenshots/02_mission_select.jpg",
+      screenshotCaption: "Mission Selection Terminal: Selecting active orbital campaigns with real-time budget, trust, and launch window telemetry.",
+      keyTakeaway: "Objective: Demystify complex systems engineering trade-offs through intuitive, hands-on command decisions.",
+      stats: [
+        { value: "Zero Guesswork", label: "Predictable Physics Feedback" },
+        { value: "350–550 km", label: "Low Earth Orbit Range" },
+        { value: "30°–35°", label: "Tropical Storm Inclination" }
+      ]
     },
     {
       id: 3,
-      badge: "SLIDE 03 // CORE ARCHITECTURE & GAMEPLAY",
-      title: "MISSION DIRECTOR & NPC SPECIALIST DOCK",
-      subtitle: "Collaborative Asynchronous Delegation Mechanics",
-      tagline: "Command your crew, assign technical directives, and navigate realistic simulation countdowns.",
-      points: [
+      slideNumber: "03 / 07",
+      category: "CORE GAMEPLAY & DELEGATION",
+      title: "Crew Command & Technical Directives",
+      subtitle: "Asynchronous NPC Delegation with Dynamic Simulation Wait Times",
+      summary: "Instead of micromanaging raw CAD coordinates, the Director sets high-level technical criteria, delegating deep engineering simulations to specialized NPC division heads.",
+      bullets: [
         {
-          icon: "🔬",
-          label: "02 // SCI (Science Division)",
-          desc: "Formulates target payload directives: Maximum Sounding Accuracy (98%), Ultra-Compact (2.8 kg), or Balanced (88%)."
+          title: "Targeted Scientific Directives",
+          description: "Command the Scientist (SCI) via dropdown directives: Maximum Accuracy (98% fidelity), Ultra-Compact (2.8 kg), or Balanced Configuration (Cost/Quality)."
         },
         {
-          icon: "🛠️",
-          label: "04 // ENG (Systems Engineering)",
-          desc: "Auto-designs spacecraft bus (BCT 3U, 6U, or ESPA-Class) based on power demands, mass load, and thermal dissipation."
+          title: "Realistic Computational Latency",
+          description: "Specialists do not return instantaneous answers; an animated 10–20 second simulation timer reflects real-world engineering modeling time."
         },
         {
-          icon: "📐",
-          label: "03 // NAV (Flight Dynamics)",
-          desc: "Matches trajectory, orbital inclination (30°–32° LEO), delta-V margins, and certified boosters (Falcon 9 / Electron)."
+          title: "Live Radio Net Comms",
+          description: "Incoming specialist status dispatches appear in the live radio transcript with clickable links that immediately navigate to detailed engineering reports."
         }
       ],
-      metrics: [
-        { value: "10–20 SEC", label: "Simulation Wait Timer", color: "text-amber-400" },
-        { value: "RADIO NET", label: "Live Comms Feed & Routing", color: "text-cyan-400" },
-        { value: "3 PHASES", label: "Staged Sequential Pipeline", color: "text-emerald-400" }
+      screenshotUrl: "./screenshots/03_sci_directive.png",
+      screenshotCaption: "Scientist Directive Popover: Selecting scientific optimization criteria with active simulation spinners and progress indicators.",
+      keyTakeaway: "Director Experience: High-level strategic decision making with authentic latency, radio chatter, and department collaboration.",
+      stats: [
+        { value: "10–20 sec", label: "Dynamic Simulation Latency" },
+        { value: "Radio Net", label: "Live Communications Link" },
+        { value: "3 Presets", label: "Fidelity vs Mass vs Cost" }
       ]
     },
     {
       id: 4,
-      badge: "SLIDE 04 // AUTHENTIC HARDWARE & MISSIONS",
-      title: "AUTHENTIC NASA & US AEROSPACE CATALOG",
-      subtitle: "Featuring the 'Eye of the Cyclone' Tropical Sounding Mission",
-      tagline: "Real spacecraft platforms, cutting-edge radars, radiometers, and orbital launch complexes.",
-      points: [
+      slideNumber: "04 / 07",
+      category: "STAGED MISSION PROGRESS",
+      title: "Three-Phase Spacecraft Staging Pipeline",
+      subtitle: "Sequential Engineering Progression from Instrument to Launch Booster",
+      summary: "Mission development proceeds through three strictly interlocked milestones: accepting a validated payload automatically initiates satellite bus design, which subsequently feeds booster selection.",
+      bullets: [
         {
-          icon: "📡",
-          label: "NASA Scientific Payloads",
-          desc: "JPL RainCube 35.75 GHz Radar, CYGNSS GPS Delay-Doppler Receiver, MIT Lincoln Lab MicroMAS-2 Microwave Radiometer."
+          title: "Phase 1: Scientific Payload Acceptance",
+          description: "NASA JPL RainCube Ka-Band Radar (16.4 kg, 45W) or CYGNSS GNSS Reflectometer accepted and locked into mission configuration."
         },
         {
-          icon: "🛰️",
-          label: "Blue Canyon Technologies Buses",
-          desc: "ESPA-Class 'X-SAT Saturn' (110W peak), XB3 3U CubeSat, and flight-qualified TROPICS 6U smallsat chassis."
+          title: "Phase 2: Spacecraft Bus Engineering",
+          description: "Engineer auto-sizes structure, solar arrays, battery reserves, and star trackers (BCT ESPA-Class, 6U TROPICS, or XB3 3U bus)."
         },
         {
-          icon: "🚀",
-          label: "NASA Certified Launch Vehicles",
-          desc: "SpaceX Falcon 9 (SLC-40 Cape Canaveral, FL) and Rocket Lab Electron with Kick Stage (LC-2 Wallops Island, VA)."
+          title: "Phase 3: Launch Vehicle Matching",
+          description: "Navigator matches wet mass and target inclination with certified launchers: SpaceX Falcon 9 (SLC-40) or Rocket Lab Electron (LC-2)."
         }
       ],
-      metrics: [
-        { value: "JPL & MIT", label: "Scientific Pedigree", color: "text-blue-400" },
-        { value: "SLC-40 / LC-2", label: "Real US Spaceports", color: "text-emerald-400" },
-        { value: "TROPICS", label: "Direct NASA Heritage", color: "text-cyan-400" }
+      screenshotUrl: "./screenshots/04_mission_progress.png",
+      screenshotCaption: "Mission Progress Terminal: 67% Flight Readiness with commissioned JPL radar, BCT ESPA bus, and pending launch vehicle.",
+      keyTakeaway: "Engineering Hierarchy: Payload defines the spacecraft; the spacecraft defines the rocket; the mission dictates the outcome.",
+      stats: [
+        { value: "Phase 1", label: "Payload Commissioned" },
+        { value: "Phase 2", label: "Spacecraft Bus Sized" },
+        { value: "Phase 3", label: "Launch Vehicle Matched" }
       ]
     },
     {
       id: 5,
-      badge: "SLIDE 05 // RESOURCE MANAGEMENT & ETHICS",
-      title: "BUDGET, RISK & TACTICAL DILEMMAS",
-      subtitle: "Dynamic Economics in USD and Planetary Protection Ethics",
-      tagline: "Balance operational budgets with scientific ambitions, and make hard ethical choices.",
-      points: [
+      slideNumber: "05 / 07",
+      category: "ALERTS & HARDWARE VERIFICATION",
+      title: "Engineering Reports, Specifications & Budgets",
+      subtitle: "Technical Review, Procurement Approvals, and NASA HQ Credit Lines",
+      summary: "Specialists submit formal engineering reports into the Alerts hub. The Director audits mass, envelope volume, power draw, and price tag before committing funds.",
+      bullets: [
         {
-          icon: "💵",
-          label: "USD Economics & NASA HQ Credit",
-          desc: "Players spend USD ($). Budget deficits trigger NASA HQ emergency credit lines with realistic Directorate Trust penalties."
+          title: "Comprehensive Subsystem Data",
+          description: "Reports display exact mass (kg), envelope dimensions, orbital power consumption (W), and observation fidelity metrics."
         },
         {
-          icon: "⚠️",
-          label: "Tactical Crew Conflicts",
-          desc: "Interactive dilemmas such as COSPAR Cat-IV Planetary Protection: sterilize drilling probe (+48 min) or flash heat to save orbit?"
+          title: "NASA HQ Deficit Credit Mechanism",
+          description: "All hardware is priced in USD ($). If mission costs exceed the current balance, procurement proceeds on credit with a realistic Directorate Trust penalty."
         },
         {
-          icon: "📊",
-          label: "Telemetry & Weather Hub",
-          desc: "Live atmospheric sounding maps, jet stream wind shears (34 m/s), ion density layers, and landing zone clearance."
+          title: "Approve or Send for Revision",
+          description: "Directors can reject unsatisfactory submissions to request alternate technical configurations, preserving full strategic control."
         }
       ],
-      metrics: [
-        { value: "$4.85M", label: "Initial Venture Budget", color: "text-emerald-400" },
-        { value: "COSPAR IV", label: "Planetary Bio-Defense", color: "text-rose-400" },
-        { value: "TRUST %", label: "Reputational Rating", color: "text-amber-400" }
+      screenshotUrl: "./screenshots/05_alerts_reports.png",
+      screenshotCaption: "Alerts & Engineering Reports View: Falcon 9 rideshare specification table with USD cost audit, debt warnings, and approval actions.",
+      keyTakeaway: "Financial Realism: Budgets are not artificial game-over walls, but flexible credit lines governed by institutional trust.",
+      stats: [
+        { value: "$4.85M", label: "Baseline Project Allocation" },
+        { value: "-14%", label: "Trust Penalty per Overdraft" },
+        { value: "USD ($)", label: "Strict Aerospace Currency" }
       ]
     },
     {
       id: 6,
-      badge: "SLIDE 06 // USER INTERFACE & ACCESSIBILITY",
-      title: "CYBERNETIC SCI-FI HUD & BILINGUAL I18N",
-      subtitle: "Designed for High Readability, Accessibility & Immersion",
-      tagline: "Professional mission control aesthetic inspired by modern aerospace telemetry consoles.",
-      points: [
+      slideNumber: "06 / 07",
+      category: "METEOROLOGY & ETHICAL DILEMMAS",
+      title: "Environmental Sensing & Tactical Disputes",
+      subtitle: "Multi-Spectral Atmospheric Sounding and COSPAR Planetary Protection",
+      summary: "Beyond vehicle configuration, players interact with real-time planetary environments and resolve high-stakes ethical disputes among crew members.",
+      bullets: [
         {
-          icon: "🌐",
-          label: "100% Bilingual (EN / RU)",
-          desc: "Instant language toggle in Settings with full translation across all telemetry, hardware specs, radio dispatches, and dialogs."
+          title: "Atmospheric Sounding Viewport",
+          description: "Interactive layers visualize jet stream wind streams (34 m/s shear), isotope concentrations, ion density, and safe landing corridors (Sector C-2)."
         },
         {
-          icon: "⚡",
-          label: "High-Visibility HUD",
-          desc: "Custom neon cyan glow scrollbars, interactive telemetry popovers, collapsible crew docks, and audio-visual cues."
+          title: "Planetary Protection Protocols (COSPAR Cat-IV)",
+          description: "Tactical dispute scenarios: complete a 60-minute autoclave plasma sterilization cycle (+48 min delay) or flash pulse nozzles risking 18.4% contamination?"
         },
         {
-          icon: "🎨",
-          label: "Dark & Light Cyber-Themes",
-          desc: "Switch between Night Operations (deep navy matrix) and Clean Daylight High-Contrast mode with custom font scaling."
+          title: "Democratic Crew Voting Feedback",
+          description: "Each specialist provides distinct domain-driven recommendations, forcing the Director to balance scientific purity against mission timeline risks."
         }
       ],
-      metrics: [
-        { value: "EN (DEF)", label: "English & Russian Ready", color: "text-cyan-400" },
-        { value: "DARK / LIGHT", label: "Dual Cyber-HUD Themes", color: "text-amber-400" },
-        { value: "VITE + REACT", label: "Sub-Second Fast Bundle", color: "text-emerald-400" }
+      screenshotUrl: "./screenshots/07_conflict_resolution.png",
+      screenshotCaption: "Tactical Conflict Screen: Resolving bio-containment sterilization dilemma with Scientist (Option A) vs Engineer (Option B) stances.",
+      keyTakeaway: "Holistic Training: Space exploration demands ethical responsibility and environmental awareness alongside raw physics calculations.",
+      stats: [
+        { value: "COSPAR IV", label: "Planetary Bio-Protection" },
+        { value: "34 m/s", label: "Peak Atmospheric Wind Shear" },
+        { value: "3 Layers", label: "Wind, Spectrum, Ion Density" }
       ]
     },
     {
       id: 7,
-      badge: "SLIDE 07 // CONCLUSION & FUTURE HORIZONS",
-      title: "THE FUTURE OF MISSION COMMAND",
-      subtitle: "Empowering Future Aerospace Leaders through Play",
-      tagline: "A scalable foundation for classroom education, collegiate challenges, and multiplayer teamwork.",
-      points: [
+      slideNumber: "07 / 07",
+      category: "CONCLUSIONS & FUTURE HORIZONS",
+      title: "Architecture, Accessibility & Multiplayer Vision",
+      subtitle: "A Scalable, Accessible Foundation for Aerospace Education",
+      summary: "Built with modern React, TypeScript, and Vite, featuring 100% bilingual English/Russian localization, high-visibility UI styling, and a clean multiplayer-ready design.",
+      bullets: [
         {
-          icon: "👥",
-          label: "4-Player Cooperative Multiplayer",
-          desc: "Architecture ready to expand from NPC specialists to real-time multiplayer lobbies (CMD, SCI, NAV, ENG)."
+          title: "Full Bilingual Localization (EN / RU)",
+          description: "Instant language toggle with every label, technical specification, dialogue box, and radio dispatch translated with authentic aerospace terminology."
         },
         {
-          icon: "🪐",
-          label: "Expanded Mission Campaigns",
-          desc: "Subsurface Oceanic SAR Radar mapping, Lunar Gateway supply runs, and L1 Lagrange solar storm probes."
+          title: "Accessible High-Visibility HUD",
+          description: "Custom neon cyan high-contrast scrollbars, dark/light themes, and dynamic font scaling ensure comfortable viewing across all displays."
         },
         {
-          icon: "🏆",
-          label: "Educational Impact",
-          desc: "Turns complex systems engineering and orbital physics into an intuitive, thrilling, and compounding gaming experience."
+          title: "Multiplayer Expansion Pathway",
+          description: "Component architecture allows seamless replacement of NPC specialists with up to 4 human players in real-time collaborative command sessions."
         }
       ],
-      metrics: [
-        { value: "EXPANDABLE", label: "Multiplayer Ready", color: "text-purple-400" },
-        { value: "MODULAR", label: "Component-Based Core", color: "text-cyan-400" },
-        { value: "READY NOW", label: "Interactive Demo Live", color: "text-emerald-400" }
-      ],
-      quote: "We don't just simulate rockets. We empower players to think like NASA Mission Directors.",
-      author: "Space Mission Design Team"
+      screenshotUrl: "./screenshots/06_weather_map.png",
+      screenshotCaption: "Meteorology Viewport: Live animated airflow vectors, thermal anomaly tracking, and high-visibility cyan sci-fi controls.",
+      keyTakeaway: "Project Summary: An engaging, extensible, scientifically grounded space mission game ready for classroom, competition, and public demonstration.",
+      stats: [
+        { value: "100%", label: "Bilingual (EN / RU)" },
+        { value: "4 Players", label: "Multiplayer Architecture" },
+        { value: "< 1s", label: "Vite Fast Load Time" }
+      ]
     }
   ],
   ru: [
     {
       id: 1,
-      badge: "СЛАЙД 01 // ТИТУЛЬНЫЙ & КОНЦЕПЦИЯ",
-      title: "SPACE MISSION DESIGN GAME",
-      subtitle: "Интегрированное управление миссиями, системная инженерия и ЦУП",
-      tagline: "Преодолевая разрыв между теоретической космонавтикой и реальными решениями космических инженеров.",
-      points: [
+      slideNumber: "01 / 07",
+      category: "ОБЗОР ПРОЕКТА & ТИТУЛЬНЫЙ",
+      title: "Space Mission Design Game",
+      subtitle: "Интегрированный симулятор управления полетами и системной инженерии",
+      summary: "Интерактивный веб-симулятор Центра управления полетами, созданный для преодоления разрыва между сухой астрофизической теорией и реальным процессом принятия комплексных инженерных решений.",
+      bullets: [
         {
-          icon: "🚀",
-          label: "Полный жизненный цикл миссии",
-          desc: "От постановки научной задачи до выбора полезной нагрузки, проектирования спутника и старта ракеты."
+          title: "Взгляд Руководителя полетов NASA (CMD)",
+          description: "Игрок берет на себя роль директора миссии, управляя рабочими процессами и ставя технические задачи специализированному экипажу специалистов (NPC)."
         },
         {
-          icon: "🧑‍🚀",
-          label: "Роль Руководителя полетов (CMD)",
-          desc: "Игрок управляет ЦУП, отдавая технические поручения специализированным специалистам экипажа (NPC)."
+          title: "Сквозной жизненный цикл миссии",
+          description: "Моделирует полную цепочку: от первичных научных требований и сенсоров до расчета спутниковой платформы, баллистики и интеграции с ракетой-носителем."
         },
         {
-          icon: "🛰️",
-          label: "Реалистичность программ NASA",
-          desc: "Построено на реальных малых спутниках и миссиях NASA (TROPICS, CYGNSS, RainCube) и аэрокосмических подрядчиках США."
+          title: "Подлинная база космических программ США",
+          description: "Опирается на реальные малые спутники NASA (TROPICS, CYGNSS, RainCube) и сертифицированные носители (SpaceX Falcon 9, Rocket Lab Electron, Blue Canyon Technologies)."
         }
       ],
-      metrics: [
-        { value: "4 РОЛИ", label: "CMD, SCI, NAV, ENG", color: "text-cyan-400" },
-        { value: "100% США", label: "NASA и коммерческий сектор", color: "text-emerald-400" },
-        { value: "USD ($)", label: "Реалистичный бюджет и долг", color: "text-amber-400" }
-      ],
-      quote: "Космические миссии — это сложнейшие интегрированные системы, где одно инженерное решение затрагивает массу, питание, орбиты и бюджет.",
-      author: "Руководство NASA по операциям миссий"
+      screenshotUrl: "./screenshots/01_main_menu.png",
+      screenshotCaption: "Главное меню: Запуск одиночной кампании, архитектурная база под кооперативный режим и настройки системы.",
+      keyTakeaway: "Главная ценность: Практическое обучение, превращающее абстрактные аэрокосмические компромиссы в осязаемый игровой процесс.",
+      stats: [
+        { value: "4 Роли", label: "CMD, SCI, NAV, ENG" },
+        { value: "100% США", label: "Технологии NASA и частных компаний" },
+        { value: "USD ($)", label: "Реалистичный финансовый учет" }
+      ]
     },
     {
       id: 2,
-      badge: "СЛАЙД 02 // ПРОБЛЕМА & ЦЕЛЬ ЧЕЛЛЕНДЖА",
-      title: "ПРОБЕЛ В ОБРАЗОВАНИИ И ЦЕЛЬ ИГРЫ",
-      subtitle: "Почему изолированные симуляторы не работают и как наша игра решает эту проблему",
-      tagline: "Существующие программы обучают ракетам или орбитам в изоляции, не показывая их системной взаимосвязи.",
-      points: [
+      slideNumber: "02 / 07",
+      category: "ПРОБЛЕМА & ЦЕЛИ ЧЕЛЛЕНДЖА",
+      title: "Пробел в аэрокосмическом образовании",
+      subtitle: "Почему изолированные симуляторы не работают и как наш проект решает эту задачу",
+      summary: "Большинство существующих программ обучают ракетной тяге или орбитальным маневрам по отдельности, не показывая, как подсистемы космического аппарата жестко ограничивают друг друга.",
+      bullets: [
         {
-          icon: "📉",
-          label: "Фрагментированные симуляторы",
-          desc: "Студенты изучают ступени ракет, электронику или баллистику раздельно, не понимая, как они ограничивают друг друга."
+          title: "Проблема изолированного обучения",
+          description: "Студенты изучают баллистику или ракеты раздельно, не понимая, как энергопотребление сенсора или масса полезной нагрузки влияют на выбор ракеты-носителя."
         },
         {
-          icon: "⚖️",
-          label: "Абстрактные компромиссы",
-          desc: "Увеличение точности прибора повышает массу и энергопотребление, требуя более мощный спутник и дорогую ракету."
+          title: "Наглядные инженерные компромиссы",
+          description: "Каждое решение влечет последствия: более высокая точность измерений увеличивает массу и питание, требуя более мощный спутник и дорогой пусковой носитель."
         },
         {
-          icon: "🎯",
-          label: "Решение: Системный подход",
-          desc: "Интерактивный командный центр, где каждое решение директора миссии влечет физические и финансовые последствия."
+          title: "Кампания «Око циклона»",
+          description: "Игроки решают задачу зондирования тропических ураганов в фазе зарождения над океаном в рамках строгого наклонения орбиты и лимитов бюджета."
         }
       ],
-      metrics: [
-        { value: "0 ТЕОРИИ", label: "Практический опыт ЦУП", color: "text-purple-400" },
-        { value: "СИСТЕМЫ", label: "Целостный взгляд инженера", color: "text-cyan-400" },
-        { value: "НАГЛЯДНО", label: "Мгновенная обратная связь", color: "text-emerald-400" }
-      ],
-      quote: "Понимание конкурирующих требований — ключевой навык, необходимый новому поколению аэрокосмических специалистов.",
-      author: "Техническое задание Space Challenge"
+      screenshotUrl: "./screenshots/02_mission_select.jpg",
+      screenshotCaption: "Терминал выбора миссии: Выбор активной орбитальной кампании с живой телеметрией бюджета, доверия ЦУП и стартовых окон.",
+      keyTakeaway: "Цель проекта: Сделать понятными и увлекательными системные инженерные компромиссы через практическое руководство ЦУП.",
+      stats: [
+        { value: "0 Теории", label: "Практический опыт ЦУП" },
+        { value: "350–550 км", label: "Целевые высоты LEO" },
+        { value: "30°–35°", label: "Наклонение для тропических штормов" }
+      ]
     },
     {
       id: 3,
-      badge: "СЛАЙД 03 // ГЕЙМПЛЕЙ И АРХИТЕКТУРА",
-      title: "РУКОВОДИТЕЛЬ ПОЛЕТОВ И ПАНЕЛЬ ЭКИПАЖА",
-      subtitle: "Механика асинхронного делегирования задач специалистам",
-      tagline: "Командуйте специалистами, выбирайте технические приоритеты и отслеживайте ход расчетов.",
-      points: [
+      slideNumber: "03 / 07",
+      category: "ГЕЙМПЛЕЙ & ДЕЛЕГИРОВАНИЕ",
+      title: "Управление экипажем и поручения специалистам",
+      subtitle: "Асинхронное делегирование задач NPC со случайным временем расчета 10–20 секунд",
+      summary: "Вместо рутинного черчения узлов, Руководитель задает стратегические критерии оптимизации, поручая глубокие инженерные расчеты главам специализированных отделов.",
+      bullets: [
         {
-          icon: "🔬",
-          label: "02 // SCI (Научный отдел)",
-          desc: "Подбирает аппаратуру: Максимальная точность (98%), Ультракомпактный (2.8 кг) или Баланс цены/качества (88%)."
+          title: "Технические поручения Ученому (SCI)",
+          description: "Постановка ТЗ через контекстное меню: Максимальная точность (98%), Ультракомпактный форм-фактор (2.8 кг) или Баланс цены/качества (88%)."
         },
         {
-          icon: "🛠️",
-          label: "04 // ENG (Бортовой инженер)",
-          desc: "Автоматически проектирует платформу КА (BCT 3U, 6U или ESPA-класс) под питание, массу и термобаланс прибора."
+          title: "Реалистичное время моделирования",
+          description: "Специалисты не дают ответ мгновенно — анимированный спиннер с задержкой 10–20 секунд отражает реальный процесс моделирования прибора в лаборатории."
         },
         {
-          icon: "📐",
-          label: "03 // NAV (Баллистик / Навигатор)",
-          desc: "Рассчитывает траекторию выведения (30°–32° LEO), запас Delta-V и подбирает ракету-носитель NASA (Falcon 9 / Electron)."
+          title: "Живой радиоэфир (Radio Net)",
+          description: "Сообщения специалистов поступают в ленту переговоров с интерактивными ссылками, мгновенно открывающими готовый инженерный отчет."
         }
       ],
-      metrics: [
-        { value: "10–20 СЕК", label: "Таймер моделирования NPC", color: "text-amber-400" },
-        { value: "РАДИОЭФИР", label: "Живой поток переговоров", color: "text-cyan-400" },
-        { value: "3 ФАЗЫ", label: "Последовательный прогресс", color: "text-emerald-400" }
+      screenshotUrl: "./screenshots/03_sci_directive.png",
+      screenshotCaption: "Меню постановки ТЗ Ученому: Выбор критериев оптимизации аппаратуры с отображением оставшегося времени расчета.",
+      keyTakeaway: "Опыт руководителя: Стратегическое командование с реалистичными таймерами расчетов, переговорами и командным взаимодействием.",
+      stats: [
+        { value: "10–20 сек", label: "Таймер моделирования задачи" },
+        { value: "Радиоэфир", label: "Прямой канал связи специалистов" },
+        { value: "3 Критерия", label: "Точность vs Масса vs Бюджет" }
       ]
     },
     {
       id: 4,
-      badge: "СЛАЙД 04 // ОБОРУДОВАНИЕ И МИССИЯ",
-      title: "НАУЧНОЕ ОБОРУДОВАНИЕ И РАКЕТЫ NASA",
-      subtitle: "Флагманская миссия «Око циклона» (Зондирование ураганов)",
-      tagline: "Реальные платформы спутников, передовые метеорадары, радиометры и стартовые комплексы США.",
-      points: [
+      slideNumber: "04 / 07",
+      category: "ПРОГРЕСС & СТАДИИ МИССИИ",
+      title: "Трехэтапный конвейер комплектации аппарата",
+      subtitle: "Последовательная цепочка: Научный прибор → Платформа КА → Ракета-носитель",
+      summary: "Разработка миссии строго структурирована: утверждение научного сенсора автоматически инициирует расчет спутника Инженером, а готовый спутник запускает подбор ракеты Баллистиком.",
+      bullets: [
         {
-          icon: "📡",
-          label: "Приборы разработки лабораторий NASA",
-          desc: "Радар осадков JPL RainCube (35.75 ГГц), GPS-рефлектометр CYGNSS DDMI, 12-канальный микроволновый радиометр MIT Lincoln Lab."
+          title: "Шаг 1: Утверждение полезной нагрузки",
+          description: "Когерентный радар JPL RainCube (16.4 кг, 45 Вт) или GPS-рефлектометр CYGNSS принимаются и фиксируются в системе."
         },
         {
-          icon: "🛰️",
-          label: "Спутниковые шины Blue Canyon Technologies",
-          desc: "Платформа ESPA-класса «X-SAT Saturn» (110 Вт), CubeSat 3U серии XB3 и штатное 6U-шасси NASA TROPICS."
+          title: "Шаг 2: Проектирование спутниковой платформы",
+          description: "Инженер автоматически рассчитывает шасси, солнечные батареи, аккумуляторы и ориентацию (BCT ESPA-класс, 6U TROPICS или XB3 3U)."
         },
         {
-          icon: "🚀",
-          label: "Сертифицированные ракеты-носители",
-          desc: "SpaceX Falcon 9 (SLC-40 Мыс Канаверал, Флорида) и Rocket Lab Electron с разгонным блоком Kick Stage (LC-2 о. Уоллопс, Вирджиния)."
+          title: "Шаг 3: Подбор ракеты-носителя NASA",
+          description: "Баллистик рассчитывает массу и подбирает сертифицированную американскую РН: SpaceX Falcon 9 (SLC-40) или Rocket Lab Electron (LC-2)."
         }
       ],
-      metrics: [
-        { value: "JPL & MIT", label: "Научное наследие", color: "text-blue-400" },
-        { value: "SLC-40 / LC-2", label: "Космодромы США", color: "text-emerald-400" },
-        { value: "TROPICS", label: "Прямая база миссий NASA", color: "text-cyan-400" }
+      screenshotUrl: "./screenshots/04_mission_progress.png",
+      screenshotCaption: "Экран прогресса миссии: Готовность проекта 67% с утвержденным радаром JPL, платформой BCT ESPA и ожиданием ракеты-носителя.",
+      keyTakeaway: "Инженерная иерархия: Научная аппаратура диктует спутник; спутник диктует ракету; ракета обеспечивает миссию.",
+      stats: [
+        { value: "Шаг 1", label: "Прибор утвержден" },
+        { value: "Шаг 2", label: "Платформа рассчитана" },
+        { value: "Шаг 3", label: "Ракета подобрана" }
       ]
     },
     {
       id: 5,
-      badge: "СЛАЙД 05 // ЭКОНОМИКА & ЭТИЧЕСКИЕ ДИЛЕММЫ",
-      title: "УПРАВЛЕНИЕ БЮДЖЕТОМ И РИСКАМИ",
-      subtitle: "Финансы в USD, кредитная линия NASA HQ и защита планет",
-      tagline: "Балансируйте научные амбиции с финансовой дисциплиной и принимайте сложные этические решения.",
-      points: [
+      slideNumber: "05 / 07",
+      category: "ОПОВЕЩЕНИЯ & ТЕХНИЧЕСКИЙ АУДИТ",
+      title: "Инженерные отчеты, спецификации и бюджет",
+      subtitle: "Экспертиза документации, утверждение и кредитная линия NASA HQ",
+      summary: "Специалисты отправляют готовые спецификации в раздел Оповещений. Руководитель проверяет массу, габариты, энергопотребление и стоимость до подписания контракта.",
+      bullets: [
         {
-          icon: "💵",
-          label: "Экономика в долларах США и долг",
-          desc: "Все расчеты в USD ($). При дефиците средств задействуется кредитная линия NASA HQ с падением Доверия ЦУП."
+          title: "Полные технические спецификации",
+          description: "В отчетах детально указаны масса (кг), габаритный объем (л), пиковая мощность питания (Вт) и точность исследования."
         },
         {
-          icon: "⚠️",
-          label: "Тактические конфликты экипажа",
-          desc: "Дилеммы биозащиты COSPAR Cat-IV: 100% плазменная стерилизация зонда (+48 мин) или экспресс-прожиг сопла (риск 18.4%)?"
+          title: "Кредитная линия NASA HQ при дефиците",
+          description: "Все контракты оцениваются в USD ($). При нехватке средств закупка оформляется в долг со снижением Доверия ЦУП со стороны дирекции NASA."
         },
         {
-          icon: "📊",
-          label: "Метеослужба и карта секторов",
-          desc: "Радар плотности изотопов, струйные течения со сдвигом ветра 34 м/с, ионная плотность и коридоры безопасной посадки."
+          title: "Право утверждения или отклонения",
+          description: "Руководитель может отклонить отчет и отправить специалиста на повторное моделирование с другими критериями ТЗ."
         }
       ],
-      metrics: [
-        { value: "$4.85M", label: "Стартовый бюджет программы", color: "text-emerald-400" },
-        { value: "COSPAR IV", label: "Регламент биозащиты", color: "text-rose-400" },
-        { value: "ДОВЕРИЕ %", label: "Рейтинг совета директоров", color: "text-amber-400" }
+      screenshotUrl: "./screenshots/05_alerts_reports.png",
+      screenshotCaption: "Раздел Оповещений: Спецификация пуска Falcon 9 с финансовым аудитом в USD, предупреждением о долге и кнопками решений.",
+      keyTakeaway: "Финансовая гибкость: Бюджет не является глухим барьером, а моделирует реалистичную кредитную линию с репутационными рисками.",
+      stats: [
+        { value: "$4.85M", label: "Базовый баланс миссии" },
+        { value: "-14%", label: "Штраф доверия за уход в минус" },
+        { value: "USD ($)", label: "Реалистичная валюта контрактов" }
       ]
     },
     {
       id: 6,
-      badge: "СЛАЙД 06 // ИНТЕРФЕЙС И ДОСТУПНОСТЬ",
-      title: "КИБЕРНЕТИЧЕСКИЙ HUD И ДВУЯЗЫЧНОСТЬ",
-      subtitle: "Создан для максимальной наглядности, контрастности и погружения",
-      tagline: "Эстетика современного ЦУП, вдохновленная реальными пусковыми консолями аэрокосмических агентств.",
-      points: [
+      slideNumber: "06 / 07",
+      category: "МЕТЕОСЛУЖБА & ЭТИКА",
+      title: "Атмосферное зондирование и тактические споры",
+      subtitle: "Многоспектральный метеорадар и протокол биозащиты COSPAR Cat-IV",
+      summary: "Помимо конфигурации аппарата, игроки оценивают погодную обстановку на планете и принимают сложные этические решения при разногласиях в команде.",
+      bullets: [
         {
-          icon: "🌐",
-          label: "100% Двуязычность (EN / RU)",
-          desc: "Мгновенное переключение языка в Настройках с полным переводом телеметрии, спецификаций, радиоэфира и отчетов."
+          title: "Многослойный метеорадар",
+          description: "Интерактивная карта отражает воздушные потоки со сдвигом ветра 34 м/с, распределение изотопов, ионную плотность и посадочный сектор С-2."
         },
         {
-          icon: "⚡",
-          label: "Контрастный научно-фантастический HUD",
-          desc: "Фирменные неоновые скроллбары, интерактивные поповеры аудита, сворачиваемый док экипажа и визуальные акценты."
+          title: "Протоколы биозащиты планет (COSPAR Cat-IV)",
+          description: "Тактический спор: провести полный 60-минутный цикл автоклава (+48 мин задержки) или экспресс-прожиг сопла с риском контаминации 18.4%?"
         },
         {
-          icon: "🎨",
-          label: "Темная и светлая темы",
-          desc: "Переключение между ночным режимом космического центра и светлой контрастной темой с масштабированием шрифтов."
+          title: "Голосование и аргументы экипажа",
+          description: "Ученый выступает за чистоту науки, Инженер — за сохранность аппарата, заставляя игрока взвешивать все риски миссии."
         }
       ],
-      metrics: [
-        { value: "EN / RU", label: "Полная локализация", color: "text-cyan-400" },
-        { value: "ТЕМНАЯ / СВЕТЛАЯ", label: "Две темы оформления", color: "text-amber-400" },
-        { value: "VITE + REACT", label: "Быстрая загрузка интерфейса", color: "text-emerald-400" }
+      screenshotUrl: "./screenshots/07_conflict_resolution.png",
+      screenshotCaption: "Экран тактического конфликта: Разрешение дилеммы стерилизации бура между рекомендациями Ученого (Вариант А) и Инженера (Вариант Б).",
+      keyTakeaway: "Целостный опыт: Освоение космоса требует не только точных формул баллистики, но и этической ответственности исследователей.",
+      stats: [
+        { value: "COSPAR IV", label: "Международный регламент" },
+        { value: "34 м/с", label: "Штормовой ветровой сдвиг" },
+        { value: "3 Режима", label: "Изотопы, Спектр, Ионы" }
       ]
     },
     {
       id: 7,
-      badge: "СЛАЙД 07 // ИТОГИ И ПЕРСПЕКТИВЫ",
-      title: "ГОРИЗОНТЫ РАЗВИТИЯ ПРОЕКТА",
-      subtitle: "Обучение будущих инженеров через увлекательный игровой процесс",
-      tagline: "Масштабируемая основа для школьного и университетского образования, хакатонов и командных соревнований.",
-      points: [
+      slideNumber: "07 / 07",
+      category: "ИТОГИ & БУДУЩИЕ ГОРИЗОНТЫ",
+      title: "Архитектура, доступность и перспективы",
+      subtitle: "Масштабируемая и наглядная платформа для аэрокосмического образования",
+      summary: "Создано на стеке React, TypeScript и Vite; включает 100% двуязычную локализацию, контрастный научный интерфейс и готовность к кооперативному мультиплееру.",
+      bullets: [
         {
-          icon: "👥",
-          label: "Кооперативный режим на 4 игроков",
-          desc: "Архитектура спроектирована для перехода от NPC к живому мультиплееру: Руководитель, Ученый, Баллистик и Инженер."
+          title: "100% Двуязычность (English / Русский)",
+          description: "Мгновенное переключение языка в Настройках: каждый статус, спецификация, диалог и радиосообщение переведены на оба языка."
         },
         {
-          icon: "🪐",
-          label: "Новые сценарии и миссии",
-          desc: "Глубокое радарное картирование океана, солнечный парус в точке Лагранжа L1 и экспедиции дальнего космоса."
+          title: "Высококонтрастный доступный HUD",
+          description: "Фирменные неоновые скроллбары высокой видимости, масштабирование шрифтов, темная и светлая темы для комфортной игры."
         },
         {
-          icon: "🏆",
-          label: "Образовательный эффект",
-          desc: "Превращает сухие формулы системной инженерии и орбитальной механики в захватывающий, наглядный опыт."
+          title: "Архитектура под кооператив на 4 игроков",
+          description: "Модульная структура позволяет легко заменить NPC-специалистов на живых игроков в мультиплеере (CMD, SCI, NAV, ENG)."
         }
       ],
-      metrics: [
-        { value: "МУЛЬТИПЛЕЕР", label: "Готовность к расширению", color: "text-purple-400" },
-        { value: "МОДУЛЬНОСТЬ", label: "Компонентная база React", color: "text-cyan-400" },
-        { value: "ДЕМО ГОТОВО", label: "Рабочий прототип доступен", color: "text-emerald-400" }
-      ],
-      quote: "Мы не просто моделируем ракеты. Мы даем игрокам возможность мыслить как руководители полетов NASA.",
-      author: "Команда разработки Space Mission Design Game"
+      screenshotUrl: "./screenshots/06_weather_map.png",
+      screenshotCaption: "Метеорологический терминал: Анимированные воздушные потоки, карта крио-плато и контрастные элементы управления ЦУП.",
+      keyTakeaway: "Итог: Увлекательная, расширяемая и научно достоверная игра, готовая к демонстрации на хакатонах, уроках и соревнованиях.",
+      stats: [
+        { value: "100%", label: "Двуязычность (EN / RU)" },
+        { value: "4 Игрока", label: "База для кооператива" },
+        { value: "< 1 сек", label: "Быстрый запуск на Vite" }
+      ]
     }
   ]
 };
-

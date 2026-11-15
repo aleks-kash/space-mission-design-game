@@ -12,8 +12,8 @@ import {
 import {
   buildRocketSpecForSystem,
   buildSatelliteSpecForPayload,
-  CREW_MEMBERS,
-  CYCLONE_PAYLOAD_BY_PRIORITY,
+  getCyclonePayloads,
+  getLocalizedCrewMembers,
 } from './gameData';
 import { HeaderResources } from './HeaderResources';
 import { SidebarFolders } from './SidebarFolders';
@@ -33,22 +33,11 @@ interface CommandCenterScreenProps {
   language?: Language;
 }
 
-const INITIAL_RADIO_MESSAGES: RadioMessage[] = [
-  {
-    id: 'msg-1',
-    senderRole: 'CMD',
-    senderName: 'Руководитель',
-    text: 'Центр управления готов. Ожидается выбор целевой орбитальной миссии.',
-    time: '11:40',
-    accentColor: 'bg-blue-900/60 text-blue-300 border border-blue-500/40',
-  },
-];
-
-// Случайная задержка от 10 до 20 секунд (включительно)
+// Random duration between 10 and 20 seconds (inclusive)
 const getRandomDurationSec = () => Math.floor(Math.random() * 11) + 10;
 
 const getNowTimeStr = () =>
-  new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+  new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
 
 export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
   onBackToMenu,
@@ -56,34 +45,49 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
   language = 'en',
 }) => {
   const t = translations[language];
+  const isRu = language === 'ru';
+  const crewMembers = getLocalizedCrewMembers(language);
+
   const [activeCrewId, setActiveCrewId] = useState<CrewRole>('cmd');
   const [activeFolder, setActiveFolder] = useState<FolderId>('mission');
   const [activeMapLayer, setActiveMapLayer] = useState<MapLayer>('isotopes');
   const [activePopoverSlot, setActivePopoverSlot] = useState<number | null>(null);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(false);
   const [isCrewMinimized, setIsCrewMinimized] = useState<boolean>(false);
-  const [radioMessages, setRadioMessages] = useState<RadioMessage[]>(INITIAL_RADIO_MESSAGES);
 
-  // Финансовый баланс и доверие ЦУП (можно уходить в долг)
+  const initialRadioMessage: RadioMessage = {
+    id: 'msg-1',
+    senderRole: 'CMD',
+    senderName: crewMembers.cmd.name,
+    text: isRu
+      ? 'Центр управления готов. Ожидается выбор целевой орбитальной миссии.'
+      : 'Mission Control Center ready. Awaiting orbital mission selection.',
+    time: '11:40',
+    accentColor: 'bg-blue-900/60 text-blue-300 border border-blue-500/40',
+  };
+
+  const [radioMessages, setRadioMessages] = useState<RadioMessage[]>([initialRadioMessage]);
+
+  // Financial balance and NASA Trust (debt/overdraft allowed)
   const [budgetCr, setBudgetCr] = useState<number>(4850000);
   const [trustPercent, setTrustPercent] = useState<number>(92);
 
-  // Название принятой миссии (при старте пустое)
+  // Accepted mission title
   const [acceptedMissionTitle, setAcceptedMissionTitle] = useState<string | null>(null);
 
-  // Открыто ли меню заданий Ученого над доком экипажа
+  // Scientist menu toggle
   const [isSciSelectOpen, setIsSciSelectOpen] = useState<boolean>(false);
 
-  // Состояния утвержденных этапов прогресса миссии
+  // Accepted mission milestone equipment specs
   const [acceptedPayload, setAcceptedPayload] = useState<EquipmentSpec | null>(null);
   const [acceptedSatellite, setAcceptedSatellite] = useState<EquipmentSpec | null>(null);
   const [acceptedRocket, setAcceptedRocket] = useState<EquipmentSpec | null>(null);
 
-  // Входящие инженерные отчеты в разделе «Оповещения»
+  // Incoming engineering reports
   const [alertReports, setAlertReports] = useState<AlertReport[]>([]);
   const [selectedReportId, setSelectedReportId] = useState<string | null>(null);
 
-  // Таймеры задач специалистов (крутилка 10–20 сек)
+  // Specialist task timers (10–20s)
   const [crewTasks, setCrewTasks] = useState<Record<CrewRole, CrewTaskState>>({
     cmd: { isWorking: false, label: '', remainingSec: 0, totalSec: 0 },
     sci: { isWorking: false, label: '', remainingSec: 0, totalSec: 0 },
@@ -91,10 +95,10 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
     eng: { isWorking: false, label: '', remainingSec: 0, totalSec: 0 },
   });
 
-  // Хранилище отложенных колбэков по завершению таймеров
+  // Callbacks storage for finished timers
   const taskCallbacksRef = useRef<Partial<Record<CrewRole, () => void>>>({});
 
-  // Тик каждую секунду для активных задач NPC
+  // 1-second interval tick for active NPC tasks
   useEffect(() => {
     const interval = setInterval(() => {
       setCrewTasks((prev) => {
@@ -102,10 +106,10 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
         const next: Record<CrewRole, CrewTaskState> = { ...prev };
 
         (['sci', 'eng', 'nav'] as CrewRole[]).forEach((role) => {
-          const t = prev[role];
-          if (t.isWorking) {
+          const tState = prev[role];
+          if (tState.isWorking) {
             changed = true;
-            if (t.remainingSec <= 1) {
+            if (tState.remainingSec <= 1) {
               next[role] = { isWorking: false, label: '', remainingSec: 0, totalSec: 0 };
               const cb = taskCallbacksRef.current[role];
               if (cb) {
@@ -113,7 +117,7 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
                 setTimeout(cb, 0);
               }
             } else {
-              next[role] = { ...t, remainingSec: t.remainingSec - 1 };
+              next[role] = { ...tState, remainingSec: tState.remainingSec - 1 };
             }
           }
         });
@@ -154,7 +158,7 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
     ]);
   };
 
-  // Запуск задачи для любого NPC со случайным временем 10–20 сек
+  // Dispatch NPC task with random 10–20 sec duration
   const startNpcTask = (role: CrewRole, label: string, onComplete: () => void) => {
     const duration = getRandomDurationSec();
     taskCallbacksRef.current[role] = onComplete;
@@ -169,32 +173,37 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
     }));
   };
 
-  // 1. Постановка ТЗ Ученому из селекта
+  // 1. Assign directive to Scientist
   const handleAssignSciPriority = (priority: SciPriorityId) => {
     setIsSciSelectOpen(false);
 
     const priorityNames: Record<SciPriorityId, string> = {
-      accuracy: 'Максимальная точность зондирования (98%)',
-      compact: 'Ультракомпактный форм-фактор (мин. вес)',
-      balance: 'Оптимальный баланс цены и качества',
+      accuracy: isRu ? 'Максимальная точность зондирования (98%)' : 'Maximum Sounding Precision (98%)',
+      compact: isRu ? 'Ультракомпактный форм-фактор (мин. вес)' : 'Ultra-Compact Form Factor (Min Weight)',
+      balance: isRu ? 'Оптимальный баланс цены и качества' : 'Optimal Cost & Fidelity Balance',
     };
+
+    const taskLabel = isRu ? 'Подбор научного прибора' : 'Simulating Science Instrument';
 
     appendRadioMessage(
       'SCI',
-      'Ученый',
-      `Принято ТЗ: «${priorityNames[priority]}». Подбираю научный прибор для миссии «${acceptedMissionTitle}»...`
+      crewMembers.sci.name,
+      isRu
+        ? `Принято ТЗ: «${priorityNames[priority]}». Подбираю научный прибор для миссии «${acceptedMissionTitle}»...`
+        : `Directive confirmed: "${priorityNames[priority]}". Sizing scientific instrument for mission "${acceptedMissionTitle}"...`
     );
 
-    startNpcTask('sci', 'Подбор научного прибора', () => {
-      const spec = CYCLONE_PAYLOAD_BY_PRIORITY[priority];
+    startNpcTask('sci', taskLabel, () => {
+      const payloads = getCyclonePayloads(language);
+      const spec = payloads[priority];
       const reportId = `rep-sci-${Date.now()}`;
 
       const newReport: AlertReport = {
         id: reportId,
         senderRole: 'SCI',
-        senderName: 'Ученый',
+        senderName: crewMembers.sci.name,
         time: getNowTimeStr(),
-        title: `Отчет по прибору: ${spec.name}`,
+        title: isRu ? `Отчет по прибору: ${spec.name}` : `Payload Report: ${spec.name}`,
         subtitle: spec.summary,
         priorityLabel: priorityNames[priority],
         spec,
@@ -209,33 +218,41 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
 
       appendRadioMessage(
         'SCI',
-        'Ученый',
-        `Прибор подобран: «${spec.name}». Нажмите на это сообщение, чтобы изучить отчет и принять решение.`,
+        crewMembers.sci.name,
+        isRu
+          ? `Прибор подобран: «${spec.name}». Нажмите на это сообщение, чтобы изучить отчет и принять решение.`
+          : `Instrument configured: "${spec.name}". Click this message to review report and approve.`,
         reportId
       );
     });
   };
 
-  // 2. Автоматический запуск проектирования спутника Инженером после принятия прибора
+  // 2. Automated Engineer Satellite Bus task after payload acceptance
   const triggerEngineerSatelliteTask = (payloadSpec: EquipmentSpec) => {
     appendRadioMessage(
       'ENG',
-      'Инженер',
-      `Получена спецификация прибора (${payloadSpec.massKg} кг, ${payloadSpec.powerW} Вт). Проектирую спутниковую платформу...`
+      crewMembers.eng.name,
+      isRu
+        ? `Получена спецификация прибора (${payloadSpec.massKg} кг, ${payloadSpec.powerW} Вт). Проектирую спутниковую платформу...`
+        : `Received payload specifications (${payloadSpec.massKg} kg, ${payloadSpec.powerW} W). Designing spacecraft bus...`
     );
 
-    startNpcTask('eng', 'Расчет спутниковой платформы', () => {
-      const satSpec = buildSatelliteSpecForPayload(payloadSpec);
+    const taskLabel = isRu ? 'Расчет спутниковой платформы' : 'Calculating Spacecraft Bus';
+
+    startNpcTask('eng', taskLabel, () => {
+      const satSpec = buildSatelliteSpecForPayload(payloadSpec, language);
       const reportId = `rep-eng-${Date.now()}`;
 
       const newReport: AlertReport = {
         id: reportId,
         senderRole: 'ENG',
-        senderName: 'Бортовой инженер',
+        senderName: crewMembers.eng.name,
         time: getNowTimeStr(),
-        title: `Платформа КА: ${satSpec.name}`,
+        title: isRu ? `Платформа КА: ${satSpec.name}` : `Spacecraft Bus: ${satSpec.name}`,
         subtitle: satSpec.summary,
-        priorityLabel: `Адаптация под прибор (${payloadSpec.massKg} кг / ${payloadSpec.powerW} Вт)`,
+        priorityLabel: isRu
+          ? `Адаптация под прибор (${payloadSpec.massKg} кг / ${payloadSpec.powerW} Вт)`
+          : `Payload Integration (${payloadSpec.massKg} kg / ${payloadSpec.powerW} W)`,
         spec: satSpec,
         status: 'pending',
       };
@@ -245,34 +262,42 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
 
       appendRadioMessage(
         'ENG',
-        'Инженер',
-        `Платформа «${satSpec.name}» рассчитана! Нажмите здесь, чтобы открыть отчет в Оповещениях.`,
+        crewMembers.eng.name,
+        isRu
+          ? `Платформа «${satSpec.name}» рассчитана! Нажмите здесь, чтобы открыть отчет в Оповещениях.`
+          : `Bus design "${satSpec.name}" complete! Click here to review report in Alerts.`,
         reportId
       );
     });
   };
 
-  // 3. Автоматический запуск подбора ракеты Баллистиком после принятия спутника
+  // 3. Automated Navigator Launch Vehicle task after satellite acceptance
   const triggerNavigatorRocketTask = (payloadSpec: EquipmentSpec, satSpec: EquipmentSpec) => {
     const totalMass = +(payloadSpec.massKg + satSpec.massKg).toFixed(1);
     appendRadioMessage(
       'NAV',
-      'Баллистик',
-      `Спутник утвержден (общая масса ${totalMass} кг). Подбираю американскую РН (NASA Launch Services: Мыс Канаверал / о. Уоллопс)...`
+      crewMembers.nav.name,
+      isRu
+        ? `Спутник утвержден (общая масса ${totalMass} кг). Подбираю американскую РН (NASA Launch Services: Мыс Канаверал / о. Уоллопс)...`
+        : `Satellite confirmed (${totalMass} kg total mass). Matching US launch vehicle (NASA LSP: Cape Canaveral / Wallops)...`
     );
 
-    startNpcTask('nav', 'Подбор ракеты-носителя NASA', () => {
-      const rocketSpec = buildRocketSpecForSystem(payloadSpec, satSpec);
+    const taskLabel = isRu ? 'Подбор ракеты-носителя NASA' : 'Matching NASA Launch Vehicle';
+
+    startNpcTask('nav', taskLabel, () => {
+      const rocketSpec = buildRocketSpecForSystem(payloadSpec, satSpec, language);
       const reportId = `rep-nav-${Date.now()}`;
 
       const newReport: AlertReport = {
         id: reportId,
         senderRole: 'NAV',
-        senderName: 'Баллистик',
+        senderName: crewMembers.nav.name,
         time: getNowTimeStr(),
-        title: `Ракета-носитель: ${rocketSpec.name}`,
+        title: isRu ? `Ракета-носитель: ${rocketSpec.name}` : `Launch Vehicle: ${rocketSpec.name}`,
         subtitle: rocketSpec.summary,
-        priorityLabel: `Выведение массы ${totalMass} кг (${rocketSpec.orbitSpec})`,
+        priorityLabel: isRu
+          ? `Выведение массы ${totalMass} кг (${rocketSpec.orbitSpec})`
+          : `Orbital Insertion for ${totalMass} kg (${rocketSpec.orbitSpec})`,
         spec: rocketSpec,
         status: 'pending',
       };
@@ -282,23 +307,23 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
 
       appendRadioMessage(
         'NAV',
-        'Баллистик',
-        `Ракета-носитель подобрана! Нажмите на сообщение для финального утверждения в Оповещениях.`,
+        crewMembers.nav.name,
+        isRu
+          ? `Ракета-носитель подобрана! Нажмите на сообщение для финального утверждения в Оповещениях.`
+          : `Launch vehicle solution ready! Click message to finalize approval in Alerts.`,
         reportId
       );
     });
   };
 
-  // Принятие отчета в Оповещениях
+  // Accept report in Alerts
   const handleAcceptReport = (report: AlertReport) => {
     if (report.status !== 'pending') return;
 
-    // Обновляем статус отчета
     setAlertReports((prev) =>
       prev.map((r) => (r.id === report.id ? { ...r, status: 'accepted' } : r))
     );
 
-    // Списываем бюджет в долларах США (разрешено уходить в минус / в долг со снижением доверия)
     const nextBudget = budgetCr - report.spec.costCr;
     setBudgetCr(nextBudget);
 
@@ -307,12 +332,13 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
       setTrustPercent(nextTrust);
       appendRadioMessage(
         'CMD',
-        'Руководитель',
-        `Оборудование оплачено за счет кредитной линии NASA HQ (Долг: -$${Math.abs(nextBudget).toLocaleString('en-US')}). Доверие снижено до ${nextTrust}%.`
+        crewMembers.cmd.name,
+        isRu
+          ? `Оборудование оплачено за счет кредитной линии NASA HQ (Долг: -$${Math.abs(nextBudget).toLocaleString('en-US')}). Доверие снижено до ${nextTrust}%.`
+          : `Hardware procured via NASA HQ deficit credit line (Overdraft: -$${Math.abs(nextBudget).toLocaleString('en-US')}). Trust penalized to ${nextTrust}%.`
       );
     }
 
-    // Сохраняем в соответствующий слот прогресса и запускаем следующий этап автоматически
     if (report.spec.category === 'payload') {
       setAcceptedPayload(report.spec);
       setActiveFolder('mission_progress');
@@ -328,13 +354,15 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
       setActiveFolder('mission_progress');
       appendRadioMessage(
         'CMD',
-        'Руководитель',
-        `Все 3 этапа миссии «${acceptedMissionTitle}» успешно укомплектованы (Готовность 100%)! Аппарат готов к пуску со стартового комплекса США.`
+        crewMembers.cmd.name,
+        isRu
+          ? `Все 3 этапа миссии «${acceptedMissionTitle}» успешно укомплектованы (Готовность 100%)! Аппарат готов к пуску со стартового комплекса США.`
+          : `All 3 phases for mission "${acceptedMissionTitle}" completed (100% Flight Readiness)! Spacecraft ready for US launch pad integration.`
       );
     }
   };
 
-  // Отклонение отчета в Оповещениях
+  // Reject report in Alerts
   const handleRejectReport = (report: AlertReport) => {
     setAlertReports((prev) =>
       prev.map((r) => (r.id === report.id ? { ...r, status: 'rejected' } : r))
@@ -343,20 +371,24 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
     if (report.spec.category === 'payload') {
       appendRadioMessage(
         'CMD',
-        'Руководитель',
-        `Отчет по прибору «${report.spec.name}» отклонен. Выберите новое ТЗ во вкладке Ученого.`
+        crewMembers.cmd.name,
+        isRu
+          ? `Отчет по прибору «${report.spec.name}» отклонен. Выберите новое ТЗ во вкладке Ученого.`
+          : `Report for payload "${report.spec.name}" rejected. Select new directive in Scientist tab.`
       );
       setIsSciSelectOpen(true);
     } else {
       appendRadioMessage(
         'CMD',
-        'Руководитель',
-        `Спецификация «${report.spec.name}» отправлена на пересмотр.`
+        crewMembers.cmd.name,
+        isRu
+          ? `Спецификация «${report.spec.name}» отправлена на пересмотр.`
+          : `Specification "${report.spec.name}" sent back for revision.`
       );
     }
   };
 
-  // Клик по сообщению в Радиоэфире перекидывает в Оповещения и сразу открывает нужный отчет
+  // Click on radio feed message routes directly to Alerts
   const handleClickRadioMessage = (msg: RadioMessage) => {
     if (msg.alertReportId) {
       setSelectedReportId(msg.alertReportId);
@@ -375,39 +407,43 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
     setActivePopoverSlot((prev) => (prev === slotIndex ? null : slotIndex));
   };
 
-  // Обработка принятия миссии: сохраняем название и переключаем на 'mission_progress'
   const handleAcceptMission = (title: string) => {
     setAcceptedMissionTitle(title);
     setActiveFolder('mission_progress');
     appendRadioMessage(
       'CMD',
-      'Руководитель',
-      `Утверждена миссия «${title}». Нажмите на вкладку «УЧЕНЫЙ» внизу, чтобы поручить подбор научного прибора.`
+      crewMembers.cmd.name,
+      isRu
+        ? `Утверждена миссия «${title}». Нажмите на вкладку «УЧЕНЫЙ» внизу, чтобы поручить подбор научного прибора.`
+        : `Confirmed mission "${title}". Click the "SCIENTIST" tab below to assign payload selection.`
     );
   };
 
-  const currentCrew = CREW_MEMBERS[activeCrewId];
+  const currentCrew = crewMembers[activeCrewId];
 
-  // Динамически подставляем актуальный Бюджет в долларах США (включая долг) и Доверие
+  // Dynamic header resources with localized USD formatting and status labels
   const dynamicResources: ResourceItem[] = currentCrew.resources.map((res) => {
     if (res.id === 'budget') {
       const isDebt = budgetCr < 0;
       const formatted = `${isDebt ? '-' : ''}$${Math.abs(budgetCr).toLocaleString('en-US')}`;
       return {
         ...res,
+        label: t.budgetLabel,
         value: formatted,
-        subValue: isDebt ? 'В ДОЛГ [КРЕДИТ]' : '-$120K/МЕС',
+        subValue: isDebt ? t.inDebtWarning : (isRu ? '-$120K/МЕС' : '-$120K/MO'),
         isWarning: isDebt,
         isPositive: !isDebt,
         popoverDetails: [
           {
-            label: 'Текущий баланс миссии:',
+            label: isRu ? 'Текущий баланс миссии:' : 'Active Mission Allocation:',
             value: `${formatted} USD`,
             color: isDebt ? 'text-rose-400' : 'text-emerald-400',
           },
           {
-            label: 'Статус счета:',
-            value: isDebt ? 'Дефицит (Кредит NASA HQ)' : 'Профицит бюджета',
+            label: isRu ? 'Статус счета:' : 'Account Status:',
+            value: isDebt
+              ? (isRu ? 'Дефицит (Кредит NASA HQ)' : 'Deficit (NASA HQ Credit)')
+              : (isRu ? 'Профицит бюджета' : 'Budget Surplus'),
             color: isDebt ? 'text-amber-400' : 'text-cyan-400',
           },
           ...res.popoverDetails.slice(1),
@@ -418,8 +454,9 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
       const isLow = trustPercent < 80;
       return {
         ...res,
+        label: t.trustLabel,
         value: `${trustPercent}%`,
-        subValue: isLow ? '[СНИЖЕНО]' : '[ВЫСОКОЕ]',
+        subValue: isLow ? (isRu ? '[СНИЖЕНО]' : '[LOW]') : (isRu ? '[ВЫСОКОЕ]' : '[HIGH]'),
         isWarning: isLow,
         isPositive: !isLow,
       };
@@ -444,7 +481,7 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
         backgroundSize: '24px 24px',
       }}
     >
-      {/* 1. Верхняя статусная панель ресурсов */}
+      {/* 1. Top Header Resources Bar */}
       <HeaderResources
         missionName={acceptedMissionTitle ? `${t.missionPrefix}: «${acceptedMissionTitle}»` : ''}
         badgeText={currentCrew.badge}
@@ -457,7 +494,7 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
         menuButtonLabel={t.menuButton}
       />
 
-      {/* 2. Центральная рабочая область */}
+      {/* 2. Central Workspace Area */}
       <div
         className="flex-1 flex overflow-hidden gap-4"
         style={{
@@ -467,7 +504,7 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
           paddingTop: '20px',
         }}
       >
-        {/* Боковые вкладки категорий + блок Радиоэфира слева внизу */}
+        {/* Sidebar Navigation Folders + Bottom Left Radio Feed */}
         <SidebarFolders
           activeFolder={activeFolder}
           onSelectFolder={(folder) => {
@@ -492,19 +529,20 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
           }
         />
 
-        {/* Основной контент выбранной категории */}
+        {/* Selected Folder Content */}
         <main className="flex-1 flex flex-col gap-3 min-w-0 overflow-hidden">
           {activeFolder === 'weather' && (
             <WeatherMapViewport
               activeLayer={activeMapLayer}
               onSelectLayer={setActiveMapLayer}
               telemetry={{
-                windSpeed: '12.4 м/с [СЗ]',
-                turbulence: 'НИЗКАЯ / 4.8%',
-                windShear: 'Сектор А-1: 34 м/с',
+                windSpeed: isRu ? '12.4 м/с [СЗ]' : '12.4 m/s [NW]',
+                turbulence: isRu ? 'НИЗКАЯ / 4.8%' : 'LOW / 4.8%',
+                windShear: isRu ? 'Сектор А-1: 34 м/с' : 'Sector A-1: 34 m/s',
                 ionDensity: '1.42 × 10⁸',
               }}
               isDark={isDarkTheme}
+              language={language}
             />
           )}
 
@@ -546,11 +584,11 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
             />
           )}
 
-          {activeFolder === 'conflict' && <ConflictView isDark={isDarkTheme} />}
+          {activeFolder === 'conflict' && <ConflictView isDark={isDarkTheme} language={language} />}
 
-          {/* 3. Нижний док экипажа */}
+          {/* 3. Lower Crew Dock */}
           <CrewDock
-            crewList={Object.values(CREW_MEMBERS)}
+            crewList={Object.values(crewMembers)}
             activeCrewId={activeCrewId}
             onSelectCrew={handleSelectCrew}
             isMinimized={isCrewMinimized}

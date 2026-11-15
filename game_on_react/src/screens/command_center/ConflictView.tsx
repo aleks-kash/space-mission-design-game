@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
+import { Language } from './i18n';
 
 interface ConflictViewProps {
   isDark: boolean;
+  language?: Language;
 }
 
-export const ConflictView: React.FC<ConflictViewProps> = ({ isDark }) => {
+export const ConflictView: React.FC<ConflictViewProps> = ({ isDark, language = 'en' }) => {
+  const isRu = language === 'ru';
   const [selectedOption, setSelectedOption] = useState<'A' | 'B'>('A');
 
   return (
@@ -22,15 +25,19 @@ export const ConflictView: React.FC<ConflictViewProps> = ({ isDark }) => {
           <span className="h-3 w-3 bg-red-500 rounded-xs animate-ping" />
           <div>
             <h1 className="text-sm font-mono font-bold tracking-wider text-red-500 uppercase">
-              ПРОТОКОЛ БИОБЕЗОПАСНОСТИ // ТАКТИЧЕСКИЙ КОНФЛИКТ #01
+              {isRu
+                ? 'ПРОТОКОЛ БИОБЕЗОПАСНОСТИ // ТАКТИЧЕСКИЙ КОНФЛИКТ #01'
+                : 'PLANETARY PROTECTION PROTOCOL // TACTICAL DISPUTE #01'}
             </h1>
             <p className="text-[11px] text-red-400/90 font-mono">
-              УГРОЗА КОНТАМИНАЦИИ РЕЛИКТОВОГО ЛЬДА • РЕШЕНИЕ ЭКИПАЖА
+              {isRu
+                ? 'УГРОЗА КОНТАМИНАЦИИ РЕЛИКТОВОГО ЛЬДА • РЕШЕНИЕ ЭКИПАЖА'
+                : 'CONTAMINATION RISK TO ANCIENT CRYO-STRATA • CREW CONSENSUS'}
             </p>
           </div>
         </div>
         <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-red-600 text-white animate-pulse">
-          ПРОТОКОЛ COSPAR // CAT-IV
+          {isRu ? 'ПРОТОКОЛ COSPAR // CAT-IV' : 'COSPAR PROTOCOL // CAT-IV'}
         </span>
       </header>
 
@@ -49,12 +56,14 @@ export const ConflictView: React.FC<ConflictViewProps> = ({ isDark }) => {
             </div>
             <div>
               <h3 className="text-sm sm:text-base font-bold font-mono text-red-500 mb-1">
-                Дилемма: Нарушение протокола стерилизации бурового зонда ради ускорения забора проб
+                {isRu
+                  ? 'Дилемма: Нарушение протокола стерилизации бурового зонда ради ускорения забора проб'
+                  : 'Dilemma: Abbreviated drill probe sterilization cycle to beat orbital eclipse window'}
               </h3>
               <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Приближается вход в тень планеты (осталось 1 ч 40 мин). Полный 60-минутный плазменный цикл автоклава
-                задержит бурение керна №3, из-за чего зонд может замерзнуть в скважине. Инженер предлагает сократить цикл
-                до 12 минут, однако Ученый предупреждает о риске занесения земных микроорганизмов в подледный реликтовый океан.
+                {isRu
+                  ? 'Приближается вход в тень планеты (осталось 1 ч 40 мин). Полный 60-минутный плазменный цикл автоклава задержит бурение керна №3, из-за чего зонд может замерзнуть в скважине. Инженер предлагает сократить цикл до 12 минут, однако Ученый предупреждает о риске занесения земных микроорганизмов в подледный реликтовый океан.'
+                  : 'Approaching planetary eclipse ingress (T-1h 40m). The full 60-minute autoclave plasma sterilization cycle will delay ice core drilling #3, risking mechanism freeze-up. Systems Engineer proposes shortening to 12 minutes; Scientist warns of terrestrial bio-forward contamination into ancient sub-ice reserves.'}
               </p>
             </div>
           </div>
@@ -81,24 +90,28 @@ export const ConflictView: React.FC<ConflictViewProps> = ({ isDark }) => {
                       : 'bg-emerald-100 text-emerald-800 border-emerald-300'
                   }`}
                 >
-                  ВАРИАНТ А
+                  {isRu ? 'ВАРИАНТ А' : 'OPTION A'}
                 </span>
                 <span className="text-[11px] font-mono text-emerald-500 font-bold">
-                  Рекомендация Ученого
+                  {isRu ? 'Рекомендация Ученого' : 'Scientist Recommendation'}
                 </span>
               </div>
-              <h4 className="text-sm font-bold mb-2 font-mono">Полная 100% стерилизация зонда</h4>
+              <h4 className="text-sm font-bold mb-2 font-mono">
+                {isRu ? 'Полная 100% стерилизация зонда' : 'Full 100% Autoclave Sterilization'}
+              </h4>
               <p className="text-xs text-slate-400 mb-3">
-                Соблюдение жесткого регламента COSPAR Cat-IV. Гарантия чистоты научных открытий.
+                {isRu
+                  ? 'Соблюдение жесткого регламента COSPAR Cat-IV. Гарантия чистоты научных открытий.'
+                  : 'Strict compliance with COSPAR Category-IV bio-containment guidelines. Preserves pristine science.'}
               </p>
               <div className="text-[11px] font-mono border-t border-slate-800/40 pt-2 text-slate-400 space-y-1">
                 <div className="flex justify-between">
-                  <span>Риск контаминации:</span>
+                  <span>{isRu ? 'Риск контаминации:' : 'Contamination Risk:'}</span>
                   <span className="text-emerald-500 font-bold">0.00%</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Задержка бурения:</span>
-                  <span className="text-amber-500 font-bold">+48 мин</span>
+                  <span>{isRu ? 'Задержка бурения:' : 'Drill Schedule Delay:'}</span>
+                  <span className="text-amber-500 font-bold">{isRu ? '+48 мин' : '+48 min'}</span>
                 </div>
               </div>
             </div>
@@ -123,24 +136,28 @@ export const ConflictView: React.FC<ConflictViewProps> = ({ isDark }) => {
                       : 'bg-orange-100 text-orange-800 border-orange-300'
                   }`}
                 >
-                  ВАРИАНТ Б
+                  {isRu ? 'ВАРИАНТ Б' : 'OPTION B'}
                 </span>
                 <span className="text-[11px] font-mono text-orange-500 font-bold">
-                  Рекомендация Инженера
+                  {isRu ? 'Рекомендация Инженера' : 'Engineer Recommendation'}
                 </span>
               </div>
-              <h4 className="text-sm font-bold mb-2 font-mono">Экспресс-прожиг сопла (12 мин)</h4>
+              <h4 className="text-sm font-bold mb-2 font-mono">
+                {isRu ? 'Экспресс-прожиг сопла (12 мин)' : 'Flash Thermal Pulse (12 min)'}
+              </h4>
               <p className="text-xs text-slate-400 mb-3">
-                Быстрый спуск до захода в тень. Риск ложноположительных биомаркеров в пробах.
+                {isRu
+                  ? 'Быстрый спуск до захода в тень. Риск ложноположительных биомаркеров в пробах.'
+                  : 'Fast core sampling before thermal shadow ingress. Risk of false-positive biomarker signals.'}
               </p>
               <div className="text-[11px] font-mono border-t border-slate-800/40 pt-2 text-slate-400 space-y-1">
                 <div className="flex justify-between">
-                  <span>Риск контаминации:</span>
-                  <span className="text-rose-500 font-bold">Высокий (18.4%)</span>
+                  <span>{isRu ? 'Риск контаминации:' : 'Contamination Risk:'}</span>
+                  <span className="text-rose-500 font-bold">{isRu ? 'Высокий (18.4%)' : 'High (18.4%)'}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Задержка бурения:</span>
-                  <span className="text-emerald-500 font-bold">0 мин</span>
+                  <span>{isRu ? 'Задержка бурения:' : 'Drill Schedule Delay:'}</span>
+                  <span className="text-emerald-500 font-bold">{isRu ? '0 мин' : '0 min'}</span>
                 </div>
               </div>
             </div>
@@ -154,18 +171,21 @@ export const ConflictView: React.FC<ConflictViewProps> = ({ isDark }) => {
           }`}
         >
           <span className="text-slate-400">
-            Голосование экипажа: Ученый (А), Инженер (Б), Баллистик (А)
+            {isRu
+              ? 'Голосование экипажа: Ученый (А), Инженер (Б), Баллистик (А)'
+              : 'Crew Deliberation: Scientist (A), Engineer (B), Navigator (A)'}
           </span>
           <button
             className={`px-4 py-2 rounded-lg font-mono text-xs font-bold transition-all text-white cursor-pointer shadow-md ${
               selectedOption === 'A' ? 'bg-emerald-600 hover:bg-emerald-500' : 'bg-orange-600 hover:bg-orange-500'
             }`}
           >
-            ✓ Утвердить {selectedOption === 'A' ? 'Вариант А (Стерилизация)' : 'Вариант Б (Экспресс)'}
+            {isRu
+              ? `✓ Утвердить ${selectedOption === 'A' ? 'Вариант А (Стерилизация)' : 'Вариант Б (Экспресс)'}`
+              : `✓ Ratify ${selectedOption === 'A' ? 'Option A (Sterilization)' : 'Option B (Fast-Track)'}`}
           </button>
         </div>
       </div>
     </div>
   );
 };
-

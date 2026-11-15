@@ -410,3 +410,4 @@ export const translations: Record<Language, Translations> = {
     powerAutonomous: 'Автономно (РН)',
   },
 };
+

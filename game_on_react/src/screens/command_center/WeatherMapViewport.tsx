@@ -1,11 +1,13 @@
 import React from 'react';
 import { MapLayer, MapProbeTelemetry } from './types';
+import { Language } from './i18n';
 
 interface WeatherMapViewportProps {
   activeLayer: MapLayer;
   onSelectLayer: (layer: MapLayer) => void;
   telemetry: MapProbeTelemetry;
   isDark: boolean;
+  language?: Language;
 }
 
 export const WeatherMapViewport: React.FC<WeatherMapViewportProps> = ({
@@ -13,14 +15,13 @@ export const WeatherMapViewport: React.FC<WeatherMapViewportProps> = ({
   onSelectLayer,
   telemetry,
   isDark,
+  language = 'en',
 }) => {
-  // Вычисляем базовую скорость из телеметрии (по умолчанию 12.4 м/с)
+  const isRu = language === 'ru';
+  // Calculate base speed from telemetry
   const baseSpeed = parseFloat(telemetry.windSpeed) || 12.4;
-  // Штормовой сдвиг (34 м/с)
   const stormSpeed = parseFloat(telemetry.windShear.replace(/[^0-9.]/g, '')) || 34;
 
-  // Рассчитываем длительность анимации (замедлили ещё в 2 раза: 160 / speed)
-  // При 34 м/с (шторм) -> ~4.7s, при 12 м/с -> ~13s, при 4.8 м/с -> ~33s
   const calculateDuration = (speed: number) => {
     const clamped = Math.max(2, Math.min(60, speed));
     return `${(160 / clamped).toFixed(2)}s`;
@@ -29,7 +30,8 @@ export const WeatherMapViewport: React.FC<WeatherMapViewportProps> = ({
   const normalWindDuration = calculateDuration(baseSpeed);
   const fastWindDuration = calculateDuration(baseSpeed * 1.5);
   const stormWindDuration = calculateDuration(stormSpeed);
-  const calmWindDuration = calculateDuration(4.8); // Сектор С-2 (4.8 м/с)
+  const calmWindDuration = calculateDuration(4.8);
+
   return (
     <div
       className={`relative flex-1 w-full h-full rounded-2xl border overflow-hidden flex flex-col transition-colors shadow-2xl ${
@@ -46,10 +48,10 @@ export const WeatherMapViewport: React.FC<WeatherMapViewportProps> = ({
           <span className="h-3 w-3 bg-cyan-400 rounded-xs" />
           <div>
             <h1 className="text-sm font-mono font-bold tracking-wider text-cyan-500 uppercase">
-              Метеослужба и зондирование // Сектор Аврора-7
+              {isRu ? 'Метеослужба и зондирование // Сектор Аврора-7' : 'Meteorology & Sounding Radar // Sector Aurora-7'}
             </h1>
             <p className="text-[11px] text-slate-400 font-mono">
-              ДИСТАНЦИОННОЕ СПЕКТРАЛЬНОЕ ЗОНДИРОВАНИЕ ПЛОТНОСТИ ЛЬДА И ИОНОВ
+              {isRu ? 'ДИСТАНЦИОННОЕ СПЕКТРАЛЬНОЕ ЗОНДИРОВАНИЕ ПЛОТНОСТИ ЛЬДА И ИОНОВ' : 'REMOTE MULTI-SPECTRAL SOUNDING OF ICE DENSITY & ATMOSPHERIC IONS'}
             </p>
           </div>
         </div>
@@ -72,7 +74,7 @@ export const WeatherMapViewport: React.FC<WeatherMapViewportProps> = ({
               <path d="M9.6 4.6A2 2 0 1 1 11 8H2" />
               <path d="M12.6 19.4A2 2 0 1 0 14 16H2" />
             </svg>
-            <span>Концентрация изотопов</span>
+            <span>{isRu ? 'Концентрация изотопов' : 'Isotope Concentration'}</span>
           </button>
 
           <button
@@ -86,7 +88,7 @@ export const WeatherMapViewport: React.FC<WeatherMapViewportProps> = ({
             <svg className="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
               <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z" />
             </svg>
-            <span>Спектр отражения</span>
+            <span>{isRu ? 'Спектр отражения' : 'Reflectance Spectrum'}</span>
           </button>
 
           <button
@@ -101,7 +103,7 @@ export const WeatherMapViewport: React.FC<WeatherMapViewportProps> = ({
               <circle cx="12" cy="12" r="10" />
               <path d="M12 6v6l4 2" />
             </svg>
-            <span>Ионная плотность</span>
+            <span>{isRu ? 'Ионная плотность' : 'Ion Density'}</span>
           </button>
         </div>
       </header>
@@ -175,7 +177,6 @@ export const WeatherMapViewport: React.FC<WeatherMapViewportProps> = ({
                 </linearGradient>
               </defs>
               <g fill="none">
-                {/* Спокойный поток возле посадочной зоны C-2 (4.8 м/с, период паттерна: 10+14 = 24px) */}
                 <path
                   d="M -20,130 Q 180,100 360,180 T 740,160 T 1050,130"
                   stroke="url(#streamGrad)"
@@ -185,7 +186,6 @@ export const WeatherMapViewport: React.FC<WeatherMapViewportProps> = ({
                   className="wind-stream-flow-24"
                   style={{ '--wind-duration': calmWindDuration } as React.CSSProperties}
                 />
-                {/* Среднескоростной поток (базовая скорость 12.4 м/с, период паттерна: 8+12 = 20px) */}
                 <path
                   d="M -10,190 Q 220,160 420,250 T 800,220 T 1050,230"
                   stroke="url(#streamGrad)"
@@ -195,7 +195,6 @@ export const WeatherMapViewport: React.FC<WeatherMapViewportProps> = ({
                   className="wind-stream-flow-20"
                   style={{ '--wind-duration': normalWindDuration } as React.CSSProperties}
                 />
-                {/* Ускоренный нижний фронт (18.6 м/с, период паттерна: 12+16 = 28px) */}
                 <path
                   d="M 20,370 Q 300,320 500,400 T 900,350 T 1050,380"
                   stroke="url(#streamGrad)"
@@ -205,7 +204,6 @@ export const WeatherMapViewport: React.FC<WeatherMapViewportProps> = ({
                   className="wind-stream-flow-28"
                   style={{ '--wind-duration': fastWindDuration } as React.CSSProperties}
                 />
-                {/* Опасный грозовой вихрь сектора А-1 (34 м/с, период паттерна: 8+10 = 18px) */}
                 <path
                   d="M 640,190 C 840,170 940,310 820,340 C 720,360 700,270 800,250"
                   stroke="url(#stormGrad)"
@@ -240,11 +238,11 @@ export const WeatherMapViewport: React.FC<WeatherMapViewportProps> = ({
               <rect fill="url(#warmSpot)" height="100%" width="100%" />
               <g fill="none" fontFamily="monospace" fontSize="11" fontWeight="bold">
                 <path d="M 80,210 Q 250,120 420,210 T 480,350" stroke="#38bdf8" strokeDasharray="5 3" strokeWidth="2" />
-                <text fill="#38bdf8" x="220" y="160">-70°C [КРИО-ПЛАТО]</text>
+                <text fill="#38bdf8" x="220" y="160">{isRu ? '-70°C [КРИО-ПЛАТО]' : '-70°C [CRYO-PLATEAU]'}</text>
                 <path d="M 520,140 Q 660,210 720,320 T 890,370" stroke="#facc15" strokeDasharray="5 3" strokeWidth="2" />
                 <text fill="#facc15" x="650" y="240">-35°C</text>
                 <ellipse cx="800" cy="270" rx="90" ry="55" stroke="#f97316" strokeWidth="2" />
-                <text fill="#fb923c" x="770" y="300">-18°C [ТЕПЛОВОЙ ВСПЛЕСК]</text>
+                <text fill="#fb923c" x="770" y="300">{isRu ? '-18°C [ТЕПЛОВОЙ ВСПЛЕСК]' : '-18°C [THERMAL ANOMALY]'}</text>
               </g>
             </svg>
           </div>
@@ -261,16 +259,16 @@ export const WeatherMapViewport: React.FC<WeatherMapViewportProps> = ({
                   <ellipse cx="800" cy="270" rx="60" ry="40" strokeWidth="2" />
                 </g>
                 <circle cx="800" cy="270" fill="#ec4899" fillOpacity="0.25" r="16" />
-                <text fill="#f43f5e" fontSize="13" fontWeight="bold" textAnchor="middle" x="800" y="275">Н</text>
-                <text fill="#f472b6" fontSize="10" x="845" y="240">88.6 кПа</text>
+                <text fill="#f43f5e" fontSize="13" fontWeight="bold" textAnchor="middle" x="800" y="275">{isRu ? 'Н' : 'L'}</text>
+                <text fill="#f472b6" fontSize="10" x="845" y="240">{isRu ? '88.6 кПа' : '88.6 kPa'}</text>
 
                 <g stroke="#a855f7" strokeOpacity="0.8" strokeWidth="1.5">
                   <ellipse cx="280" cy="200" rx="140" ry="90" />
                   <ellipse cx="280" cy="200" rx="95" ry="60" strokeDasharray="5 3" />
                 </g>
                 <circle cx="280" cy="200" fill="#a855f7" fillOpacity="0.25" r="16" />
-                <text fill="#c084fc" fontSize="13" fontWeight="bold" textAnchor="middle" x="280" y="205">В</text>
-                <text fill="#c084fc" fontSize="10" x="335" y="170">104.1 кПа</text>
+                <text fill="#c084fc" fontSize="13" fontWeight="bold" textAnchor="middle" x="280" y="205">{isRu ? 'В' : 'H'}</text>
+                <text fill="#c084fc" fontSize="10" x="335" y="170">{isRu ? '104.1 кПа' : '104.1 kPa'}</text>
               </g>
             </svg>
           </div>
@@ -284,9 +282,13 @@ export const WeatherMapViewport: React.FC<WeatherMapViewportProps> = ({
         >
           <div className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-emerald-400" />
-            <span className="font-mono text-xs font-bold text-emerald-500">СЕКТОР C-2 [ЗОНА ПОСАДКИ]</span>
+            <span className="font-mono text-xs font-bold text-emerald-500">
+              {isRu ? 'СЕКТОР C-2 [ЗОНА ПОСАДКИ]' : 'SECTOR C-2 [LANDING ZONE]'}
+            </span>
           </div>
-          <p className="text-[10px] text-slate-400 font-mono mt-0.5">Ветер: 4.8 м/с • Турбулентность: НИЗКАЯ</p>
+          <p className="text-[10px] text-slate-400 font-mono mt-0.5">
+            {isRu ? 'Ветер: 4.8 м/с • Турбулентность: НИЗКАЯ' : 'Wind: 4.8 m/s • Turbulence: LOW'}
+          </p>
         </div>
 
         {/* Sector A-1: Hazard */}
@@ -297,9 +299,13 @@ export const WeatherMapViewport: React.FC<WeatherMapViewportProps> = ({
         >
           <div className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-red-500 animate-ping" />
-            <span className="font-mono text-xs font-bold text-red-500">СЕКТОР A-1 [ОПАСНОСТЬ]</span>
+            <span className="font-mono text-xs font-bold text-red-500">
+              {isRu ? 'СЕКТОР A-1 [ОПАСНОСТЬ]' : 'SECTOR A-1 [HAZARD]'}
+            </span>
           </div>
-          <p className="text-[10px] text-slate-400 font-mono mt-0.5">Ветровой сдвиг: 34 м/с • Грозовой фронт</p>
+          <p className="text-[10px] text-slate-400 font-mono mt-0.5">
+            {isRu ? 'Ветровой сдвиг: 34 м/с • Грозовой фронт' : 'Wind Shear: 34 m/s • Squall Front'}
+          </p>
         </div>
 
         {/* Ice Subsurface Target */}
@@ -309,9 +315,11 @@ export const WeatherMapViewport: React.FC<WeatherMapViewportProps> = ({
           }`}
         >
           <div className="flex items-center gap-1 font-bold">
-            <span>🎯 ЦЕЛЬ: ПОДПОВЕРХНОСТНЫЙ ЛЕД</span>
+            <span>{isRu ? '🎯 ЦЕЛЬ: ПОДПОВЕРХНОСТНЫЙ ЛЕД' : '🎯 TARGET: SUBSURFACE ICE'}</span>
           </div>
-          <span className="text-[9px] text-slate-400 block">Глубина залегания: ~3.8 м • Чистота 94%</span>
+          <span className="text-[9px] text-slate-400 block">
+            {isRu ? 'Глубина залегания: ~3.8 м • Чистота 94%' : 'Deposition Depth: ~3.8 m • Purity 94%'}
+          </span>
         </div>
 
         {/* Dynamic Telemetry Box (Top Right) */}
@@ -325,26 +333,26 @@ export const WeatherMapViewport: React.FC<WeatherMapViewportProps> = ({
               isDark ? 'text-cyan-400 border-slate-800' : 'text-blue-600 border-slate-200'
             }`}
           >
-            <span>ПОКАЗАТЕЛИ ЗОНДА</span>
+            <span>{isRu ? 'ПОКАЗАТЕЛИ ЗОНДА' : 'PROBE TELEMETRY'}</span>
             <span className="text-emerald-500 text-[10px] px-1 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 font-bold">
-              АКТИВЕН
+              {isRu ? 'АКТИВЕН' : 'ONLINE'}
             </span>
           </div>
           <div className="space-y-1.5">
             <div className="flex justify-between">
-              <span className="text-slate-400">Скорость ветра:</span>
+              <span className="text-slate-400">{isRu ? 'Скорость ветра:' : 'Wind Velocity:'}</span>
               <span className="font-semibold">{telemetry.windSpeed}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-400">Турбулентность:</span>
+              <span className="text-slate-400">{isRu ? 'Турбулентность:' : 'Turbulence:'}</span>
               <span className="text-emerald-500 font-semibold">{telemetry.turbulence}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-400">Ветровой сдвиг:</span>
+              <span className="text-slate-400">{isRu ? 'Ветровой сдвиг:' : 'Wind Shear:'}</span>
               <span className="text-amber-500 font-semibold">{telemetry.windShear}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-400">Плотность ионов:</span>
+              <span className="text-slate-400">{isRu ? 'Плотность ионов:' : 'Ion Density:'}</span>
               <span className="text-purple-400 font-semibold">{telemetry.ionDensity}</span>
             </div>
           </div>
@@ -357,16 +365,15 @@ export const WeatherMapViewport: React.FC<WeatherMapViewportProps> = ({
           }`}
         >
           <span className="text-slate-400 block mb-1 text-[10px] uppercase font-bold tracking-wider">
-            ГРАДИЕНТ ВОЗДУШНЫХ ПОТОКОВ
+            {isRu ? 'ГРАДИЕНТ ВОЗДУШНЫХ ПОТОКОВ' : 'AIRFLOW GRADIENT'}
           </span>
           <div className="flex items-center gap-2">
-            <span className="text-cyan-500 font-bold">0 м/с</span>
+            <span className="text-cyan-500 font-bold">{isRu ? '0 м/с' : '0 m/s'}</span>
             <div className="w-28 h-2 rounded bg-gradient-to-r from-blue-600 via-cyan-400 to-amber-500" />
-            <span className="text-amber-500 font-bold">40 м/с</span>
+            <span className="text-amber-500 font-bold">{isRu ? '40 м/с' : '40 m/s'}</span>
           </div>
         </div>
       </div>
     </div>
   );
 };
-

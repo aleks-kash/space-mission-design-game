@@ -45,7 +45,6 @@ export const SidebarFolders: React.FC<SidebarFoldersProps> = ({
       id: 'weather',
       code: 'METEO // 02',
       title: 'Погода',
-      badge: 'АКТИВЕН',
       iconSvg: (
         <svg className="w-5 h-5 text-cyan-500" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
           <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2" />
@@ -60,7 +59,7 @@ export const SidebarFolders: React.FC<SidebarFoldersProps> = ({
       title: 'Миссия',
       isGroup: true,
       subItems: [
-        { id: 'mission', title: 'Выбор миссия', badge: 'ВЫБОР' },
+        { id: 'mission', title: 'Выбор миссия' },
         { id: 'mission_class', title: 'Класс миссии' },
       ],
       iconSvg: (

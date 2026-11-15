@@ -55,12 +55,15 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
   isDarkTheme,
 }) => {
   const [activeCrewId, setActiveCrewId] = useState<CrewRole>('cmd');
-  const [activeFolder, setActiveFolder] = useState<FolderId>('weather');
+  const [activeFolder, setActiveFolder] = useState<FolderId>('mission');
   const [activeMapLayer, setActiveMapLayer] = useState<MapLayer>('isotopes');
   const [activePopoverSlot, setActivePopoverSlot] = useState<number | null>(null);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(false);
   const [isCrewMinimized, setIsCrewMinimized] = useState<boolean>(false);
   const [radioMessages, setRadioMessages] = useState<RadioMessage[]>(INITIAL_RADIO_MESSAGES);
+
+  // Название принятой миссии (при старте пустое)
+  const [acceptedMissionTitle, setAcceptedMissionTitle] = useState<string | null>(null);
 
   const currentCrew = CREW_MEMBERS[activeCrewId];
 
@@ -111,9 +114,9 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
         backgroundSize: '24px 24px',
       }}
     >
-      {/* 1. Верхняя статусная панель ресурсов */}
+      {/* 1. Верхняя статусная панель ресурсов: при начале пусто, при принятии "Миссия: «Название»" */}
       <HeaderResources
-        missionName="АВРОРА-7: АРКТИЧЕСКИЙ ГОРИЗОНТ"
+        missionName={acceptedMissionTitle ? `Миссия: «${acceptedMissionTitle}»` : ''}
         badgeText={currentCrew.badge}
         resources={currentCrew.resources}
         activePopoverSlot={activePopoverSlot}
@@ -167,7 +170,13 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
 
           {activeFolder === 'alerts' && <AlertsView isDark={isDarkTheme} />}
 
-          {(activeFolder === 'mission' || activeFolder === 'mission_class') && <MissionView isDark={isDarkTheme} />}
+          {(activeFolder === 'mission' || activeFolder === 'mission_class') && (
+            <MissionView
+              isDark={isDarkTheme}
+              acceptedMissionTitle={acceptedMissionTitle}
+              onAcceptMission={(title) => setAcceptedMissionTitle(title)}
+            />
+          )}
 
           {activeFolder === 'conflict' && <ConflictView isDark={isDarkTheme} />}
 
@@ -187,4 +196,3 @@ export const CommandCenterScreen: React.FC<CommandCenterScreenProps> = ({
 };
 
 export default CommandCenterScreen;
-
